@@ -1,9 +1,9 @@
 # Rapport de Diagnostic Initial et Profilage Qualité Bronze (Rapport Avant)
 
-> **Identifiant du rapport** : `rep-20261105-213236`  
-> **Date de génération** : `2026-11-05T21:32:36.685924+00:00`  
+> **Identifiant du rapport** : `rep-20261107-115645`  
+> **Date de génération** : `2026-11-07T11:56:45.919600+00:00`  
 > **Statut du pipeline** : Couche Bronze Parquet (`data/bronze/` ou `data/degraded/`)  
-> **Score global de santé qualité** : **99.2%** 🟢 **EXCELLENT**
+> **Score global de santé qualité** : **99.3%** 🟢 **EXCELLENT**
 
 ## 1. Synthèse Exécutive et Score Global de Santé Qualité
 
@@ -13,21 +13,21 @@ L'analyse est menée sur **6 dimensions normatives** de qualité des données, s
 ### Chiffres Clés de la Synthèse Exécutive
 - **Nombre total de tables analysées** : 6
 - **Volume total d'enregistrements (lignes)** : 7,026
-- **Total d'anomalies de qualité détectées** : 5,441
-- **Indice global de santé qualité** : **99.21%**
+- **Total d'anomalies de qualité détectées** : 5,256
+- **Indice global de santé qualité** : **99.32%**
 
 - ℹ️ Profilage initial de 6 tables (7026 enregistrements analysés).
-- ℹ️ Score de santé global : 99.2% sur 6 dimensions normatives.
+- ℹ️ Score de santé global : 99.3% sur 6 dimensions normatives.
 
 ## 2. Tableau Récapitulatif des 6 Dimensions Normatives de Qualité
 
 | Dimension | Nom Français | Score Qualité | Statut | Définition & Contrôles Clés |
 | :--- | :--- | :---: | :---: | :--- |
 | `COMPLETENESS` | **Complétude** | **96.7%** | 🟢 **EXCELLENT** | Absence de valeurs nulles, chaînes vides et codes sentinelles (-1, 999, NA, ND) |
-| `ACCURACY` | **Exactitude** | **99.6%** | 🟢 **EXCELLENT** | Conformité syntaxique (dates ISO 8601, absence d'âges textuels, absence de Mojibake, points décimaux) |
+| `ACCURACY` | **Exactitude** | **99.7%** | 🟢 **EXCELLENT** | Conformité syntaxique (dates ISO 8601, absence d'âges textuels, absence de Mojibake, points décimaux) |
 | `CONSISTENCY` | **Cohérence** | **99.9%** | 🟢 **EXCELLENT** | Cohérence clinique et logique (absence de grossesses masculines, dates ordonnées, pyramide des soins) |
 | `UNIQUENESS` | **Unicité** | **100.0%** | 🟢 **EXCELLENT** | Unicité stricte des identifiants et absence de doublons de patients inter-structures |
-| `VALIDITY` | **Validité** | **99.2%** | 🟢 **EXCELLENT** | Conformité aux référentiels officiels (CIM-10, LOINC, ATC, découpage territorial Togo, UCUM) |
+| `VALIDITY` | **Validité** | **99.7%** | 🟢 **EXCELLENT** | Conformité aux référentiels officiels (CIM-10, LOINC, ATC, découpage territorial Togo, UCUM) |
 | `TIMELINESS` | **Actualité** | **100.0%** | 🟢 **EXCELLENT** | Vraisemblance temporelle (absence de dates futures et dates historiques aberrantes < 1900) |
 
 ## 3. Diagnostic Détaillé par Table Clinique
@@ -129,14 +129,14 @@ Chaque table clinique fait l'objet d'un profilage par colonne et d'un score agr�
 | `status` | 0 (0.0%) | 0 (0.0%) | 100.0% | 1 |
 
 ### Table clinique : `observations`
-- **Lignes totales** : 1,800 | **Colonnes** : 14 | **Score global** : **96.7%** 🟢 **EXCELLENT** | **Anomalies** : 3825
+- **Lignes totales** : 1,800 | **Colonnes** : 14 | **Score global** : **97.3%** 🟢 **EXCELLENT** | **Anomalies** : 3642
 
 **Scores par dimension :**
 - Complétude : **86.2%**
-- Exactitude : **99.2%**
+- Exactitude : **99.6%**
 - Cohérence : **100.0%**
 - Unicité : **100.0%**
-- Validité : **95.0%**
+- Validité : **98.3%**
 - Actualité : **100.0%**
 
 **Métriques par colonne :**
@@ -159,13 +159,13 @@ Chaque table clinique fait l'objet d'un profilage par colonne et d'un score agr�
 | `effective_date` | 0 (0.0%) | 0 (0.0%) | 100.0% | 1,168 |
 
 ### Table clinique : `patients`
-- **Lignes totales** : 1,015 | **Colonnes** : 20 | **Score global** : **99.9%** 🟢 **EXCELLENT** | **Anomalies** : 85
+- **Lignes totales** : 1,015 | **Colonnes** : 20 | **Score global** : **99.9%** 🟢 **EXCELLENT** | **Anomalies** : 83
 
 **Scores par dimension :**
 - Complétude : **99.8%**
 - Exactitude : **99.8%**
 - Cohérence : **100.0%**
-- Unicité : **99.8%**
+- Unicité : **100.0%**
 - Validité : **100.0%**
 - Actualité : **99.9%**
 

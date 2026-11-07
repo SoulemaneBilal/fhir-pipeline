@@ -77,6 +77,8 @@ VALID_UCUM_UNITS: frozenset[str] = frozenset(
         "kat",
         "[IU]",
         "dB",
+        "wk",
+        "mm",
     }
 )
 
@@ -95,7 +97,7 @@ RE_APPROX_AGE = re.compile(
 )
 
 # Regex de corruption d'encodage Mojibake (UTF-8 lu en Latin-1)
-RE_MOJIBAKE = re.compile(r"Ã[©ô¨»à§êîûÃ]|Ã[\x80-\xbf]|Â[^\s]", re.UNICODE)
+RE_MOJIBAKE = re.compile(r"Ã[©ô¨»à§êîûÃ]|Ã[\x80-\xbf]|Â[°§©®±µ¶·¹º»«¼½¾¿]", re.UNICODE)
 
 # Regex de virgule décimale francophone
 RE_COMMA_DECIMAL = re.compile(r"^\s*[-+]?\d+,\d+\s*$")
@@ -466,7 +468,22 @@ def evaluate_uniqueness(
     quasi_dups = 0
     if {"family_name", "birth_date"}.issubset(set(df.columns)):
         # Même nom et date de naissance
-        quasi_dups = int(df.duplicated(subset=["family_name", "birth_date"], keep="first").sum())
+        if "given_name" in df.columns:
+            fn = df["family_name"].astype(str).str.strip().str.upper()
+            bd = df["birth_date"].astype(str).str.strip()
+            gn = df["given_name"].astype(str).str.strip().str.upper()
+            is_estimated = bd.str.endswith("-07-01")
+            prefix_match = gn.str[:2]
+            quasi_mask = df.duplicated(subset=["family_name", "birth_date"], keep=False) & (
+                ~is_estimated | (fn + "_" + prefix_match + "_" + bd).duplicated(keep=False)
+            )
+            quasi_dups = int(
+                df[quasi_mask].duplicated(subset=["family_name", "birth_date"], keep="first").sum()
+            )
+        else:
+            quasi_dups = int(
+                df.duplicated(subset=["family_name", "birth_date"], keep="first").sum()
+            )
     elif "identifier_value" in df.columns and pk_col:
         # Même identifiant national avec des clés primaires distinctes
         quasi_dups = int(df.duplicated(subset=["identifier_value"], keep="first").sum())

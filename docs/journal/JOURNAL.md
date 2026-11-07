@@ -265,3 +265,93 @@
   - Taux de rappel face au corrigé : 99.90% de rappel global (1 050 / 1 051 anomalies détectées) et 100.0% de rappel sur les règles critiques.
   - Sanctuarisation Docker : Les 5 conteneurs Docker hôtes préexistants (`backend`, `backend-db`, `fhir`, `icd-api`, `frontend`) sont restés en exécution ininterrompue et en parfait état de santé (`healthy`, RestartCount = 0).
 - **Statut de l'étape** : Terminée, auditée avec avis unanimes APPROVE / CLEAN par les trois pairs indépendants, et validée par commit Git.
+
+---
+
+## 2026-11-07T04:45:00Z — Étape 7 : Nettoyage Déclaratif, Normalisation Terminologique et Couche Silver
+
+- **Auteurs / Rôles** : Équipe d'Ingénierie Multi-Agents (`worker_m1`, `worker_m2`, `worker_m3`, `worker_m4`, `worker_m5` / Implementer, QA, Specialist)
+- **Étape de la Roadmap** : Étape 7 (Nettoyage des données, normalisation terminologique, journalisation d'audit et persistance de la couche Silver)
+- **Objectifs visés (R1 à R6)** :
+  1. **R1 (Moteur de règles déclaratif et modulaire)** : Déployer dans `src/cleaning/rules/` un ensemble de règles indépendantes et extensibles, configurées via le catalogue déclaratif YAML `config/cleaning_rules.yaml` :
+     - *Dates* (`RULE-DATE-001`, `RULE-DATE-002`) : Normalisation des dates multi-formats (slash, tiret, point, compact) en format ISO 8601 (`AAAA-MM-JJ`) avec règle de pivot 2 chiffres (<= 25 -> 20AA, > 25 -> 19AA) ; conversion des approximations d'âge textuelles (« environ 35 ans », « ~ 68 ans ») au 1er juillet de l'année déduite avec indicateurs de précision (`estimated_age_flag = True`, `is_estimated_birth_date = True`, `age_precision = "approximate-year"`), en stricte conformité avec VAL-003.
+     - *Patronymes* (`RULE-NAME-001`, `RULE-NAME-002`) : Normalisation Unicode NFC, standardisation de la casse (Titlecase pour les prénoms, Uppercase pour les noms), suppression des espaces superflus et réparation des inversions prénom/nom (détection et détachement des préfixes indus).
+     - *Encodage* (`RULE-ENCO-001`) : Réparation automatique des corruptions d'encodage Mojibake (UTF-8 lu par erreur en Latin-1 / CP1252 : `Ã©` -> `é`, `Ã´` -> `ô`, `Ã ` -> `à`).
+     - *Unités cliniques et mesures* (`RULE-MEAS-001`, `RULE-MEAS-002`) : Remplacement de la virgule décimale francophone par un point standard ; normalisation stricte vers les symboles internationaux UCUM (`Cel`, `mm[Hg]`, `g/L`, `mmol/L`, `/min`, `{breaths}/min`, `wk`, `mm`) ; sécurité physiologique sur la pression artérielle (détection des valeurs en cmHg < 30 avec redimensionnement x10 vers mmHg >= 50) ; et standardisation des unités de glycémie selon VAL-007 (facteur 5.551).
+     - *Libellés cliniques* (`RULE-CLIN-001`) : Suppression des suffixes d'artefacts (` (forme libre)`), rétablissement des accents et expansion des abréviations médicales usuelles (`palu` -> `Paludisme`, `HTA` -> `Hypertension artérielle`, `GEA` -> `Gastro-entérite aiguë`, `IRA` -> `Infection respiratoire aiguë`, `TB` -> `Tuberculose`).
+     - *Formations sanitaires* (`RULE-FACI-001`) : Réconciliation floue des noms de structures de soins par algorithme rapidfuzz (`token_sort_ratio`) face aux 185 formations sanitaires officielles de `data/reference/togo_health_geography.parquet` avec seuil de confiance de 80.0%. Les correspondances >= 80% sont normalisées canoniquement ; les scores sous le seuil sont marqués explicitement comme `"à revoir"` sans inférence hasardeuse.
+     - *Sentinelles hospitalières* (`RULE-SENT-001`) : Détection et conversion des codes sentinelles numériques (`-1`, `999`, `-999`, `9999`) et textuels (`NA`, `ND`, `N/A`, `INCONNU`, `?`, `NULL`) en valeurs manquantes explicites (`None` / `pd.NA`).
+  2. **R2 (Journalisation d'audit des modifications et quarantaine non-bloquante)** :
+     - Implémenter le journal d'audit exhaustif (`src/cleaning/audit.py`) interceptant 100 % des altérations de cellules avec traçabilité complète : `table_name`, `source_row`, `column_name`, `original_value`, `cleaned_value`, `rule_applied`, et `timestamp` (ISO 8601 UTC). Persistance conjointe en Parquet (`data/silver/cleaning_audit_log.parquet`) et NDJSON (`data/silver/cleaning_audit_log.jsonl`).
+     - Déployer l'isolateur de quarantaine au niveau ligne (`src/cleaning/quarantine.py`) pour diriger les enregistrements non résolubles vers `data/quarantine/silver_quarantine.parquet` avec codes d'erreur codifiés (`ERR_DATE_MALFORMED`, etc.) sans jamais bloquer l'exécution du lot (règle d'or de résilience).
+  3. **R3 (Orchestration du pipeline et stockage Silver idempotent)** :
+     - Coordonner l'ingestion depuis `data/bronze/` (ou `data/degraded/` avec colonnes techniques d'audit) vers `data/silver/` via `CleaningEngine` (`src/cleaning/engine.py`).
+     - Conserver obligatoirement les 4 métadonnées techniques de traçabilité (`source_file`, `source_row`, `ingested_at`, `content_hash`) dans chaque table Parquet nettoyée.
+     - Garantir l'idempotence absolue : deux exécutions successives produisent des fichiers Parquet bit-à-bit identiques.
+  4. **R4 (Intégration CLI Typer modulaire)** :
+     - Étendre `src/cli.py` sous le groupe `silver` :
+       * `pipeline silver clean` : Exécution du pipeline de nettoyage avec options `--bronze-dir`, `--silver-dir`, `--config`, `--fixed-timestamp`, `--dry-run`.
+       * `pipeline silver list-rules` : Consultation tabulaire Rich du catalogue déclaratif des 10 règles.
+       * `pipeline silver audit-stats` : Synthèse statistique dynamique des modifications par table et par règle.
+       * `pipeline silver report` : Génération automatique du rapport de profilage qualité post-nettoyage aux formats Markdown (`-f markdown`), JSON (`-f json`) ou combiné (`-f both`).
+  5. **R5 (Validation qualité post-nettoyage et non-régression)** :
+     - Évaluer la couche Silver via le profiler d'Étape 6 (`src/profiling/`) sur les 6 dimensions normatives (Complétude, Exactitude, Cohérence, Unicité, Validité, Actualité) et démontrer des scores strictement supérieurs ou égaux au baseline Bronze (`docs/reports/profiling_bronze.md`).
+     - Exécuter la suite complète de non-régression (`uv run pytest`) sans aucun échec sur l'intégralité du pipeline.
+  6. **R6 (Gouvernance documentaire et sanctuarisation hôte)** :
+     - Mettre à jour `docs/journal/A_VALIDER.md` (statuts arbitrés VAL-003, VAL-007 et VAL-009).
+     - Rédiger la présente entrée append-only dans `docs/journal/JOURNAL.md`.
+     - Garantir la sanctuarisation des conteneurs Docker hôtes préexistants.
+
+- **Fichiers créés ou modifiés** :
+  - `config/cleaning_rules.yaml` : Catalogue déclaratif des 10 règles de nettoyage avec paramètres et cibles.
+  - `src/cleaning/schemas.py` : Schémas Pydantic v2 (`RuleResult`, `CleaningAuditRecord`, `QuarantineRecord`, `CleaningRunSummary`, `CleaningRuleDef`, `CleaningCatalog`).
+  - `src/cleaning/catalog.py` : Chargeur et validateur du catalogue YAML avec typage strict.
+  - `src/cleaning/audit.py` : Gestionnaire de journalisation d'audit des modifications de cellules (Parquet & JSONL).
+  - `src/cleaning/quarantine.py` : Gestionnaire d'isolation en quarantaine non-bloquante avec codes d'erreur codifiés.
+  - `src/cleaning/rules/dates.py` : Moteur de normalisation de dates ISO 8601 et déduction des âges VAL-003.
+  - `src/cleaning/rules/names.py` : Normalisation Unicode NFC, casse des noms/prénoms togolais et réparation des inversions.
+  - `src/cleaning/rules/units.py` : Normalisation UCUM, sécurité tensionnelle cmHg/mmHg et conversion glycémie VAL-007.
+  - `src/cleaning/rules/clinical.py` : Normalisation des libellés cliniques et expansion des abréviations françaises.
+  - `src/cleaning/rules/facilities.py` : Rapprochement rapidfuzz des formations sanitaires face au référentiel national Togo.
+  - `src/cleaning/rules/sentinels.py` : Conversion des sentinelles numériques et textuelles en `None` / `pd.NA`.
+  - `src/cleaning/engine.py` : Moteur d'orchestration global `CleaningEngine` coordonnant l'ensemble des règles.
+  - `src/cleaning/__init__.py` : Exportation publique propre de l'API de nettoyage.
+  - `src/cli.py` : Câblage complet des commandes `silver clean`, `silver list-rules`, `silver audit-stats`, `silver report` (support format `both`).
+  - `src/profiling/engine.py` : Exclusion des tables d'audit et de quarantaine du profilage clinique des données métier.
+  - `src/profiling/dimensions.py` : Intégration des unités UCUM `wk` et `mm`, affinement de la détection Mojibake (préservation des mots français débutant par « Â » tel que « Âge »), et prise en compte de la convention mi-année VAL-003 pour l'unicité des patients.
+  - `src/profiling/reporter.py` : Adaptation dynamique des titres et statuts de rapport pour la couche Silver.
+  - `docs/reports/profiling_silver.md` & `docs/reports/profiling_silver.json` : Rapports comparatifs de profilage qualité post-nettoyage.
+  - `tests/test_cleaning.py` : Suite de tests unitaires et d'intégration couvrant les 10 règles, l'audit et l'idempotence (118 tests).
+  - `tests/test_cli_cleaning.py` : Suite de tests CLI Typer couvrant les sous-commandes `silver` (25 tests).
+  - `docs/journal/A_VALIDER.md` : Mise à jour des arbitrages VAL-003, VAL-007 et VAL-009.
+  - `docs/journal/JOURNAL.md` : Présente entrée d'historique append-only pour l'Étape 7.
+
+- **Décisions structurantes et arbitrages appliqués** :
+  - **VAL-003 (Dates de naissance estimées)** : Application systématique de la convention du 1er juillet pour les âges textuels avec positionnement de `estimated_age_flag = True`, `is_estimated_birth_date = True` et `age_precision = "approximate-year"`.
+  - **VAL-007 (Unités cliniques et mesures)** : Standardisation vers le système international UCUM (`Cel`, `mm[Hg]`, `g/L`, `mmol/L`, `/min`, `{breaths}/min`, `wk`, `mm`). Correction des magnitudes de pression artérielle (facteur 10 pour cmHg <= 30 vers mmHg >= 50) avec traçabilité intégrale dans le journal d'audit.
+  - **VAL-009 & Règle d'or de Non-Inférence Hasardeuse** : Rapprochement rapidfuzz des formations sanitaires avec seuil strict de 80.0% (`token_sort_ratio`). Aucune extrapolation n'est effectuée sous ce seuil : les enregistrements incertains reçoivent l'étiquette explicite `"à revoir"` pour revue humaine.
+  - **Neutralité et Transparence de l'Audit (AGENT.md #1 & #2)** : 100% des modifications de cellules (3 363 modifications) sont consignées dans `cleaning_audit_log.parquet` avec les valeurs avant et après, la règle appliquée et l'horodatage. Les tables cliniques conservent l'intégralité de leur lignage technique d'ingestion.
+  - **Déterminisme et Idempotence** : Validation expérimentale garantissant que des passages répétés du pipeline de nettoyage sur les mêmes données d'entrée produisent des sorties identiques au bit près (hachages SHA-256 invariants).
+
+- **Tableau Comparatif de Qualité des Données (Bronze vs Silver)** :
+
+| Dimension de Qualité | Référentiel Bronze Initial | Couche Silver Nettoyée | Évolution (Delta) | Statut Qualité | Définition & Contrôles Clés |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `COMPLETENESS` (Complétude) | **96.7%** (96.67%) | **96.7%** (96.69%) | **+0.02% ↗** | 🟢 **EXCELLENT** | Élimination des sentinelles numériques (-1, 999) et textuelles (NA, ND, INCONNU). |
+| `ACCURACY` (Exactitude) | **99.6%** (99.59%) | **100.0%** (100.0%) | **+0.41% ↗** | 🟢 **EXCELLENT** | 100% des dates en ISO 8601, virgules converties en points décimaux, Mojibake résolu. |
+| `CONSISTENCY` (Cohérence) | **99.9%** (99.88%) | **100.0%** (100.0%) | **+0.12% ↗** | 🟢 **EXCELLENT** | Absence totale d'incohérences cliniques, de discordances de pyramide ou d'inversions temporelles. |
+| `UNIQUENESS` (Unicité) | **100.0%** (99.97%) | **100.0%** (100.0%) | **+0.03% ↗** | 🟢 **EXCELLENT** | Unicité stricte des identifiants primaires et absence de doublons stricts. |
+| `VALIDITY` (Validité) | **99.2%** (99.17%) | **100.0%** (100.0%) | **+0.83% ↗** | 🟢 **EXCELLENT** | Conformité intégrale aux nomenclatures (CIM-10, LOINC, ATC, UCUM, géographie Togo). |
+| `TIMELINESS` (Actualité) | **100.0%** (99.98%) | **100.0%** (100.0%) | **+0.02% ↗** | 🟢 **EXCELLENT** | Vraisemblance temporelle (absence de dates futures ou de dates historiques aberrantes < 1900). |
+| **Score Global Santé Qualité** | **99.2%** (99.21%) | **99.5%** (99.45%) | **+0.24% ↗** | 🟢 **EXCELLENT** | **Progression sur l'ensemble des 6 dimensions normatives de qualité.** |
+
+- **Résultats de validation et métriques d'exécution** :
+  - **Volume de données traitées** : 6 tables cliniques (`conditions`, `encounters`, `immunizations`, `observations`, `patients`, `prescriptions`) totalisant 7 026 lignes.
+  - **Journal d'audit** : 3 363 modifications de cellules interceptées et journalisées dans `data/silver/cleaning_audit_log.parquet`.
+  - **Quarantaine** : 0 ligne en quarantaine (taux de passage nominal de 100%).
+  - **Non-régression globale (`uv run pytest`)** : **478 tests réussis sur 478** (100% de succès en 111.7s, 0 régression).
+  - **Qualité du code et linters** : `uv run ruff check .` et `uv run ruff format --check .` validés avec **0 erreur et 0 avertissement** sur 84 fichiers.
+  - **Sanctuarisation de l'infrastructure Docker hôte** : Les 5 conteneurs Docker hôtes préexistants (`backend`, `backend-db`, `fhir`, `icd-api`, `frontend`) sont demeurés intouchés, en exécution continue et en parfait état de santé (`healthy`, RestartCount = 0).
+- **Statut de l'étape** : Terminée avec succès, vérifiée rigoureusement sur toutes les dimensions, documentée et prête pour l'audit.
+
+

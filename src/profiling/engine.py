@@ -242,7 +242,12 @@ class QualityProfiler:
         parquet_files = sorted(b_path.glob("*.parquet"))
         tables: dict[str, pd.DataFrame] = {}
         for p in parquet_files:
-            if p.name == "alterations_log.parquet":
+            if p.name in (
+                "alterations_log.parquet",
+                "cleaning_audit_log.parquet",
+                "silver_quarantine.parquet",
+                "quarantine.parquet",
+            ):
                 continue
             tables[p.stem] = pd.read_parquet(p)
 

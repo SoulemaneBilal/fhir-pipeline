@@ -67,13 +67,22 @@ def generate_markdown_report(report: ProfilingReport, output_path: Path | str) -
     lines: list[str] = []
 
     # 1. En-tête et Titre
-    lines.append("# Rapport de Diagnostic Initial et Profilage Qualité Bronze (Rapport Avant)")
+    is_silver = "silver" in str(output_path).lower()
+    title = (
+        "# Rapport de Diagnostic et Profilage Qualité Silver"
+        if is_silver
+        else "# Rapport de Diagnostic Initial et Profilage Qualité Bronze (Rapport Avant)"
+    )
+    status_text = (
+        "> **Statut du pipeline** : Couche Silver Parquet (`data/silver/`)  "
+        if is_silver
+        else "> **Statut du pipeline** : Couche Bronze Parquet (`data/bronze/` ou `data/degraded/`)  "
+    )
+    lines.append(title)
     lines.append("")
     lines.append(f"> **Identifiant du rapport** : `{report.report_id}`  ")
     lines.append(f"> **Date de génération** : `{report.generated_at}`  ")
-    lines.append(
-        "> **Statut du pipeline** : Couche Bronze Parquet (`data/bronze/` ou `data/degraded/`)  "
-    )
+    lines.append(status_text)
     lines.append(
         f"> **Score global de santé qualité** : **{report.overall_score:.1f}%** {_get_badge(report.overall_score)}"
     )

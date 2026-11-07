@@ -1,0 +1,115 @@
+version: "1.0.0"
+description: "Catalogue déclaratif des règles de nettoyage et normalisation Silver (Étape 7)"
+
+rules:
+  - rule_id: "RULE-DATE-001"
+    name: "Normalisation des dates multi-formats"
+    category: "date"
+    description: "Standardisation des dates composites (slash, tiret, point, compact) en format ISO 8601 (AAAA-MM-JJ) avec pivot 2 chiffres (<= 25 -> 20AA, > 25 -> 19AA)."
+    target_tables: ["patients", "encounters", "conditions", "observations", "prescriptions", "immunizations"]
+    target_columns: ["birth_date", "start_date", "end_date", "onset_date", "prescribed_date", "occurrence_date"]
+    enabled: true
+    parameters:
+      pivot_year: 25
+      output_format: "%Y-%m-%d"
+
+  - rule_id: "RULE-DATE-002"
+    name: "Conversion des âges approximatifs textuels (VAL-003)"
+    category: "date"
+    description: "Conversion des approximations d'âge (ex. environ 10 ans, ~ 68 ans, né vers 2022) au 1er juillet de l'année déduite avec indicateurs de précision (VAL-003)."
+    target_tables: ["patients"]
+    target_columns: ["birth_date"]
+    enabled: true
+    parameters:
+      reference_year: 2024
+      default_month: 7
+      default_day: 1
+      precision_flag: "approximate-year"
+
+  - rule_id: "RULE-NAME-001"
+    name: "Normalisation Unicode NFC et casse des patronymes"
+    category: "name"
+    description: "Normalisation Unicode NFC, suppression des espaces superflus et standardisation de la casse des noms et prénoms togolais."
+    target_tables: ["patients"]
+    target_columns: ["family_name", "given_name"]
+    enabled: true
+    parameters:
+      unicode_form: "NFC"
+      strip_whitespace: true
+
+  - rule_id: "RULE-NAME-002"
+    name: "Réparation des inversions et concaténations de noms"
+    category: "name"
+    description: "Détection et extraction du nom de famille lorsque le prénom est préfixé par erreur (ex. Dzifa Sanvee -> Sanvee)."
+    target_tables: ["patients"]
+    target_columns: ["family_name", "given_name"]
+    enabled: true
+    parameters:
+      strip_given_name_prefix: true
+
+  - rule_id: "RULE-ENCO-001"
+    name: "Restauration des corruptions d'encodage Mojibake"
+    category: "encoding"
+    description: "Réparation des chaînes UTF-8 lues par erreur en Latin-1 / CP1252 (ex. Ã© -> é, Ã´ -> ô, Ã  -> à)."
+    target_tables: ["patients", "encounters", "conditions", "observations"]
+    target_columns: ["family_name", "given_name", "address_city", "facility_name", "reason_display", "icd10_display"]
+    enabled: true
+    parameters:
+      source_encoding: "latin-1"
+      target_encoding: "utf-8"
+
+  - rule_id: "RULE-MEAS-001"
+    name: "Conversion de la virgule décimale francophone"
+    category: "measurement"
+    description: "Conversion du séparateur décimal virgule francophone en point standard sur les valeurs numériques et textuelles."
+    target_tables: ["observations"]
+    target_columns: ["value_string", "value_numeric", "value_quantity"]
+    enabled: true
+    parameters:
+      decimal_separator: "."
+
+  - rule_id: "RULE-MEAS-002"
+    name: "Standardisation des unités UCUM et sécurité clinique (VAL-007)"
+    category: "measurement"
+    description: "Normalisation vers les unités UCUM strictes (Cel, mm[Hg], g/L), gestion de sécurité de magnitude cmHg/mmHg et conversion de glycémie (VAL-007)."
+    target_tables: ["observations"]
+    target_columns: ["value_unit", "value_numeric"]
+    enabled: true
+    parameters:
+      bp_magnitude_threshold_high: 50.0
+      bp_magnitude_threshold_low: 30.0
+      glucose_conversion_factor: 5.551
+
+  - rule_id: "RULE-CLIN-001"
+    name: "Normalisation des libellés cliniques et abréviations"
+    category: "clinical"
+    description: "Suppression du suffixe (forme libre), correction des accents et expansion des abréviations médicales usuelles (palu, HTA, GEA, IRA, TB)."
+    target_tables: ["encounters", "conditions"]
+    target_columns: ["reason_display", "icd10_display", "snomed_display"]
+    enabled: true
+    parameters:
+      strip_suffix: " (forme libre)"
+
+  - rule_id: "RULE-FACI-001"
+    name: "Rapprochement géographique des formations sanitaires"
+    category: "facility"
+    description: "Réconciliation floue des noms de formations sanitaires avec togo_health_geography.parquet via rapidfuzz (seuil 80%, marquage 'à revoir' sous le seuil)."
+    target_tables: ["encounters", "immunizations"]
+    target_columns: ["facility_name"]
+    enabled: true
+    parameters:
+      reference_path: "data/reference/togo_health_geography.parquet"
+      similarity_threshold: 80.0
+      scorer: "token_sort_ratio"
+      review_tag: "à revoir"
+
+  - rule_id: "RULE-SENT-001"
+    name: "Conversion des codes sentinelles hospitaliers en valeurs manquantes"
+    category: "sentinel"
+    description: "Détection des sentinelles numériques (-1, 999, -999, 9999) et textuelles (NA, ND, N/A, INCONNU, ?) et conversion en pd.NA / None."
+    target_tables: ["patients", "encounters", "observations", "prescriptions", "immunizations", "conditions"]
+    target_columns: ["phone_number", "quantity", "value_numeric", "duration_days", "address_city"]
+    enabled: true
+    parameters:
+      string_sentinels: ["-1", "999", "-999", "9999", "NA", "ND", "N/A", "INCONNU", "?", "NULL", "NONE", "UNKNOWN", "MISSING"]
+      numeric_sentinels: [-1.0, 999.0, -999.0, 9999.0]
