@@ -1,0 +1,47 @@
+{
+  "compose": {
+    "include": [
+      {
+        "concept": [
+          {
+            "code": "TG-CEN",
+            "display": "Région sanitaire Centrale"
+          },
+          {
+            "code": "TG-KAR",
+            "display": "Région sanitaire Kara"
+          },
+          {
+            "code": "TG-LOM",
+            "display": "Région sanitaire Grand Lomé"
+          },
+          {
+            "code": "TG-MAR",
+            "display": "Région sanitaire Maritime"
+          },
+          {
+            "code": "TG-PLA",
+            "display": "Région sanitaire Plateaux"
+          },
+          {
+            "code": "TG-SAV",
+            "display": "Région sanitaire Savanes"
+          }
+        ],
+        "system": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-health-region"
+      }
+    ]
+  },
+  "date": "2026-11-08",
+  "description": "Les 6 régions sanitaires officielles du Togo (Savanes, Kara, Centrale, Plateaux, Maritime, Grand Lomé).",
+  "experimental": false,
+  "id": "6e676857-6606-5bdb-a16e-7b9f99058d77",
+  "language": "fr-TG",
+  "name": "VSTogoHealthRegionsFR",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ValueSet",
+  "status": "active",
+  "title": "Jeu de valeurs des 6 régions sanitaires du Togo (ADR D-08)",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-health-regions-fr",
+  "version": "1.0.0"
+}

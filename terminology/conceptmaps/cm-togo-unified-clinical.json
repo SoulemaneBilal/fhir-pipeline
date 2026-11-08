@@ -1,0 +1,1048 @@
+{
+  "date": "2026-11-08",
+  "description": "Ressource ConceptMap multi-groupes regroupant l'ensemble des alignements validés du Togo.",
+  "experimental": false,
+  "group": [
+    {
+      "element": [
+        {
+          "code": "TG-DIAG-A090",
+          "display": "Gastro-entérite d'origine infectieuse",
+          "target": [
+            {
+              "code": "A09.0",
+              "comment": "Alignement exact validé (OMOP concept_id=45548694, VAL-002)",
+              "display": "Gastro-entérite d'origine infectieuse",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-A150",
+          "display": "Tuberculose pulmonaire confirmée par microscopie",
+          "target": [
+            {
+              "code": "A15.0",
+              "comment": "Alignement exact validé (OMOP concept_id=4134114, VAL-002)",
+              "display": "Tuberculose pulmonaire confirmée par microscopie",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-A162",
+          "display": "Tuberculose pulmonaire sans confirmation bactériologique",
+          "target": [
+            {
+              "code": "A16.2",
+              "comment": "Alignement exact validé (OMOP concept_id=4134115, VAL-002)",
+              "display": "Tuberculose pulmonaire sans confirmation bactériologique",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B20",
+          "display": "Maladie par le VIH avec maladies infectieuses et parasitaires",
+          "target": [
+            {
+              "code": "B20",
+              "comment": "Alignement exact validé (OMOP concept_id=43530725, VAL-002)",
+              "display": "Maladie par le VIH avec maladies infectieuses et parasitaires",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B24",
+          "display": "Infection par le virus de l'immunodéficience humaine (VIH)",
+          "target": [
+            {
+              "code": "B24",
+              "comment": "Alignement exact validé (OMOP concept_id=43530727, VAL-002)",
+              "display": "Infection par le virus de l'immunodéficience humaine (VIH)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B500",
+          "display": "Paludisme grave avec complications cérébrales",
+          "target": [
+            {
+              "code": "B50.0",
+              "comment": "Alignement exact validé (OMOP concept_id=4158560, VAL-002)",
+              "display": "Paludisme grave avec complications cérébrales",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B509",
+          "display": "Paludisme à Plasmodium falciparum",
+          "target": [
+            {
+              "code": "B50.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4158563, VAL-002)",
+              "display": "Paludisme à Plasmodium falciparum",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B54",
+          "display": "Paludisme sans précision",
+          "target": [
+            {
+              "code": "B54",
+              "comment": "Alignement exact validé (OMOP concept_id=4158572, VAL-002)",
+              "display": "Paludisme sans précision",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E109",
+          "display": "Diabète de type 1 sans complication",
+          "target": [
+            {
+              "code": "E10.9",
+              "comment": "Alignement exact validé (OMOP concept_id=45543168, VAL-002)",
+              "display": "Diabète de type 1 sans complication",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E119",
+          "display": "Diabète de type 2 sans complication",
+          "target": [
+            {
+              "code": "E11.9",
+              "comment": "Alignement exact validé (OMOP concept_id=45543169, VAL-002)",
+              "display": "Diabète de type 2 sans complication",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E43",
+          "display": "Malnutrition protéino-énergétique sévère (MAS)",
+          "target": [
+            {
+              "code": "E43",
+              "comment": "Alignement exact validé (OMOP concept_id=45543187, VAL-002)",
+              "display": "Malnutrition protéino-énergétique sévère (MAS)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E440",
+          "display": "Malnutrition protéino-énergétique modérée (MAM)",
+          "target": [
+            {
+              "code": "E44.0",
+              "comment": "Alignement exact validé (OMOP concept_id=45543188, VAL-002)",
+              "display": "Malnutrition protéino-énergétique modérée (MAM)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E86",
+          "display": "Déshydratation aiguë",
+          "target": [
+            {
+              "code": "E86",
+              "comment": "Alignement exact validé (OMOP concept_id=433753, VAL-002)",
+              "display": "Déshydratation aiguë",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-I10",
+          "display": "Hypertension artérielle essentielle",
+          "target": [
+            {
+              "code": "I10",
+              "comment": "Alignement exact validé (OMOP concept_id=45576870, VAL-002)",
+              "display": "Hypertension artérielle essentielle",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-J069",
+          "display": "Infection aiguë des voies respiratoires supérieures",
+          "target": [
+            {
+              "code": "J06.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4127087, VAL-002)",
+              "display": "Infection aiguë des voies respiratoires supérieures",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-J189",
+          "display": "Pneumopathie aiguë sans précision",
+          "target": [
+            {
+              "code": "J18.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4124847, VAL-002)",
+              "display": "Pneumopathie aiguë sans précision",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-J209",
+          "display": "Bronchite aiguë sans précision",
+          "target": [
+            {
+              "code": "J20.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4127088, VAL-002)",
+              "display": "Bronchite aiguë sans précision",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-O80",
+          "display": "Accouchement unique spontané",
+          "target": [
+            {
+              "code": "O80",
+              "comment": "Alignement exact validé (OMOP concept_id=45572212, VAL-002)",
+              "display": "Accouchement unique spontané",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-O82",
+          "display": "Accouchement unique par césarienne",
+          "target": [
+            {
+              "code": "O82",
+              "comment": "Alignement exact validé (OMOP concept_id=45572214, VAL-002)",
+              "display": "Accouchement unique par césarienne",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-Z340",
+          "display": "Surveillance de première grossesse normale (CPN)",
+          "target": [
+            {
+              "code": "Z34.0",
+              "comment": "Alignement exact validé (OMOP concept_id=4181467, VAL-002)",
+              "display": "Surveillance de première grossesse normale (CPN)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ],
+      "source": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-local-diagnosis",
+      "target": "http://hl7.org/fhir/sid/icd-10"
+    },
+    {
+      "element": [
+        {
+          "code": "A09.0",
+          "display": "Gastro-entérite d'origine infectieuse",
+          "target": [
+            {
+              "code": "62315008",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=196523)",
+              "display": "Diarrhée",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "A15.0",
+          "display": "Tuberculose pulmonaire confirmée par microscopie",
+          "target": [
+            {
+              "code": "154283005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=253954)",
+              "display": "Tuberculose pulmonaire",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "A16.2",
+          "display": "Tuberculose pulmonaire sans confirmation bactériologique",
+          "target": [
+            {
+              "code": "154283005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=253954)",
+              "display": "Tuberculose pulmonaire",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B20",
+          "display": "Maladie par le VIH avec maladies infectieuses et parasitaires",
+          "target": [
+            {
+              "code": "86406008",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=439727)",
+              "display": "Infection à VIH",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B24",
+          "display": "Infection par le virus de l'immunodéficience humaine (VIH)",
+          "target": [
+            {
+              "code": "86406008",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=439727)",
+              "display": "Infection à VIH",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B50.0",
+          "display": "Paludisme grave avec complications cérébrales",
+          "target": [
+            {
+              "code": "61462000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=435308)",
+              "display": "Paludisme (Concept standard)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B50.9",
+          "display": "Paludisme à Plasmodium falciparum",
+          "target": [
+            {
+              "code": "61462000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=435308)",
+              "display": "Paludisme (Concept standard)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B54",
+          "display": "Paludisme sans précision",
+          "target": [
+            {
+              "code": "61462000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=435308)",
+              "display": "Paludisme (Concept standard)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E10.9",
+          "display": "Diabète de type 1 sans complication",
+          "target": [
+            {
+              "code": "46635009",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=201254)",
+              "display": "Diabète de type 1",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E11.9",
+          "display": "Diabète de type 2 sans complication",
+          "target": [
+            {
+              "code": "44054006",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=201826)",
+              "display": "Diabète de type 2",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E43",
+          "display": "Malnutrition protéino-énergétique sévère (MAS)",
+          "target": [
+            {
+              "code": "238108007",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4323447)",
+              "display": "Malnutrition aiguë sévère",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E44.0",
+          "display": "Malnutrition protéino-énergétique modérée (MAM)",
+          "target": [
+            {
+              "code": "238107002",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4323448)",
+              "display": "Malnutrition aiguë modérée",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "I10",
+          "display": "Hypertension artérielle essentielle",
+          "target": [
+            {
+              "code": "59621000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=320128)",
+              "display": "Hypertension artérielle",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "J06.9",
+          "display": "Infection aiguë des voies respiratoires supérieures",
+          "target": [
+            {
+              "code": "195708003",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4168213)",
+              "display": "Infection respiratoire aiguë (IRA)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "J18.9",
+          "display": "Pneumopathie aiguë sans précision",
+          "target": [
+            {
+              "code": "233604007",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=255848)",
+              "display": "Pneumonie",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "O80",
+          "display": "Accouchement unique spontané",
+          "target": [
+            {
+              "code": "236973005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4066440)",
+              "display": "Accouchement normal",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "O82",
+          "display": "Accouchement unique par césarienne",
+          "target": [
+            {
+              "code": "236973005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4066440)",
+              "display": "Accouchement normal",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "Z34.0",
+          "display": "Surveillance de première grossesse normale (CPN)",
+          "target": [
+            {
+              "code": "169446002",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4216356)",
+              "display": "Soins prénatals (CPN)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ],
+      "source": "http://hl7.org/fhir/sid/icd-10",
+      "target": "http://snomed.info/sct"
+    },
+    {
+      "element": [
+        {
+          "code": "TG-OBS-11884-4",
+          "display": "Âge gestationnel",
+          "target": [
+            {
+              "code": "11884-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3006322)",
+              "display": "Âge gestationnel",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-1558-6",
+          "display": "Glycémie à jeun sérum/plasma",
+          "target": [
+            {
+              "code": "1558-6",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004502)",
+              "display": "Glycémie à jeun sérum/plasma",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-2345-7",
+          "display": "Glycémie à jeun",
+          "target": [
+            {
+              "code": "2345-7",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004501)",
+              "display": "Glycémie à jeun",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-24467-3",
+          "display": "Numération des lymphocytes CD4",
+          "target": [
+            {
+              "code": "24467-3",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3023103)",
+              "display": "Numération des lymphocytes CD4",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-25836-8",
+          "display": "Charge virale plasmatique VIH-1",
+          "target": [
+            {
+              "code": "25836-8",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3016723)",
+              "display": "Charge virale plasmatique VIH-1",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-29463-7",
+          "display": "Poids corporel",
+          "target": [
+            {
+              "code": "29463-7",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3025315)",
+              "display": "Poids corporel",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-4548-4",
+          "display": "Hémoglobine glyquée (HbA1c)",
+          "target": [
+            {
+              "code": "4548-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004410)",
+              "display": "Hémoglobine glyquée (HbA1c)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-56072-2",
+          "display": "Périmètre brachial (PB)",
+          "target": [
+            {
+              "code": "56072-2",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40760447)",
+              "display": "Périmètre brachial (PB)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-58900-2",
+          "display": "Test de Diagnostic Rapide (TDR) Paludisme",
+          "target": [
+            {
+              "code": "58900-2",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40757603)",
+              "display": "Test de Diagnostic Rapide (TDR) Paludisme",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-59408-5",
+          "display": "Saturation pulsée en oxygène (SpO2)",
+          "target": [
+            {
+              "code": "59408-5",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40762499)",
+              "display": "Saturation pulsée en oxygène (SpO2)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-718-7",
+          "display": "Taux d'hémoglobine",
+          "target": [
+            {
+              "code": "718-7",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3000963)",
+              "display": "Taux d'hémoglobine",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-75622-1",
+          "display": "Test rapide dépistage VIH 1 et 2",
+          "target": [
+            {
+              "code": "75622-1",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3034509)",
+              "display": "Test rapide dépistage VIH 1 et 2",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-82810-3",
+          "display": "Statut de grossesse",
+          "target": [
+            {
+              "code": "82810-3",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3006323)",
+              "display": "Statut de grossesse",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8302-2",
+          "display": "Taille corporelle",
+          "target": [
+            {
+              "code": "8302-2",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3036277)",
+              "display": "Taille corporelle",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8310-5",
+          "display": "Température corporelle",
+          "target": [
+            {
+              "code": "8310-5",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3020891)",
+              "display": "Température corporelle",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8462-4",
+          "display": "Pression artérielle diastolique (PAD)",
+          "target": [
+            {
+              "code": "8462-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3012888)",
+              "display": "Pression artérielle diastolique (PAD)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8480-6",
+          "display": "Pression artérielle systolique (PAS)",
+          "target": [
+            {
+              "code": "8480-6",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004249)",
+              "display": "Pression artérielle systolique (PAS)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8867-4",
+          "display": "Fréquence cardiaque",
+          "target": [
+            {
+              "code": "8867-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3027598)",
+              "display": "Fréquence cardiaque",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-89270-3",
+          "display": "Percentile du périmètre brachial (MUAC)",
+          "target": [
+            {
+              "code": "89270-3",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40760448)",
+              "display": "Percentile du périmètre brachial (MUAC)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-89371-9",
+          "display": "GeneXpert MTB/RIF crachats",
+          "target": [
+            {
+              "code": "89371-9",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3020287)",
+              "display": "GeneXpert MTB/RIF crachats",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-9279-1",
+          "display": "Fréquence respiratoire",
+          "target": [
+            {
+              "code": "9279-1",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3024171)",
+              "display": "Fréquence respiratoire",
+              "equivalence": "equal"
+            }
+          ]
+        }
+      ],
+      "source": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-local-observation",
+      "target": "http://loinc.org"
+    },
+    {
+      "element": [
+        {
+          "code": "TG-MED-A07CA",
+          "display": "Sels de réhydratation orale (SRO)",
+          "target": [
+            {
+              "code": "A07CA",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601386)",
+              "display": "Sels de réhydratation orale (SRO)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A10BA02",
+          "display": "Metformine",
+          "target": [
+            {
+              "code": "A10BA02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600712)",
+              "display": "Metformine",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A10BB01",
+          "display": "Glibenclamide",
+          "target": [
+            {
+              "code": "A10BB01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600744)",
+              "display": "Glibenclamide",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A11CA01",
+          "display": "Vitamine A (rétinol)",
+          "target": [
+            {
+              "code": "A11CA01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601618)",
+              "display": "Vitamine A (rétinol)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A12CB01",
+          "display": "Sulfate de zinc pédiatrique",
+          "target": [
+            {
+              "code": "A12CB01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601445)",
+              "display": "Sulfate de zinc pédiatrique",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-B03AA07",
+          "display": "Sulfate ferreux + acide folique",
+          "target": [
+            {
+              "code": "B03AA07",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601420)",
+              "display": "Sulfate ferreux + acide folique",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-C08CA01",
+          "display": "Amlodipine",
+          "target": [
+            {
+              "code": "C08CA01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601782)",
+              "display": "Amlodipine",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-C09AA02",
+          "display": "Énalapril",
+          "target": [
+            {
+              "code": "C09AA02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601804)",
+              "display": "Énalapril",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-C09CA01",
+          "display": "Losartan",
+          "target": [
+            {
+              "code": "C09CA01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601822)",
+              "display": "Losartan",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-H01BB02",
+          "display": "Ocytocine (prévention hémorragie délivrance)",
+          "target": [
+            {
+              "code": "H01BB02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601664)",
+              "display": "Ocytocine (prévention hémorragie délivrance)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J01CA04",
+          "display": "Amoxicilline",
+          "target": [
+            {
+              "code": "J01CA04",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600021)",
+              "display": "Amoxicilline",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J04AK02",
+          "display": "4FDC (RHZE) Antituberculeux combiné",
+          "target": [
+            {
+              "code": "J04AK02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600375)",
+              "display": "4FDC (RHZE) Antituberculeux combiné",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J04AM06",
+          "display": "RH (Rifampicine + Isoniazide)",
+          "target": [
+            {
+              "code": "J04AM06",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600379)",
+              "display": "RH (Rifampicine + Isoniazide)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J05AJ03",
+          "display": "Dolutégravir (DTG)",
+          "target": [
+            {
+              "code": "J05AJ03",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600451)",
+              "display": "Dolutégravir (DTG)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J05AR13",
+          "display": "TLD (Ténofovir + Lamivudine + Dolutégravir)",
+          "target": [
+            {
+              "code": "J05AR13",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600461)",
+              "display": "TLD (Ténofovir + Lamivudine + Dolutégravir)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07AN01",
+          "display": "Vaccin BCG (Tuberculose)",
+          "target": [
+            {
+              "code": "J07AN01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600862)",
+              "display": "Vaccin BCG (Tuberculose)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07BD53",
+          "display": "Vaccin Rougeole-Rubéole (RR)",
+          "target": [
+            {
+              "code": "J07BD53",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600874)",
+              "display": "Vaccin Rougeole-Rubéole (RR)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07BF02",
+          "display": "Vaccin Poliomyélite Oral (VPO)",
+          "target": [
+            {
+              "code": "J07BF02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600885)",
+              "display": "Vaccin Poliomyélite Oral (VPO)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07BL01",
+          "display": "Vaccin Fièvre Jaune (VAA)",
+          "target": [
+            {
+              "code": "J07BL01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600890)",
+              "display": "Vaccin Fièvre Jaune (VAA)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07CA09",
+          "display": "Vaccin Pentavalent (DTC-HepB-Hib)",
+          "target": [
+            {
+              "code": "J07CA09",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600898)",
+              "display": "Vaccin Pentavalent (DTC-HepB-Hib)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-P01BD51",
+          "display": "Sulfadoxine-pyriméthamine (TPI grossesse)",
+          "target": [
+            {
+              "code": "P01BD51",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604675)",
+              "display": "Sulfadoxine-pyriméthamine (TPI grossesse)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-P01BE03",
+          "display": "Artésunate injectable (paludisme grave)",
+          "target": [
+            {
+              "code": "P01BE03",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604683)",
+              "display": "Artésunate injectable (paludisme grave)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-P01BF01",
+          "display": "Artéméther et luméfantrine (ACT)",
+          "target": [
+            {
+              "code": "P01BF01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604686)",
+              "display": "Artéméther et luméfantrine (ACT)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-R03AC02",
+          "display": "Salbutamol aérosol",
+          "target": [
+            {
+              "code": "R03AC02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601744)",
+              "display": "Salbutamol aérosol",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-V06DX",
+          "display": "Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)",
+          "target": [
+            {
+              "code": "V06DX",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604555)",
+              "display": "Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ],
+      "source": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-local-medication",
+      "target": "http://www.whocc.no/atc"
+    }
+  ],
+  "id": "b254a3f6-2147-596a-915c-2eb2ac78f318",
+  "language": "fr-TG",
+  "name": "CMTogoUnifiedClinical",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ConceptMap",
+  "status": "active",
+  "title": "ConceptMap clinique unifié du Togo (CIM-10, SNOMED CT, LOINC, ATC)",
+  "url": "http://interop-sante.gouv.tg/fhir/ConceptMap/cm-togo-unified-clinical",
+  "version": "1.0.0"
+}

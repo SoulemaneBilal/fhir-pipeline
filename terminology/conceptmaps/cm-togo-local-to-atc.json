@@ -1,0 +1,322 @@
+{
+  "date": "2026-11-08",
+  "description": "Correspondances entre la liste nationale des médicaments essentiels / PEV et ATC.",
+  "experimental": false,
+  "group": [
+    {
+      "element": [
+        {
+          "code": "TG-MED-A07CA",
+          "display": "Sels de réhydratation orale (SRO)",
+          "target": [
+            {
+              "code": "A07CA",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601386)",
+              "display": "Sels de réhydratation orale (SRO)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A10BA02",
+          "display": "Metformine",
+          "target": [
+            {
+              "code": "A10BA02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600712)",
+              "display": "Metformine",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A10BB01",
+          "display": "Glibenclamide",
+          "target": [
+            {
+              "code": "A10BB01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600744)",
+              "display": "Glibenclamide",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A11CA01",
+          "display": "Vitamine A (rétinol)",
+          "target": [
+            {
+              "code": "A11CA01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601618)",
+              "display": "Vitamine A (rétinol)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-A12CB01",
+          "display": "Sulfate de zinc pédiatrique",
+          "target": [
+            {
+              "code": "A12CB01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601445)",
+              "display": "Sulfate de zinc pédiatrique",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-B03AA07",
+          "display": "Sulfate ferreux + acide folique",
+          "target": [
+            {
+              "code": "B03AA07",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601420)",
+              "display": "Sulfate ferreux + acide folique",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-C08CA01",
+          "display": "Amlodipine",
+          "target": [
+            {
+              "code": "C08CA01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601782)",
+              "display": "Amlodipine",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-C09AA02",
+          "display": "Énalapril",
+          "target": [
+            {
+              "code": "C09AA02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601804)",
+              "display": "Énalapril",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-C09CA01",
+          "display": "Losartan",
+          "target": [
+            {
+              "code": "C09CA01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601822)",
+              "display": "Losartan",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-H01BB02",
+          "display": "Ocytocine (prévention hémorragie délivrance)",
+          "target": [
+            {
+              "code": "H01BB02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601664)",
+              "display": "Ocytocine (prévention hémorragie délivrance)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J01CA04",
+          "display": "Amoxicilline",
+          "target": [
+            {
+              "code": "J01CA04",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600021)",
+              "display": "Amoxicilline",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J04AK02",
+          "display": "4FDC (RHZE) Antituberculeux combiné",
+          "target": [
+            {
+              "code": "J04AK02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600375)",
+              "display": "4FDC (RHZE) Antituberculeux combiné",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J04AM06",
+          "display": "RH (Rifampicine + Isoniazide)",
+          "target": [
+            {
+              "code": "J04AM06",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600379)",
+              "display": "RH (Rifampicine + Isoniazide)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J05AJ03",
+          "display": "Dolutégravir (DTG)",
+          "target": [
+            {
+              "code": "J05AJ03",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600451)",
+              "display": "Dolutégravir (DTG)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J05AR13",
+          "display": "TLD (Ténofovir + Lamivudine + Dolutégravir)",
+          "target": [
+            {
+              "code": "J05AR13",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600461)",
+              "display": "TLD (Ténofovir + Lamivudine + Dolutégravir)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07AN01",
+          "display": "Vaccin BCG (Tuberculose)",
+          "target": [
+            {
+              "code": "J07AN01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600862)",
+              "display": "Vaccin BCG (Tuberculose)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07BD53",
+          "display": "Vaccin Rougeole-Rubéole (RR)",
+          "target": [
+            {
+              "code": "J07BD53",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600874)",
+              "display": "Vaccin Rougeole-Rubéole (RR)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07BF02",
+          "display": "Vaccin Poliomyélite Oral (VPO)",
+          "target": [
+            {
+              "code": "J07BF02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600885)",
+              "display": "Vaccin Poliomyélite Oral (VPO)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07BL01",
+          "display": "Vaccin Fièvre Jaune (VAA)",
+          "target": [
+            {
+              "code": "J07BL01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600890)",
+              "display": "Vaccin Fièvre Jaune (VAA)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-J07CA09",
+          "display": "Vaccin Pentavalent (DTC-HepB-Hib)",
+          "target": [
+            {
+              "code": "J07CA09",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21600898)",
+              "display": "Vaccin Pentavalent (DTC-HepB-Hib)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-P01BD51",
+          "display": "Sulfadoxine-pyriméthamine (TPI grossesse)",
+          "target": [
+            {
+              "code": "P01BD51",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604675)",
+              "display": "Sulfadoxine-pyriméthamine (TPI grossesse)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-P01BE03",
+          "display": "Artésunate injectable (paludisme grave)",
+          "target": [
+            {
+              "code": "P01BE03",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604683)",
+              "display": "Artésunate injectable (paludisme grave)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-P01BF01",
+          "display": "Artéméther et luméfantrine (ACT)",
+          "target": [
+            {
+              "code": "P01BF01",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604686)",
+              "display": "Artéméther et luméfantrine (ACT)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-R03AC02",
+          "display": "Salbutamol aérosol",
+          "target": [
+            {
+              "code": "R03AC02",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21601744)",
+              "display": "Salbutamol aérosol",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-MED-V06DX",
+          "display": "Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)",
+          "target": [
+            {
+              "code": "V06DX",
+              "comment": "Alignement ATC OMS validé (OMOP concept_id=21604555)",
+              "display": "Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ],
+      "source": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-local-medication",
+      "target": "http://www.whocc.no/atc"
+    }
+  ],
+  "id": "a7e47d1b-ed98-5f2b-a079-d001d6932ff3",
+  "language": "fr-TG",
+  "name": "CMTogoLocalToATC",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ConceptMap",
+  "status": "active",
+  "title": "Table d'alignement des médicaments essentiels et vaccins PEV vers ATC OMS",
+  "url": "http://interop-sante.gouv.tg/fhir/ConceptMap/cm-togo-local-to-atc",
+  "version": "1.0.0"
+}

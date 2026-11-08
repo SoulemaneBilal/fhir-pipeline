@@ -1,0 +1,43 @@
+{
+  "compose": {
+    "include": [
+      {
+        "concept": [
+          {
+            "code": "CHU",
+            "display": "Centre Hospitalier Universitaire (Niveau 4)"
+          },
+          {
+            "code": "CHR",
+            "display": "Centre Hospitalier Régional (Niveau 3)"
+          },
+          {
+            "code": "Hospital",
+            "display": "Centre Hospitalier Préfectoral / Hôpital de District (Niveau 2)"
+          },
+          {
+            "code": "CMS",
+            "display": "Centre Médico-Social (Niveau 1)"
+          },
+          {
+            "code": "USP",
+            "display": "Unité de Soins Périphériques (Niveau 1)"
+          }
+        ],
+        "system": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-facility-category"
+      }
+    ]
+  },
+  "date": "2026-11-08",
+  "description": "Niveaux et types d'établissements de soins du Togo (CHU, CHR, CHP/Hôpital, CMS, USP).",
+  "experimental": false,
+  "id": "8ffac949-348e-538b-b0a2-17dfd5dc8b73",
+  "language": "fr-TG",
+  "name": "VSTogoFacilityCategoriesFR",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ValueSet",
+  "status": "active",
+  "title": "Jeu de valeurs des catégories de la pyramide sanitaire du Togo (Français)",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-facility-categories-fr",
+  "version": "1.0.0"
+}

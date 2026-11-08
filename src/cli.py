@@ -69,6 +69,12 @@ from src.profiling import (
     generate_json_report,
     generate_markdown_report,
 )
+from src.terminology import (
+    export_terminology_fhir_resources,
+    fetch_athena_vocabularies,
+    run_terminology_mapping_pipeline,
+    validate_athena_cache,
+)
 from src.terminology.geography import (
     DEFAULT_GEOGRAPHY_PARQUET_PATH,
     generate_health_geography,
@@ -1432,19 +1438,133 @@ def terminology_map(
         float,
         typer.Option(
             "--threshold",
-            help="Seuil de similarité textuelle minimale pour validation automatique.",
+            help="Seuil de similarité textuelle minimale RapidFuzz (défaut: 85.0%).",
         ),
     ] = 85.0,
+    canonical_dir: Annotated[
+        Path,
+        typer.Option(
+            "--canonical-dir",
+            help="Répertoire des tables Parquet du modèle canonique (data/canonical/).",
+        ),
+    ] = Path("data/canonical"),
+    vocab_path: Annotated[
+        Path,
+        typer.Option(
+            "--vocab-path",
+            help="Chemin du catalogue Parquet de vocabulaires standardisés.",
+        ),
+    ] = DEFAULT_VOCAB_PARQUET_PATH,
+    output_path: Annotated[
+        Path,
+        typer.Option(
+            "--output-path",
+            help="Chemin de sortie du fichier Parquet d'alignements terminologiques.",
+        ),
+    ] = Path("data/canonical/terminology_mappings.parquet"),
+    report_dir: Annotated[
+        Path,
+        typer.Option(
+            "--report-dir",
+            help="Répertoire de génération des rapports d'alignement (.md et .json).",
+        ),
+    ] = Path("docs/reports"),
+    domain: Annotated[
+        str | None,
+        typer.Option(
+            "--domain",
+            "-d",
+            help="Filtrer par domaine OMOP (ex. Condition, Measurement, Drug).",
+        ),
+    ] = None,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Mode simulation sans écriture sur le disque.",
+        ),
+    ] = False,
 ) -> None:
-    """Exécute l'alignement terminologique."""
+    """Exécute l'alignement terminologique à 3 niveaux (Exact -> RapidFuzz -> Revue humaine)."""
     console.print(
-        f"[bold blue][TERMINOLOGY][/bold blue] Alignement terminologique (seuil RapidFuzz={threshold}%)."
+        f"[bold blue][TERMINOLOGY][/bold blue] Alignement terminologique à 3 niveaux "
+        f"(seuil RapidFuzz={threshold:.1f}%, dry-run={dry_run})."
+    )
+    report = run_terminology_mapping_pipeline(
+        canonical_dir=canonical_dir,
+        vocab_path=vocab_path,
+        output_parquet=output_path,
+        report_dir=report_dir,
+        threshold=threshold,
+        domain_filter=domain,
+        dry_run=dry_run,
+    )
+
+    dom_table = Table(
+        title=f"Synthèse des Taux de Mapping par Domaine (Seuil={report.threshold:.1f}%)",
+        header_style="bold cyan",
+    )
+    dom_table.add_column("Domaine", style="bold green", no_wrap=True)
+    dom_table.add_column("Termes", justify="right", no_wrap=True)
+    dom_table.add_column("Exact", justify="right", no_wrap=True)
+    dom_table.add_column("RapidFuzz", justify="right", no_wrap=True)
+    dom_table.add_column("Revue", justify="right", no_wrap=True)
+    dom_table.add_column("Taux", justify="right", style="bold yellow", no_wrap=True)
+    dom_table.add_column("Statuts", justify="right", no_wrap=True)
+
+    for d_name, m in report.domains.items():
+        dom_table.add_row(
+            d_name,
+            str(m.total_terms),
+            f"{m.exact_count} ({m.exact_rate_pct:.1f}%)",
+            str(m.approximate_count),
+            str(m.manual_review_count),
+            f"{m.mapping_rate_pct:.1f}%",
+            f"{m.validated_count} validé / {m.to_review_count} à revoir",
+        )
+    console.print(dom_table)
+
+    for d_name, m in report.domains.items():
+        console.print(
+            f"  • Domaine [bold cyan]{d_name}[/bold cyan] : {m.mapped_count}/{m.total_terms} mappés "
+            f"({m.mapping_rate_pct:.1f}%) — {m.validated_count} validé, {m.to_review_count} à revoir"
+        )
+
+    sample_table = Table(
+        title="Échantillon Audité de Correspondances Terminologiques",
+        header_style="bold magenta",
+    )
+    sample_table.add_column("Domaine", style="cyan")
+    sample_table.add_column("Code Source", style="dim")
+    sample_table.add_column("Libellé Source")
+    sample_table.add_column("Code Cible", style="bold green")
+    sample_table.add_column("Vocab", style="yellow")
+    sample_table.add_column("Niveau")
+    sample_table.add_column("Score", justify="right")
+    sample_table.add_column("Statut", style="bold")
+
+    for rec in report.audited_sample[:15]:
+        sample_table.add_row(
+            rec.domain,
+            rec.source_code or "-",
+            rec.source_term[:38],
+            rec.target_code or "None",
+            rec.target_vocabulary_id or "-",
+            rec.mapping_level.value,
+            f"{rec.similarity_score:.1f}%",
+            rec.status.value,
+        )
+    console.print(sample_table)
+
+    console.print(
+        f"[bold green]✓ Bilan global :[/bold green] {report.total_terms} termes "
+        f"({report.overall_mapping_rate_pct:.1f}% mappés, {len(report.manual_review_items)} en revue manuelle)."
     )
 
 
 @terminology_app.command(
     name="fetch-athena",
-    help="Télécharger les vocabulaires volumineux OHDSI Athena dans data/terminology_cache/ (ADR D-09).",
+    help="Télécharger ou matérialiser les vocabulaires OHDSI Athena dans data/terminology_cache/ (ADR D-09).",
 )
 def terminology_fetch_athena(
     cache_dir: Annotated[
@@ -1454,11 +1574,64 @@ def terminology_fetch_athena(
             help="Répertoire local de cache pour les tables Athena (exclu de git).",
         ),
     ] = Path("data/terminology_cache"),
+    vocab_path: Annotated[
+        Path,
+        typer.Option(
+            "--vocab-path",
+            help="Chemin du fichier Parquet mock pour la matérialisation hors-ligne.",
+        ),
+    ] = DEFAULT_VOCAB_PARQUET_PATH,
+    archive_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--archive-path",
+            help="Chemin optionnel d'une archive ZIP ou répertoire CSV OHDSI Athena local.",
+        ),
+    ] = None,
+    source_url: Annotated[
+        str | None,
+        typer.Option(
+            "--source-url",
+            help="URL externe optionnelle du bundle OHDSI Athena.",
+        ),
+    ] = None,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Simuler la matérialisation du cache Athena sans écriture disque.",
+        ),
+    ] = False,
 ) -> None:
-    """Télécharge les vocabulaires externes Athena."""
+    """Matérialise et valide le cache local OHDSI Athena (ADR D-09)."""
     console.print(
-        f"[bold blue][TERMINOLOGY][/bold blue] Téléchargement externe des vocabulaires Athena vers : [cyan]{cache_dir}[/cyan] (ADR D-09)."
+        f"[bold blue][TERMINOLOGY][/bold blue] Préparation du cache des vocabulaires Athena vers : "
+        f"[cyan]{cache_dir}[/cyan] (ADR D-09, dry-run={dry_run})."
     )
+    res = fetch_athena_vocabularies(
+        cache_dir=cache_dir,
+        vocab_path=vocab_path,
+        archive_path=archive_path,
+        source_url=source_url,
+        dry_run=dry_run,
+    )
+
+    t = Table(title=f"Cache Local OHDSI Athena ({res.mode})", header_style="bold cyan")
+    t.add_column("Table OMOP", style="cyan")
+    t.add_column("Enregistrements", justify="right", style="bold green")
+    for tbl_name, count in res.tables_written.items():
+        t.add_row(tbl_name, str(count))
+    console.print(t)
+
+    if not dry_run:
+        errs = validate_athena_cache(cache_dir)
+        if errs:
+            console.print(f"[bold red]Erreurs d'intégrité du cache Athena : {errs}[/bold red]")
+            raise typer.Exit(code=1)
+        console.print(
+            f"[bold green]✓ Cache Athena matérialisé et vérifié (SHA-256 conforme) :[/bold green] "
+            f"[cyan]{res.manifest_path}[/cyan]"
+        )
 
 
 @terminology_app.command(
@@ -1473,10 +1646,62 @@ def terminology_export_conceptmaps(
             help="Répertoire de sortie des ConceptMaps FHIR R4.",
         ),
     ] = Path("terminology/conceptmaps"),
+    valuesets_dir: Annotated[
+        Path,
+        typer.Option(
+            "--valuesets-dir",
+            help="Répertoire de sortie des ValueSets FHIR R4 en français (fr-TG).",
+        ),
+    ] = Path("terminology/valuesets"),
+    vocab_path: Annotated[
+        Path,
+        typer.Option(
+            "--vocab-path",
+            help="Chemin du catalogue Parquet de vocabulaires standardisés.",
+        ),
+    ] = DEFAULT_VOCAB_PARQUET_PATH,
+    mappings_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--mappings-path",
+            help="Chemin optionnel de la table Parquet d'alignements terminologiques.",
+        ),
+    ] = None,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Simuler l'export des ConceptMaps et ValueSets sans écriture disque.",
+        ),
+    ] = False,
 ) -> None:
-    """Exporte les ConceptMaps FHIR R4."""
+    """Exporte et valide les ConceptMaps et ValueSets FHIR R4 en français (`fr-TG`)."""
     console.print(
-        f"[bold blue][TERMINOLOGY][/bold blue] Exportation des ConceptMaps FHIR R4 dans : [cyan]{output_dir}[/cyan]."
+        f"[bold blue][TERMINOLOGY][/bold blue] Exportation des ConceptMaps FHIR R4 dans : "
+        f"[cyan]{output_dir}[/cyan] et ValueSets dans : [cyan]{valuesets_dir}[/cyan] (dry-run={dry_run})."
+    )
+    exported = export_terminology_fhir_resources(
+        output_dir=output_dir,
+        valuesets_dir=valuesets_dir,
+        vocab_path=vocab_path,
+        mappings_path=mappings_path,
+        dry_run=dry_run,
+    )
+
+    table = Table(
+        title="Ressources Terminologiques FHIR R4 Validées (fr-TG)",
+        header_style="bold cyan",
+    )
+    table.add_column("Type FHIR", style="bold magenta")
+    table.add_column("Fichier JSON", style="cyan")
+    for p in exported["concept_maps"]:
+        table.add_row("ConceptMap", str(p))
+    for p in exported["value_sets"]:
+        table.add_row("ValueSet", str(p))
+    console.print(table)
+    console.print(
+        f"[bold green]✓ {len(exported['concept_maps'])} ConceptMaps et "
+        f"{len(exported['value_sets'])} ValueSets R4 validés.[/bold green]"
     )
 
 

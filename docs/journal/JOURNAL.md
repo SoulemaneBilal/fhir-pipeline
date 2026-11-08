@@ -496,3 +496,32 @@
   - **Qualité du code et linters** : `uv run ruff check` et `uv run ruff format --check` validés avec **0 erreur et 0 avertissement**.
   - **Sanctuarisation de l'Hôte Docker** : Préservation absolue de l'état de santé et de fonctionnement des conteneurs d'infrastructure.
 - **Statut de l'étape** : Terminée avec succès, vérifiée rigoureusement sur toutes les dimensions, documentée et prête pour l'audit forensic.
+
+---
+
+## [2026-11-08] — Étape 10 : Terminologies, Alignement 3 Niveaux, Cache Athena et ConceptMaps FHIR R4
+
+- **Agent exécutant** : Équipe Terminologie & Interopérabilité Sémantique (`worker_etape10`)
+- **Objectifs visés (R1 à R4)** :
+  1. **R1 (Non-régression)** : Préserver 100 % des tests des Étapes 0 à 9 sans aucune régression.
+  2. **R2 (Cache Local OHDSI Athena & Store Analytique DuckDB — ADR D-09)** : Implémenter `TerminologyDuckDBStore`, `fetch_athena_vocabularies` et `validate_athena_cache` dans `src/terminology/athena.py` pour matérialiser localement (`data/terminology_cache/`, exclu de git) les tables `concept.parquet` (81 concepts), `concept_synonym.parquet` (162 synonymes FR/EN) et `concept_relationship.parquet` (81 relations `'Maps to'`) avec manifeste SHA-256 vérifié.
+  3. **R3 (Moteur d'Alignement Terminologique à 3 Niveaux & Gouvernance Zone Sensible #1)** : Implémenter `TerminologyMapper` et `run_terminology_mapping_pipeline` dans `src/terminology/mapper.py` ainsi que les schémas Pydantic v2 stricts (`src/terminology/schemas.py`) garantissant :
+     - **Niveau 1 (`EXACT` — `EXACT_CODE` / `EXACT_TERM`)** : Statut `'validé'` (couvert par `VAL-002`) sur les 9 pathologies prioritaires togolaises, constantes LOINC, médicaments essentiels ATC et vaccins PEV.
+     - **Niveau 2 (`APPROXIMATE` — `APPROXIMATE_RAPIDFUZZ` >= 85.0%)** : Statut obligatoirement `'à revoir'` (interdiction stricte par construction Pydantic du statut `'validé'`).
+     - **Niveau 3 (`MANUAL_REVIEW` — score < 85.0% ou terme vide)** : Interdiction stricte de promotion (`target_code = None`, `omop_concept_id = 0`, `standard_concept_id = 0`, statut `'à revoir'`), tout en conservant `candidate_code` et `candidate_display_fr` à titre indicatif pour l'arbitrage humain (`VAL-010`).
+  4. **R4 (Exports FHIR R4 `ConceptMap` & `ValueSet` en Français `fr-TG` & CLI Typer)** : Implémenter `src/terminology/fhir_exports.py` et les sous-commandes CLI `pipeline terminology map`, `pipeline terminology fetch-athena` et `pipeline terminology export-conceptmaps`.
+- **Livrables et Métriques Certifiées** :
+  - **Alignement du Lakehouse Canonique (`data/canonical/terminology_mappings.parquet`)** :
+    * **55 termes cliniques distincts** analysés (4 797 occurrences totales) avec identifiants déterministes UUID v5 et reproductibilité Parquet bit-à-bit.
+    * **Taux global de mapping** : **90,91 %** (50/55 termes alignés : 45 Niveau 1 `EXACT` `'validé'`, 5 Niveau 2 `APPROXIMATE` `'à revoir'`, 5 Niveau 3 `MANUAL_REVIEW` `'à revoir'`).
+    * Détail par domaine OMOP : `Condition` **88,00 %** (22/25), `Measurement` **92,31 %** (12/13), `Drug` **94,12 %** (16/17).
+  - **Ressources FHIR R4 Validées (`fhir.resources.R4B`)** :
+    * **5 `ConceptMap`** (`terminology/conceptmaps/*.json`) : `cm-togo-local-to-icd10`, `cm-togo-icd10-to-snomed`, `cm-togo-local-to-loinc`, `cm-togo-local-to-atc`, `cm-togo-unified-clinical`.
+    * **7 `ValueSet` en français `fr-TG`** (`terminology/valuesets/*.json`) : `vs-togo-priority-conditions-fr`, `vs-togo-vital-signs-lab-fr`, `vs-togo-essential-medications-fr`, `vs-togo-pev-vaccines-fr`, `vs-togo-facility-categories-fr`, `vs-togo-health-regions-fr`, `vs-togo-health-districts-fr`.
+  - **Rapports et Gouvernance** :
+    * Rapports d'audit générés dans `docs/reports/terminology_mapping_report.md` et `docs/reports/terminology_mapping_report.json`.
+    * Point d'arbitrage `VAL-010` consigné dans `docs/journal/A_VALIDER.md`.
+- **Résultats de Validation** :
+  - `STRICT_E2E=1 uv run pytest tests/test_terminology_mapping.py tests/test_cli_terminology.py -v` : **106 passed, 0 skipped, 0 failed**.
+  - Qualité et formatage du code : `uv run ruff check .` et `uv run ruff format --check .` validés avec **0 erreur**.
+- **Statut de l'étape** : Terminée avec succès et prête pour l'audit indépendant.

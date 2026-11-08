@@ -1,0 +1,199 @@
+{
+  "compose": {
+    "include": [
+      {
+        "concept": [
+          {
+            "code": "TG-CEN-BLI",
+            "display": "District sanitaire de Blitta (Centrale)"
+          },
+          {
+            "code": "TG-CEN-MO",
+            "display": "District sanitaire de Mô (Centrale)"
+          },
+          {
+            "code": "TG-CEN-SOT",
+            "display": "District sanitaire de Sotouboua (Centrale)"
+          },
+          {
+            "code": "TG-CEN-TCH",
+            "display": "District sanitaire de Tchamba (Centrale)"
+          },
+          {
+            "code": "TG-CEN-TCJ",
+            "display": "District sanitaire de Tchaoudjo (Centrale)"
+          },
+          {
+            "code": "TG-KAR-ASS",
+            "display": "District sanitaire de Assoli (Kara)"
+          },
+          {
+            "code": "TG-KAR-BAS",
+            "display": "District sanitaire de Bassar (Kara)"
+          },
+          {
+            "code": "TG-KAR-BIN",
+            "display": "District sanitaire de Binah (Kara)"
+          },
+          {
+            "code": "TG-KAR-DAN",
+            "display": "District sanitaire de Dankpen (Kara)"
+          },
+          {
+            "code": "TG-KAR-DOU",
+            "display": "District sanitaire de Doufelgou (Kara)"
+          },
+          {
+            "code": "TG-KAR-KER",
+            "display": "District sanitaire de Kéran (Kara)"
+          },
+          {
+            "code": "TG-KAR-KOZ",
+            "display": "District sanitaire de Kozah (Kara)"
+          },
+          {
+            "code": "TG-LOM-AGO",
+            "display": "District sanitaire de Agoè-Nyivé (Grand Lomé)"
+          },
+          {
+            "code": "TG-LOM-DS1",
+            "display": "District sanitaire de District Sanitaire N°1 (Grand Lomé)"
+          },
+          {
+            "code": "TG-LOM-DS2",
+            "display": "District sanitaire de District Sanitaire N°2 (Grand Lomé)"
+          },
+          {
+            "code": "TG-LOM-DS3",
+            "display": "District sanitaire de District Sanitaire N°3 (Grand Lomé)"
+          },
+          {
+            "code": "TG-LOM-DS4",
+            "display": "District sanitaire de District Sanitaire N°4 (Grand Lomé)"
+          },
+          {
+            "code": "TG-LOM-DS5",
+            "display": "District sanitaire de District Sanitaire N°5 (Grand Lomé)"
+          },
+          {
+            "code": "TG-LOM-GOL",
+            "display": "District sanitaire de Golfe (Grand Lomé)"
+          },
+          {
+            "code": "TG-MAR-AVE",
+            "display": "District sanitaire de Avé (Maritime)"
+          },
+          {
+            "code": "TG-MAR-BAS",
+            "display": "District sanitaire de Bas-Mono (Maritime)"
+          },
+          {
+            "code": "TG-MAR-LAC",
+            "display": "District sanitaire de Lacs (Maritime)"
+          },
+          {
+            "code": "TG-MAR-VO",
+            "display": "District sanitaire de Vo (Maritime)"
+          },
+          {
+            "code": "TG-MAR-YOT",
+            "display": "District sanitaire de Yoto (Maritime)"
+          },
+          {
+            "code": "TG-MAR-ZIO",
+            "display": "District sanitaire de Zio (Maritime)"
+          },
+          {
+            "code": "TG-PLA-AGU",
+            "display": "District sanitaire de Agou (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-AKE",
+            "display": "District sanitaire de Akébou (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-AMO",
+            "display": "District sanitaire de Amou (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-ANI",
+            "display": "District sanitaire de Anié (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-DAN",
+            "display": "District sanitaire de Danyi (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-EST",
+            "display": "District sanitaire de Est-Mono (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-HAH",
+            "display": "District sanitaire de Haho (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-KLO",
+            "display": "District sanitaire de Kloto (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-KPE",
+            "display": "District sanitaire de Kpélé (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-MOY",
+            "display": "District sanitaire de Moyen-Mono (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-OGU",
+            "display": "District sanitaire de Ogou (Plateaux)"
+          },
+          {
+            "code": "TG-PLA-WAW",
+            "display": "District sanitaire de Wawa (Plateaux)"
+          },
+          {
+            "code": "TG-SAV-CIN",
+            "display": "District sanitaire de Cinkassé (Savanes)"
+          },
+          {
+            "code": "TG-SAV-KPE",
+            "display": "District sanitaire de Kpendjal (Savanes)"
+          },
+          {
+            "code": "TG-SAV-KPO",
+            "display": "District sanitaire de Kpendjal-Ouest (Savanes)"
+          },
+          {
+            "code": "TG-SAV-OTI",
+            "display": "District sanitaire de Oti (Savanes)"
+          },
+          {
+            "code": "TG-SAV-OTS",
+            "display": "District sanitaire de Oti-Sud (Savanes)"
+          },
+          {
+            "code": "TG-SAV-TAN",
+            "display": "District sanitaire de Tandjouaré (Savanes)"
+          },
+          {
+            "code": "TG-SAV-TON",
+            "display": "District sanitaire de Tône (Savanes)"
+          }
+        ],
+        "system": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-health-district"
+      }
+    ]
+  },
+  "date": "2026-11-08",
+  "description": "Les 44 districts sanitaires officiels du Togo rattachés aux 6 régions sanitaires.",
+  "experimental": false,
+  "id": "f970b27f-382b-5fb9-838f-e5d6ee0f9eb8",
+  "language": "fr-TG",
+  "name": "VSTogoHealthDistrictsFR",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ValueSet",
+  "status": "active",
+  "title": "Jeu de valeurs des 44 districts sanitaires du Togo (ADR D-08)",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-health-districts-fr",
+  "version": "1.0.0"
+}

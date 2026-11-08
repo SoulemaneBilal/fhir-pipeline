@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-08",
+  "description": "Correspondances entre les examens de laboratoire / constantes vitales togolais et LOINC.",
+  "experimental": false,
+  "group": [
+    {
+      "element": [
+        {
+          "code": "TG-OBS-11884-4",
+          "display": "Âge gestationnel",
+          "target": [
+            {
+              "code": "11884-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3006322)",
+              "display": "Âge gestationnel",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-1558-6",
+          "display": "Glycémie à jeun sérum/plasma",
+          "target": [
+            {
+              "code": "1558-6",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004502)",
+              "display": "Glycémie à jeun sérum/plasma",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-2345-7",
+          "display": "Glycémie à jeun",
+          "target": [
+            {
+              "code": "2345-7",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004501)",
+              "display": "Glycémie à jeun",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-24467-3",
+          "display": "Numération des lymphocytes CD4",
+          "target": [
+            {
+              "code": "24467-3",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3023103)",
+              "display": "Numération des lymphocytes CD4",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-25836-8",
+          "display": "Charge virale plasmatique VIH-1",
+          "target": [
+            {
+              "code": "25836-8",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3016723)",
+              "display": "Charge virale plasmatique VIH-1",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-29463-7",
+          "display": "Poids corporel",
+          "target": [
+            {
+              "code": "29463-7",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3025315)",
+              "display": "Poids corporel",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-4548-4",
+          "display": "Hémoglobine glyquée (HbA1c)",
+          "target": [
+            {
+              "code": "4548-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004410)",
+              "display": "Hémoglobine glyquée (HbA1c)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-56072-2",
+          "display": "Périmètre brachial (PB)",
+          "target": [
+            {
+              "code": "56072-2",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40760447)",
+              "display": "Périmètre brachial (PB)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-58900-2",
+          "display": "Test de Diagnostic Rapide (TDR) Paludisme",
+          "target": [
+            {
+              "code": "58900-2",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40757603)",
+              "display": "Test de Diagnostic Rapide (TDR) Paludisme",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-59408-5",
+          "display": "Saturation pulsée en oxygène (SpO2)",
+          "target": [
+            {
+              "code": "59408-5",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40762499)",
+              "display": "Saturation pulsée en oxygène (SpO2)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-718-7",
+          "display": "Taux d'hémoglobine",
+          "target": [
+            {
+              "code": "718-7",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3000963)",
+              "display": "Taux d'hémoglobine",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-75622-1",
+          "display": "Test rapide dépistage VIH 1 et 2",
+          "target": [
+            {
+              "code": "75622-1",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3034509)",
+              "display": "Test rapide dépistage VIH 1 et 2",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-82810-3",
+          "display": "Statut de grossesse",
+          "target": [
+            {
+              "code": "82810-3",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3006323)",
+              "display": "Statut de grossesse",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8302-2",
+          "display": "Taille corporelle",
+          "target": [
+            {
+              "code": "8302-2",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3036277)",
+              "display": "Taille corporelle",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8310-5",
+          "display": "Température corporelle",
+          "target": [
+            {
+              "code": "8310-5",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3020891)",
+              "display": "Température corporelle",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8462-4",
+          "display": "Pression artérielle diastolique (PAD)",
+          "target": [
+            {
+              "code": "8462-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3012888)",
+              "display": "Pression artérielle diastolique (PAD)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8480-6",
+          "display": "Pression artérielle systolique (PAS)",
+          "target": [
+            {
+              "code": "8480-6",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3004249)",
+              "display": "Pression artérielle systolique (PAS)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-8867-4",
+          "display": "Fréquence cardiaque",
+          "target": [
+            {
+              "code": "8867-4",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3027598)",
+              "display": "Fréquence cardiaque",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-89270-3",
+          "display": "Percentile du périmètre brachial (MUAC)",
+          "target": [
+            {
+              "code": "89270-3",
+              "comment": "Alignement LOINC validé (OMOP concept_id=40760448)",
+              "display": "Percentile du périmètre brachial (MUAC)",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-89371-9",
+          "display": "GeneXpert MTB/RIF crachats",
+          "target": [
+            {
+              "code": "89371-9",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3020287)",
+              "display": "GeneXpert MTB/RIF crachats",
+              "equivalence": "equal"
+            }
+          ]
+        },
+        {
+          "code": "TG-OBS-9279-1",
+          "display": "Fréquence respiratoire",
+          "target": [
+            {
+              "code": "9279-1",
+              "comment": "Alignement LOINC validé (OMOP concept_id=3024171)",
+              "display": "Fréquence respiratoire",
+              "equivalence": "equal"
+            }
+          ]
+        }
+      ],
+      "source": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-local-observation",
+      "target": "http://loinc.org"
+    }
+  ],
+  "id": "bd7ee1d2-93de-5eab-bf5c-d14a76401277",
+  "language": "fr-TG",
+  "name": "CMTogoLocalToLOINC",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ConceptMap",
+  "status": "active",
+  "title": "Table d'alignement des constantes vitales et examens biologiques vers LOINC",
+  "url": "http://interop-sante.gouv.tg/fhir/ConceptMap/cm-togo-local-to-loinc",
+  "version": "1.0.0"
+}

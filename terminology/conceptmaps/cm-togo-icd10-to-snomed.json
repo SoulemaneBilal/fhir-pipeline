@@ -1,0 +1,238 @@
+{
+  "date": "2026-11-08",
+  "description": "Alignement des codes diagnostics CIM-10 des 9 pathologies prioritaires vers SNOMED CT.",
+  "experimental": false,
+  "group": [
+    {
+      "element": [
+        {
+          "code": "A09.0",
+          "display": "Gastro-entérite d'origine infectieuse",
+          "target": [
+            {
+              "code": "62315008",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=196523)",
+              "display": "Diarrhée",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "A15.0",
+          "display": "Tuberculose pulmonaire confirmée par microscopie",
+          "target": [
+            {
+              "code": "154283005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=253954)",
+              "display": "Tuberculose pulmonaire",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "A16.2",
+          "display": "Tuberculose pulmonaire sans confirmation bactériologique",
+          "target": [
+            {
+              "code": "154283005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=253954)",
+              "display": "Tuberculose pulmonaire",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B20",
+          "display": "Maladie par le VIH avec maladies infectieuses et parasitaires",
+          "target": [
+            {
+              "code": "86406008",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=439727)",
+              "display": "Infection à VIH",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B24",
+          "display": "Infection par le virus de l'immunodéficience humaine (VIH)",
+          "target": [
+            {
+              "code": "86406008",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=439727)",
+              "display": "Infection à VIH",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B50.0",
+          "display": "Paludisme grave avec complications cérébrales",
+          "target": [
+            {
+              "code": "61462000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=435308)",
+              "display": "Paludisme (Concept standard)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B50.9",
+          "display": "Paludisme à Plasmodium falciparum",
+          "target": [
+            {
+              "code": "61462000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=435308)",
+              "display": "Paludisme (Concept standard)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "B54",
+          "display": "Paludisme sans précision",
+          "target": [
+            {
+              "code": "61462000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=435308)",
+              "display": "Paludisme (Concept standard)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E10.9",
+          "display": "Diabète de type 1 sans complication",
+          "target": [
+            {
+              "code": "46635009",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=201254)",
+              "display": "Diabète de type 1",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E11.9",
+          "display": "Diabète de type 2 sans complication",
+          "target": [
+            {
+              "code": "44054006",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=201826)",
+              "display": "Diabète de type 2",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E43",
+          "display": "Malnutrition protéino-énergétique sévère (MAS)",
+          "target": [
+            {
+              "code": "238108007",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4323447)",
+              "display": "Malnutrition aiguë sévère",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "E44.0",
+          "display": "Malnutrition protéino-énergétique modérée (MAM)",
+          "target": [
+            {
+              "code": "238107002",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4323448)",
+              "display": "Malnutrition aiguë modérée",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "I10",
+          "display": "Hypertension artérielle essentielle",
+          "target": [
+            {
+              "code": "59621000",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=320128)",
+              "display": "Hypertension artérielle",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "J06.9",
+          "display": "Infection aiguë des voies respiratoires supérieures",
+          "target": [
+            {
+              "code": "195708003",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4168213)",
+              "display": "Infection respiratoire aiguë (IRA)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "J18.9",
+          "display": "Pneumopathie aiguë sans précision",
+          "target": [
+            {
+              "code": "233604007",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=255848)",
+              "display": "Pneumonie",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "O80",
+          "display": "Accouchement unique spontané",
+          "target": [
+            {
+              "code": "236973005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4066440)",
+              "display": "Accouchement normal",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "O82",
+          "display": "Accouchement unique par césarienne",
+          "target": [
+            {
+              "code": "236973005",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4066440)",
+              "display": "Accouchement normal",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "Z34.0",
+          "display": "Surveillance de première grossesse normale (CPN)",
+          "target": [
+            {
+              "code": "169446002",
+              "comment": "Pivot standard OMOP CDM 5.4 (standard_concept_id=4216356)",
+              "display": "Soins prénatals (CPN)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ],
+      "source": "http://hl7.org/fhir/sid/icd-10",
+      "target": "http://snomed.info/sct"
+    }
+  ],
+  "id": "62ce0408-85ab-57c4-a35e-2200b6d7aa87",
+  "language": "fr-TG",
+  "name": "CMTogoICD10ToSNOMED",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ConceptMap",
+  "status": "active",
+  "title": "Table de correspondance CIM-10 vers SNOMED CT (Pivot OMOP CDM 5.4)",
+  "url": "http://interop-sante.gouv.tg/fhir/ConceptMap/cm-togo-icd10-to-snomed",
+  "version": "1.0.0"
+}

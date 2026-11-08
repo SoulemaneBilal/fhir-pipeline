@@ -1,0 +1,107 @@
+{
+  "compose": {
+    "include": [
+      {
+        "concept": [
+          {
+            "code": "11884-4",
+            "display": "Âge gestationnel"
+          },
+          {
+            "code": "1558-6",
+            "display": "Glycémie à jeun sérum/plasma"
+          },
+          {
+            "code": "2345-7",
+            "display": "Glycémie à jeun"
+          },
+          {
+            "code": "24467-3",
+            "display": "Numération des lymphocytes CD4"
+          },
+          {
+            "code": "25836-8",
+            "display": "Charge virale plasmatique VIH-1"
+          },
+          {
+            "code": "29463-7",
+            "display": "Poids corporel"
+          },
+          {
+            "code": "4548-4",
+            "display": "Hémoglobine glyquée (HbA1c)"
+          },
+          {
+            "code": "56072-2",
+            "display": "Périmètre brachial (PB)"
+          },
+          {
+            "code": "58900-2",
+            "display": "Test de Diagnostic Rapide (TDR) Paludisme"
+          },
+          {
+            "code": "59408-5",
+            "display": "Saturation pulsée en oxygène (SpO2)"
+          },
+          {
+            "code": "718-7",
+            "display": "Taux d'hémoglobine"
+          },
+          {
+            "code": "75622-1",
+            "display": "Test rapide dépistage VIH 1 et 2"
+          },
+          {
+            "code": "82810-3",
+            "display": "Statut de grossesse"
+          },
+          {
+            "code": "8302-2",
+            "display": "Taille corporelle"
+          },
+          {
+            "code": "8310-5",
+            "display": "Température corporelle"
+          },
+          {
+            "code": "8462-4",
+            "display": "Pression artérielle diastolique (PAD)"
+          },
+          {
+            "code": "8480-6",
+            "display": "Pression artérielle systolique (PAS)"
+          },
+          {
+            "code": "8867-4",
+            "display": "Fréquence cardiaque"
+          },
+          {
+            "code": "89270-3",
+            "display": "Percentile du périmètre brachial (MUAC)"
+          },
+          {
+            "code": "89371-9",
+            "display": "GeneXpert MTB/RIF crachats"
+          },
+          {
+            "code": "9279-1",
+            "display": "Fréquence respiratoire"
+          }
+        ],
+        "system": "http://loinc.org"
+      }
+    ]
+  },
+  "date": "2026-11-08",
+  "description": "Codes LOINC avec libellés officiels en français pour les signes vitaux et la biologie au Togo.",
+  "experimental": false,
+  "id": "691a188e-085b-533a-8546-1693cabdcd3c",
+  "language": "fr-TG",
+  "name": "VSTogoVitalSignsLabFR",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ValueSet",
+  "status": "active",
+  "title": "Jeu de valeurs des constantes vitales et examens biologiques LOINC (Français)",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-vital-signs-lab-fr",
+  "version": "1.0.0"
+}

@@ -122,6 +122,9 @@ coverage.xml
 !/data/reference/sample_*
 !/data/reference/togo_health_geography.parquet
 
+/data/terminology_cache/*
+!/data/terminology_cache/.gitkeep
+
 
 # ------------------------------------------------------------------------------
 # 7. Mémoire de coordination multi-agents

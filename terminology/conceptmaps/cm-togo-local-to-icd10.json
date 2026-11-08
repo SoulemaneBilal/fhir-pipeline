@@ -1,0 +1,262 @@
+{
+  "date": "2026-11-08",
+  "description": "Correspondances exactes entre les codes registres cliniques du Togo et la CIM-10 OMS.",
+  "experimental": false,
+  "group": [
+    {
+      "element": [
+        {
+          "code": "TG-DIAG-A090",
+          "display": "Gastro-entérite d'origine infectieuse",
+          "target": [
+            {
+              "code": "A09.0",
+              "comment": "Alignement exact validé (OMOP concept_id=45548694, VAL-002)",
+              "display": "Gastro-entérite d'origine infectieuse",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-A150",
+          "display": "Tuberculose pulmonaire confirmée par microscopie",
+          "target": [
+            {
+              "code": "A15.0",
+              "comment": "Alignement exact validé (OMOP concept_id=4134114, VAL-002)",
+              "display": "Tuberculose pulmonaire confirmée par microscopie",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-A162",
+          "display": "Tuberculose pulmonaire sans confirmation bactériologique",
+          "target": [
+            {
+              "code": "A16.2",
+              "comment": "Alignement exact validé (OMOP concept_id=4134115, VAL-002)",
+              "display": "Tuberculose pulmonaire sans confirmation bactériologique",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B20",
+          "display": "Maladie par le VIH avec maladies infectieuses et parasitaires",
+          "target": [
+            {
+              "code": "B20",
+              "comment": "Alignement exact validé (OMOP concept_id=43530725, VAL-002)",
+              "display": "Maladie par le VIH avec maladies infectieuses et parasitaires",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B24",
+          "display": "Infection par le virus de l'immunodéficience humaine (VIH)",
+          "target": [
+            {
+              "code": "B24",
+              "comment": "Alignement exact validé (OMOP concept_id=43530727, VAL-002)",
+              "display": "Infection par le virus de l'immunodéficience humaine (VIH)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B500",
+          "display": "Paludisme grave avec complications cérébrales",
+          "target": [
+            {
+              "code": "B50.0",
+              "comment": "Alignement exact validé (OMOP concept_id=4158560, VAL-002)",
+              "display": "Paludisme grave avec complications cérébrales",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B509",
+          "display": "Paludisme à Plasmodium falciparum",
+          "target": [
+            {
+              "code": "B50.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4158563, VAL-002)",
+              "display": "Paludisme à Plasmodium falciparum",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-B54",
+          "display": "Paludisme sans précision",
+          "target": [
+            {
+              "code": "B54",
+              "comment": "Alignement exact validé (OMOP concept_id=4158572, VAL-002)",
+              "display": "Paludisme sans précision",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E109",
+          "display": "Diabète de type 1 sans complication",
+          "target": [
+            {
+              "code": "E10.9",
+              "comment": "Alignement exact validé (OMOP concept_id=45543168, VAL-002)",
+              "display": "Diabète de type 1 sans complication",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E119",
+          "display": "Diabète de type 2 sans complication",
+          "target": [
+            {
+              "code": "E11.9",
+              "comment": "Alignement exact validé (OMOP concept_id=45543169, VAL-002)",
+              "display": "Diabète de type 2 sans complication",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E43",
+          "display": "Malnutrition protéino-énergétique sévère (MAS)",
+          "target": [
+            {
+              "code": "E43",
+              "comment": "Alignement exact validé (OMOP concept_id=45543187, VAL-002)",
+              "display": "Malnutrition protéino-énergétique sévère (MAS)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E440",
+          "display": "Malnutrition protéino-énergétique modérée (MAM)",
+          "target": [
+            {
+              "code": "E44.0",
+              "comment": "Alignement exact validé (OMOP concept_id=45543188, VAL-002)",
+              "display": "Malnutrition protéino-énergétique modérée (MAM)",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-E86",
+          "display": "Déshydratation aiguë",
+          "target": [
+            {
+              "code": "E86",
+              "comment": "Alignement exact validé (OMOP concept_id=433753, VAL-002)",
+              "display": "Déshydratation aiguë",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-I10",
+          "display": "Hypertension artérielle essentielle",
+          "target": [
+            {
+              "code": "I10",
+              "comment": "Alignement exact validé (OMOP concept_id=45576870, VAL-002)",
+              "display": "Hypertension artérielle essentielle",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-J069",
+          "display": "Infection aiguë des voies respiratoires supérieures",
+          "target": [
+            {
+              "code": "J06.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4127087, VAL-002)",
+              "display": "Infection aiguë des voies respiratoires supérieures",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-J189",
+          "display": "Pneumopathie aiguë sans précision",
+          "target": [
+            {
+              "code": "J18.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4124847, VAL-002)",
+              "display": "Pneumopathie aiguë sans précision",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-J209",
+          "display": "Bronchite aiguë sans précision",
+          "target": [
+            {
+              "code": "J20.9",
+              "comment": "Alignement exact validé (OMOP concept_id=4127088, VAL-002)",
+              "display": "Bronchite aiguë sans précision",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-O80",
+          "display": "Accouchement unique spontané",
+          "target": [
+            {
+              "code": "O80",
+              "comment": "Alignement exact validé (OMOP concept_id=45572212, VAL-002)",
+              "display": "Accouchement unique spontané",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-O82",
+          "display": "Accouchement unique par césarienne",
+          "target": [
+            {
+              "code": "O82",
+              "comment": "Alignement exact validé (OMOP concept_id=45572214, VAL-002)",
+              "display": "Accouchement unique par césarienne",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "TG-DIAG-Z340",
+          "display": "Surveillance de première grossesse normale (CPN)",
+          "target": [
+            {
+              "code": "Z34.0",
+              "comment": "Alignement exact validé (OMOP concept_id=4181467, VAL-002)",
+              "display": "Surveillance de première grossesse normale (CPN)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ],
+      "source": "http://interop-sante.gouv.tg/fhir/CodeSystem/togo-local-diagnosis",
+      "target": "http://hl7.org/fhir/sid/icd-10"
+    }
+  ],
+  "id": "575fa5f0-e1a0-5d93-8a0a-5c07664d68ee",
+  "language": "fr-TG",
+  "name": "CMTogoLocalToICD10",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ConceptMap",
+  "status": "active",
+  "title": "Table d'alignement des diagnostics locaux togolais vers CIM-10 (ICD-10)",
+  "url": "http://interop-sante.gouv.tg/fhir/ConceptMap/cm-togo-local-to-icd10",
+  "version": "1.0.0"
+}

@@ -1,0 +1,43 @@
+{
+  "compose": {
+    "include": [
+      {
+        "concept": [
+          {
+            "code": "J07AN01",
+            "display": "Vaccin BCG (Tuberculose)"
+          },
+          {
+            "code": "J07BD53",
+            "display": "Vaccin Rougeole-Rubéole (RR)"
+          },
+          {
+            "code": "J07BF02",
+            "display": "Vaccin Poliomyélite Oral (VPO)"
+          },
+          {
+            "code": "J07BL01",
+            "display": "Vaccin Fièvre Jaune (VAA)"
+          },
+          {
+            "code": "J07CA09",
+            "display": "Vaccin Pentavalent (DTC-HepB-Hib)"
+          }
+        ],
+        "system": "http://www.whocc.no/atc"
+      }
+    ]
+  },
+  "date": "2026-11-08",
+  "description": "Vaccins essentiels PEV Togo (BCG, VPO, Pentavalent, Rougeole-Rubéole, Fièvre Jaune).",
+  "experimental": false,
+  "id": "b7987770-90ce-5b28-b5fb-e971378e4394",
+  "language": "fr-TG",
+  "name": "VSTogoPEVVaccinesFR",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "resourceType": "ValueSet",
+  "status": "active",
+  "title": "Jeu de valeurs des vaccins du Programme Élargi de Vaccination du Togo (Français)",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-pev-vaccines-fr",
+  "version": "1.0.0"
+}
