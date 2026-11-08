@@ -95,6 +95,9 @@ coverage.xml
 /data/silver/*
 !/data/silver/.gitkeep
 
+/data/canonical/*
+!/data/canonical/.gitkeep
+
 /data/gold/fhir/*
 !/data/gold/fhir/.gitkeep
 

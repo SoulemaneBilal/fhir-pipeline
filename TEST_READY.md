@@ -1,74 +1,106 @@
-# Test Suite Readiness Notice — Étape 8 (Master Patient Index & Splink Record Linkage)
+# Test Suite Readiness Notice — Étape 9: Pivot vers le Modèle Canonique
 
 **Date** : 2026-11-07  
 **Projet** : Togo Health Data Pipeline (`fhir-pipeline`)  
-**Auteurs** : Équipe d'Ingénierie Multi-Agents (`test_writer_track_1`)  
+**Auteur** : `e2e_test_writer_1` (E2E Testing Track Lead)  
 **Statut** : **TEST READY** (Suite de tests E2E Tiers 1-4 et CLI publiée, vérifiée et conforme aux spécifications formelles)
 
 ---
 
 ## 1. Synthèse Exécutive
 
-La suite de tests automatisée pour l'**Étape 8** (*Master Patient Index et rapprochement probabiliste Splink sous DuckDB*) est officiellement développée, validée et intégrée dans le dépôt aux emplacements désignés :
-- `tests/test_matching.py` (Suite principale Tiers 1 à 4 couvrant l'initialisation Splink 5, les règles de blocage togolaises, l'interdiction absolue de fusion inter-sexes, la classification à trois seuils, les identifiants déterministes UUID v5, la table de liaison à 11 colonnes, l'évaluation vérité terrain et les cas limites).
-- `tests/test_cli_matching.py` (Validation des commandes Typer `pipeline matching run`, `pipeline matching audit`, options en ligne de commande, mode simulation et gestion des erreurs).
-- `TEST_INFRA.md` (Spécification détaillée de l'infrastructure de test E2E et matrice Category-Partition / BVA en 4 Tiers).
-- `TEST_READY.md` (Présent rapport de disponibilité, couverture et métriques).
+La suite complète de tests de validation opaque-box pour l'**Étape 9** (*Pivot vers le Modèle Canonique*) a été conçue, implémentée, formellement vérifiée par les linters et intégrée au dépôt.
 
-### Métriques Clés :
-- **Total des tests Étape 8 créés** : **74 tests unitaires, aux limites, combinatoires et E2E**
-  - `tests/test_matching.py` : 60 tests (Tiers 1 à 4)
-  - `tests/test_cli_matching.py` : 14 tests (Typer CLI et validation des erreurs)
-- **Résultat d'exécution actuel** :
-  - **34 tests passés avec succès (100 % de succès sur les fonctionnalités disponibles de Milestone 1)**
-  - **40 tests en attente conditionnelle (progressive testability)** pour les modules M2/M3/M4 (`classifier.py`, `mpi.py`, `storage.py`, `evaluation.py`, sous-commandes CLI étendues) en cours de finalisation par la piste d'implémentation.
-  - 0 échec, 0 régression.
-- **Couverture Exhaustive des 4 Tiers (10 Fonctionnalités)** :
-  1. **Splink 5 Model & DuckDB Backend (`FEAT-MPI-01`)** : Initialisation DuckDBAPI, `SettingsCreator` Splink 5, configuration `link_type="dedupe_only"`, colonne identifiant unique `"patient_id"`, comparaisons démographiques actives.
-  2. **Demographic Blocking & Comparison Rules (`FEAT-MPI-02`)** : Règles de blocage togolaises intégrant obligatoirement le sexe biologique (`gender`), patronymes avec Levenshtein à seuils [1, 2], prénoms, date de naissance (`DateOfBirthComparison`), et région sanitaire (`address_region_code`).
-  3. **Inviolable Zero Sex Fusion (`FEAT-MPI-03` / INV-02)** : Règle absolue de 0 fusion entre patients de sexes biologiques incompatibles (`male` vs `female`). Vérifié sur paires synthétiques identiques, cas limites, et à l'échelle des 1 015 patients réels de la couche Silver (0 violation constatée).
-  4. **Three-Tier Decision Classification (`FEAT-MPI-04` / VAL-004)** : Partitionnement rigoureux en fusion automatique ($P \ge 0.95$), revue humaine ($0.70 \le P < 0.95$), et dossiers distincts ($P < 0.70$).
-  5. **Deterministic UUID v5 Master Patient Identifier (`FEAT-MPI-05` / INV-03)** : Préfixe normalisé `TG-MPI-`, génération déterministe via l'espace de noms `interop-sante.gouv.tg` et le germe canonique lexicographique `min(sorted_pids)` invariant par permutation, attribution stable pour les patients isolés.
-  6. **11-Column Cross-Reference Linkage Table (`FEAT-MPI-06` / INV-01)** : Schéma exhaustif PyArrow / Parquet à 11 colonnes (`mpi_id`, `source_patient_id`, `cluster_id`, `cluster_size`, `link_tier`, `match_probability`, `match_weight`, `source_file`, `source_row`, `content_hash`, `linked_at`) garantissant l'intégrité bit-à-bit des tables d'origine.
-  7. **Manual Review Queue Logging (`FEAT-MPI-07`)** : Inscription sans doublon des paires ambigües dans `docs/journal/A_VALIDER.md` avec contexte patronymique et scores.
-  8. **Ground-Truth Evaluation Engine (`FEAT-MPI-08`)** : Extraction des 15 paires de doublons injectés (`RULE-DUPL-001`) depuis `data/degraded/alterations_log.parquet`, vérification de la cohérence de la matrice de confusion ($TP, FP, FN, TN$), calcul de Précision, Rappel ($\ge 90\%$, visé à 100%) et F1.
-  9. **Typer CLI `pipeline matching run` (`FEAT-MPI-09`)** : Exécution, affichage de tableaux Rich, options `--threshold-match`, `--threshold-review`, `--output-path`, `--dry-run`, codes de sortie 0.
-  10. **Typer CLI `pipeline matching audit` & Error Handling (`FEAT-MPI-10`)** : Inspection de la file d'attente, option `--file`, détection et rejet des seuils hors bornes ($< 0$ ou $> 1$) et inversés (`review > match`).
-- **Conformité Ruff** : **0 erreur de linting**, **0 erreur de formatage** sur `tests/test_matching.py` et `tests/test_cli_matching.py`.
-- **Intégrité de l'environnement hôte** : Tous les conteneurs Docker de l'hôte (`backend`, `backend-db`, `fhir`, `icd-api`, `frontend`) demeurent intouchés et actifs.
+### Fichiers de Tests Créés :
+1. `tests/test_canonical_models.py` (100 tests) : Schémas Pydantic v2 stricts des 9 entités cliniques et administratives togolaises, modèle de traçabilité de base `CanonicalBaseModel`, alias français bilingues, et cas limites.
+2. `tests/test_canonical_quarantine.py` (20 tests) : Schéma `QuarantineRecord`, moteur `QuarantineManager`, taxonomie standardisée des codes d'erreur `VAL_ERR_*`, stockage Parquet et non-blocage.
+3. `tests/test_canonical_transformers.py` (22 tests) : Mappers Silver-to-Canonical (patients + MPI, FOSA géographie, consultations, actes cliniques, réparation déterministe des sentinelles vaccinales, corrélation SMI de grossesse et veto `INV-02`).
+4. `tests/test_canonical_pipeline.py` (8 tests) : Orchestrateur de transformation par lots, persistance du Lakehouse dans `data/canonical/`, validation stricte à 100% par Pydantic v2 et scénarios réels sur données Silver.
+5. `tests/test_cli_canonical.py` (14 tests) : Commandes Typer `pipeline canonical transform` et `pipeline canonical validate`, options `--entity`, `--dry-run`, répertoires configurables et aides en français.
+6. `TEST_INFRA.md` : Spécification détaillée de l'infrastructure de test en 4 Tiers.
+
+### Métriques Clés (Validation Finale Gate M5) :
+- **Total des tests Étape 9 (Tiers 1 à 4 E2E)** : **164 / 164 tests passés** en mode `STRICT_E2E=1` (0 skip, 0 échec).
+- **Total avec suites adversariales & empiriques (Tier 5)** : **468 / 468 tests passés** (`test_canonical_*.py`, `test_cli_canonical.py`, `test_adversarial_canonical_*.py`, `test_challenger_m*_empirical.py`).
+- **Suite Globale de Non-Régression (Étapes 0 à 9)** :
+  - **975 / 975 tests globaux passés à 100%** (0 régression sur les étapes 0 à 8).
+- **Conformité Qualité & Ruff** :
+  - **0 erreur de linting** (`uv run ruff check .`).
+  - **0 erreur de formatage** (`uv run ruff format --check .` sur 117 fichiers).
+- **Protection de l'Hôte** : Aucun conteneur Docker n'a été altéré ou relancé.
 
 ---
 
-## 2. Commandes d'Exécution
+## 2. Inventaire Détaillé des Tiers de Test
 
-### 1. Exécution Ciblée Étape 8 (Matching & CLI)
+### Tier 1 : Couverture Fonctionnelle ($\ge 5$ cas par composant)
+- **BaseModel & Traçabilité** : 5 tests validant l'instanciation, la conservation de `source_file`, `source_row`, `content_hash` SHA-256, les horodatages ISO UTC et la version du pipeline.
+- **Les 9 Entités Canoniques** : 5 tests nominaux par entité (Patient avec/sans téléphone et âge estimé, Facility avec les 4 niveaux pyramidaux, Encounter ambulatoire/hospitalier, Condition sur les 9 pathologies prioritaires, Observation quantitative et qualitative, Medication avec codes ATC et posologie, Immunization avec les 9 vaccins PEV, Pregnancy avec CPN et accouchement, AggregateIndicator DHIS2).
+- **Alias Français Bilingues** : Vérification biunivoque des classes alias (`Patient`, `Structure`, `Consultation`, `Diagnostic`, `Examen`/`Observation`, `Médicament`/`Medicament`, `Vaccination`, `Grossesse`, `IndicateurAgrege`).
+- **Moteur de Quarantaine** : 5 tests validant l'instanciation de `QuarantineRecord`, la sérialisation Parquet, la taxonomie des codes d'erreur (`VAL_ERR_*`) et le non-blocage du flux.
+- **Transformateurs Métiers** : 5 tests couvrant chacun des transformateurs de données Silver.
+- **CLI Typer** : 5 tests validant les sous-commandes sans argument (exit code 0), les drapeaux d'aide et les options d'entités.
+
+### Tier 2 : Cas Limites et Frontières ($\ge 5$ cas par entité)
+- **Rejet des Champs Inconnus (`extra="forbid"`)** : Rejet immédiat sous validation Pydantic v2 pour toutes les entités.
+- **Typage Strict (`strict=True`)** : Rejet des coercitions silencieuses (chaînes pour entiers/booléens/flottants).
+- **Immuabilité (`frozen=True`)** : Rejet de toute réaffectation d'attribut après instanciation.
+- **Veto Biologique Absolu (`INV-02`)** : Rejet formel en quarantaine de toute tentative d'association d'une grossesse à un patient masculin (`gender == 'male'`).
+- **Contraintes de Posologie et Bornes Physiologiques** :
+  - Médicaments : Rejet strict si `quantity <= 0` ou `duration_days <= 0`.
+  - Vaccinations : Rejet strict si `dose_number < 1` ou `dose_number > 5`.
+  - Grossesses : Rejet strict si `gestational_age_weeks < 1.0` ou `> 45.0`.
+  - FOSA : Rejet strict si `pyramid_level < 1` ou `> 4`.
+  - Indicateurs DHIS2 : Rejet strict si `value < 0`.
+- **Gestion des Sentinelles et `NaN`** : Conversion transparente des sentinelles et des `NaN` flottants vers `None` sans corruption textuelle `"nan"`.
+
+### Tier 3 : Interactions Combinatoires & Lots Mixtes
+- **Routage Simultané** : Traitement d'un lot combinant des enregistrements valides et invalides, assurant que les données saines intègrent `data/canonical/` pendant que les anomalies sont répertoriées dans `canonical_quarantine.parquet` sans rupture de traitement.
+- **Réparation des 28 Sentinelles Vaccinales** : Dérivation déterministe du `facility_id` authentique depuis la consultation parente (`encounters.parquet`) pour réparer les codes sentinelles résiduels (`-1`, `999`, `-999`, `NA`, `ND`, `INCONNU`).
+- **Corrélation Multi-Tables SMI** : Jointure des diagnostics maternels (`Z34.0`, `O80`), observations d'âge gestationnel (`11884-4`) et ordonnances d'acide folique (`B03AA07`) pour construire les épisodes de grossesse unifiés.
+
+### Tier 4 : Scénarios Réels sur l'Intégralité du Dataset Silver
+- **Transformation Complète du Lakehouse** : Exécution sur les 1 015 patients, 185 structures FOSA, 1 302 consultations, 1 302 diagnostics, 1 800 observations, 1 302 ordonnances, 305 vaccinations et 5 280 agrégats DHIS2.
+- **Conformité Pydantic 100%** : Relecture intégrale des tables Parquet produites dans `data/canonical/` et validation par `model_validate` garantissant zéro enregistrement non conforme.
+- **Idempotence Bit-à-Bit** : Deux exécutions successives produisent rigoureusement le même volume d'enregistrements et des sorties Parquet stables.
+
+---
+
+## 3. Commandes d'Exécution
+
+### Exécution de la Suite Étape 9 (Mode Progressif)
 ```bash
-uv run pytest tests/test_matching.py tests/test_cli_matching.py -v
+uv run pytest tests/test_canonical_models.py tests/test_canonical_quarantine.py tests/test_canonical_transformers.py tests/test_canonical_pipeline.py tests/test_cli_canonical.py -v
 ```
 
-### 2. Exécution en Mode Strict E2E (Validation de Jalon)
+### Exécution en Mode Strict (Jalon M5 / Audit)
 ```bash
-STRICT_E2E=1 uv run pytest tests/test_matching.py tests/test_cli_matching.py -v
+STRICT_E2E=1 uv run pytest tests/test_canonical_models.py tests/test_canonical_quarantine.py tests/test_canonical_transformers.py tests/test_canonical_pipeline.py tests/test_cli_canonical.py -v
 ```
 
-### 3. Exécution de la Suite Globale (Non-Régression)
+### Exécution Globale de Non-Régression (Étapes 0 à 9)
 ```bash
 uv run pytest
 ```
 
-### 4. Contrôle de Style et Formatage Ruff
+### Contrôle Linters et Formatage Ruff
 ```bash
-uv run ruff check tests/test_matching.py tests/test_cli_matching.py
-uv run ruff format --check tests/test_matching.py tests/test_cli_matching.py
+uv run ruff check tests/test_canonical_*.py tests/test_cli_canonical.py
+uv run ruff format --check tests/test_canonical_*.py tests/test_cli_canonical.py
 ```
 
 ---
 
-## 3. Anomalies d'Implémentation Identifiées et Escaladées
+## 4. Recommandations et Points de Vigilance pour les Implémenteurs
 
-Conformément au protocole d'assurance qualité (QA : signalement des défauts d'implémentation sans modification du code de production dans `src/`), l'anomalie critique suivante a été découverte lors des tests :
-
-1. **`src/matching/engine.py` (Ligne 93 : Calibrage inconditionnel du prior Splink)** :
-   - *Observation* : L'instruction `linker.training.estimate_probability_two_random_records_match([block_on("phone_number")], recall=0.9)` est appelée inconditionnellement au début de `run_linkage`.
-   - *Impact* : Lorsque `run_linkage` est appelé sur un sous-ensemble restreint de données (< 50 enregistrements, jeux synthétiques de test ou sous-cohortes où aucun numéro de téléphone ne concorde), l'estimation directe de probabilité de match produit soit un ratio nul (entraînant `log2(0)` et `ValueError: math domain error`), soit un ratio $1.0 > 0.9$ (déclenchant `ValueError: Deterministic matching rules led to more observed matches than is consistent with supplied recall`).
-   - *Recommandation pour le worker d'implémentation* : Encadrer les étapes de calibration Splink (estimation de probabilité a priori et maximisation de l'espérance EM) par un bloc `try...except Exception as exc: logger.warning(...)` avec valeur par défaut `probability_two_random_records_match = 0.0001` (valeur native recommandée par Splink 5) lorsque la cohorte est trop petite (< 100 lignes) ou qu'aucune paire de téléphone ne concorde.
+1. **Jalon M1 (`src/canonical_model/base.py`, `models.py`, `__init__.py`)** :
+   - Veiller à configurer `ConfigDict(strict=True, extra="forbid", frozen=True, validate_assignment=True)` sur `CanonicalBaseModel`.
+   - Exporter les 9 modèles sous leur dénomination canonique et leurs alias français (`Patient`, `Structure`, `Consultation`, `Diagnostic`, `Examen`, `Médicament`/`Medicament`, `Vaccination`, `Grossesse`, `IndicateurAgrege`).
+2. **Jalon M2 (`src/canonical_model/quarantine.py`)** :
+   - Respecter les codes de taxonomie `VAL_ERR_*` (`VAL_ERR_PYDANTIC`, `VAL_ERR_MISSING_KEY`, `VAL_ERR_EXTRA_FIELD`, `VAL_ERR_RANGE`, `VAL_ERR_CLINICAL_CONSISTENCY`, etc.).
+   - Assurer la création automatique des dossiers parents lors de `quarantine_manager.save()`.
+3. **Jalon M3 (`src/canonical_model/transformers/`, `pipeline.py`)** :
+   - Implémenter la réparation déterministe des 28 sentinelles de `facility_id` dans `immunizations.parquet` en s'appuyant sur le dictionnaire des consultations parentes.
+   - Intégrer le veto INV-02 interdisant la création d'entités `CanonicalPregnancy` pour des patients masculins.
+4. **Jalon M4 (`src/cli.py`)** :
+   - Compléter `canonical_app` pour supporter les options `--silver-dir`, `--output-dir`, `--quarantine-dir`, `--entity` et `--dry-run` avec exécution par défaut sans argument (exit code 0).

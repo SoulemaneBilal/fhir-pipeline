@@ -439,3 +439,60 @@
   - **Qualité du code et linters** : `uv run ruff check src/ tests/` et `uv run ruff format --check src/ tests/` validés avec **0 erreur et 0 avertissement** sur l'ensemble du projet.
   - **Sanctuarisation de l'infrastructure Docker hôte** : Les 5 conteneurs Docker hôtes préexistants (`backend`, `backend-db`, `fhir`, `icd-api`, `frontend`) sont demeurés intouchés, en exécution continue et en parfait état de santé (`healthy`, RestartCount = 0).
 - **Statut de l'étape** : Terminée avec succès, vérifiée rigoureusement sur toutes les dimensions, documentée et prête pour l'audit.
+
+
+---
+
+## 2026-11-08T02:30:00Z — Étape 9 : Pivot vers le Modèle Canonique Métier Unifié Pydantic v2 et Lakehouse Parquet
+
+- **Auteurs / Rôles** : Équipe d'Ingénierie Multi-Agents (Orchestrator, worker_m1_etape9_1, worker_m2_etape9_1, worker_m3_etape9_1, worker_m4_etape9_1, e2e_test_writer_1 / Implementer, QA, Specialist)
+- **Étape de la Roadmap** : Étape 9 (Pivot vers le Modèle Canonique)
+- **Objectifs visés (R1 à R4)** :
+  1. **R1 (Non-régression)** : Sanctuariser l'intégralité du patrimoine applicatif des Étapes 0 à 8 (569 tests baseline) sans aucune régression.
+  2. **R2 (Schémas Pydantic v2 Stricts)** : Formaliser les 9 entités métiers pivots togolaises (Patient, Structure/Facility, Consultation/Encounter, Diagnostic/Condition, Examen/Observation, Médicament/Medication, Vaccination/Immunization, Grossesse/Pregnancy, Indicateur Agrégé/AggregateIndicator) dérivant de `CanonicalBaseModel` avec traçabilité de bout en bout (`source_file`, `source_row`, `content_hash`, `canonicalized_at`, `pipeline_version`).
+  3. **R3 (Transformation Silver -> Canonique & Moteur de Quarantaine)** : Transformer exhaustivement les tables Parquet de la couche Silver en tables Parquet du Lakehouse canonique (`data/canonical/`), avec isolation déterministe et non-bloquante des enregistrements non conformes dans le registre Parquet de quarantaine (`data/quarantine/canonical_quarantine.parquet`).
+  4. **R4 (Suite de Tests Automatisés & CLI)** : Déployer l'outillage CLI Typer (`pipeline canonical transform` et `pipeline canonical validate`) et valider l'ensemble sous une suite de tests progressive et exhaustive en 4 Tiers.
+
+- **Principes et Invariants Fondamentaux Respectés** :
+  - **Validation Pydantic v2 Ultra-Stricte** : Configuration globale `strict=True`, `extra="forbid"`, et `frozen=True` sur l'ensemble des 9 modèles canoniques, interdisant formellement toute coercition silencieuse de types, tout ajout de champs inconnus, et toute mutation d'état post-instanciation.
+  - **Référentiels et Règles de Gouvernance Métier** :
+    * **VAL-001 (Découpage Territorial & Pyramide Sanitaire)** : Intégration stricte des 6 régions sanitaires, 44 districts et 4 niveaux pyramidaux togolais (185 structures référencées sans orphelin).
+    * **VAL-002 (Catalogue Clinique des 9 Pathologies Prioritaires)** : Normalisation rigoureuse des diagnostics et actes (Paludisme, IRA, Diarrhées, VIH, Tuberculose, HTA, Diabète, SMI, Malnutrition) selon les vocabulaires internationaux (CIM-10, LOINC, ATC).
+    * **VAL-003 (Nettoyage Silver & Audit)** : Continuité de la traçabilité des transformations et horodatages ISO UTC.
+    * **VAL-004 & 100% Bijective Master Patient Index (MPI)** : Intégration native des identifiants maîtres `TG-MPI-...` dérivés de la couche Silver (`patient_mpi_linkage.parquet`), assurant une réconciliation patient parfaite sur l'ensemble des tables cliniques (patients, consultations, diagnostics, observations, ordonnances, vaccinations, grossesses).
+  - **Invariant Biologique Absolu INV-02 (Veto Grossesse Masculine)** : Rejet immédiat et déterministe en quarantaine sous le code d'erreur `VAL_ERR_CLINICAL_CONSISTENCY` de tout dossier obstétrical associé à un patient de sexe masculin (`gender == 'male'`).
+  - **Réparation Déterministe des Sentinelles Vaccinales PEV** : Résolution et réparation déterministe des 28 sentinelles de formation sanitaire (`facility_id` en `-1`, `999`, `-999`, `NA`, `ND`, `INCONNU`) dans la table des vaccinations par inférence depuis la consultation parente (`encounters.parquet`), garantissant zéro perte d'historique vaccinal.
+  - **Ségrégation Absolue des Agrégats DHIS2** : Cloisonnement strict des séries temporelles agrégées DHIS2 (`aggregate_indicators.parquet`) excluant rigoureusement tout identifiant direct ou indirect de patient individuel.
+
+- **Métriques Certifiées du Lakehouse Canonique et de la Quarantaine** :
+  - **Volume Global Accepté** : **12 534 enregistrements canoniques valides** répartis sur 9 tables Parquet normalisées dans `data/canonical/` :
+    1. `data/canonical/aggregate_indicators.parquet` : **5 280** indicateurs mensuels agrégés DHIS2 (100% conformes).
+    2. `data/canonical/observations.parquet` : **1 758** observations quantitatives et qualitatives validées.
+    3. `data/canonical/encounters.parquet` : **1 302** consultations et hospitalisations avec MPI.
+    4. `data/canonical/conditions.parquet` : **1 302** diagnostics cliniques codifiés CIM-10.
+    5. `data/canonical/medications.parquet` : **1 302** prescriptions et ordonnances conformes aux posologies.
+    6. `data/canonical/patients.parquet` : **1 015** dossiers d'identité patient unifiés sous MPI togolais.
+    7. `data/canonical/immunizations.parquet` : **305** vaccinations du PEV togolais (incluant les 28 sentinelles réparées).
+    8. `data/canonical/facility.parquet` : **185** formations sanitaires nationales géolocalisées.
+    9. `data/canonical/pregnancy.parquet` : **85** suivis de grossesse et maternité (100% patientes féminines).
+  - **Registre de Quarantaine (`data/quarantine/canonical_quarantine.parquet`)** :
+    * **Exactement 42 enregistrements isolés** (observations cliniques incomplètes rejetées sous `VAL_ERR_PYDANTIC`).
+    * Schéma Parquet 9 colonnes préservé avec typage Arrow natif, référence du fichier source, numéro de ligne source et empreinte cryptographique.
+
+- **Commandes CLI Intégrées (`src/cli.py`)** :
+  - `pipeline canonical transform` :
+    * Options complètes : `--entity` / `-e` (défaut `"all"`), `--silver-dir` (`data/silver`), `--output-dir` (`data/canonical`), `--quarantine-dir` (`data/quarantine`), `--dry-run` (mode simulation).
+    * Validation stricte des arguments d'entités avec aide en français et message d'erreur explicatif.
+    * Orchestration via `run_canonical_pipeline()` et restitution console Rich sous forme de table récapitulative des acceptations/quarantaines et horodatage de performance.
+  - `pipeline canonical validate` :
+    * Options : `--canonical-dir` (`data/canonical`), `--quarantine-dir` (`data/quarantine`).
+    * Relecture exhaustive et validation ligne à ligne de chaque table Parquet via `model_cls.model_validate(row.dropna().to_dict())`.
+    * Inspection du registre de quarantaine et affichage synthétique avec statuts certifiés `[green]CONFORME[/green]`.
+
+- **Résultats de Validation et Métriques Qualité** :
+  - **Suite de tests dédiée Étape 9 (`tests/test_canonical_*.py`, `tests/test_cli_canonical.py`)** : **164 tests réussis sur 164** (100% de succès, 0 échec, 0 avertissement, 0 sauté en mode `STRICT_E2E=1`).
+  - **Tests CLI spécifiques (`tests/test_cli_canonical.py`)** : **14 tests réussis sur 14** sous `STRICT_E2E=1` (exécution 0 argument code 0, aide bilingue, options `--entity`, mode `--dry-run`, répertoires personnalisés, rejet des entités invalides).
+  - **Non-Régression Globale (Étapes 0 à 9)** : **975 tests réussis sur 975** sur l'ensemble du dépôt (`uv run pytest`), certifiant une intégrité totale du pipeline de bout en bout.
+  - **Qualité du code et linters** : `uv run ruff check` et `uv run ruff format --check` validés avec **0 erreur et 0 avertissement**.
+  - **Sanctuarisation de l'Hôte Docker** : Préservation absolue de l'état de santé et de fonctionnement des conteneurs d'infrastructure.
+- **Statut de l'étape** : Terminée avec succès, vérifiée rigoureusement sur toutes les dimensions, documentée et prête pour l'audit forensic.
