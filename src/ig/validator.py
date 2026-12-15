@@ -539,6 +539,32 @@ class ResourceValidator:
                     )
                 )
 
+        components = resource.get("component")
+        if isinstance(components, list):
+            for idx, comp in enumerate(components):
+                if not isinstance(comp, dict):
+                    continue
+                comp_vq = comp.get("valueQuantity")
+                if isinstance(comp_vq, dict):
+                    if comp_vq.get("system") != URI_UCUM:
+                        errors.append(
+                            ValidationErrorDetail(
+                                severity="error",
+                                path=f"Observation.component[{idx}].valueQuantity.system",
+                                message=f"component.valueQuantity.system doit être strictement '{URI_UCUM}'.",
+                                rule_id="TOGO-OBS-UCUM-SYSTEM",
+                            )
+                        )
+                    if not comp_vq.get("code") or not comp_vq.get("unit"):
+                        errors.append(
+                            ValidationErrorDetail(
+                                severity="error",
+                                path=f"Observation.component[{idx}].valueQuantity",
+                                message="component.valueQuantity.unit et code UCUM obligatoires.",
+                                rule_id="TOGO-OBS-UCUM-CODE",
+                            )
+                        )
+
     def _check_togo_procedure(
         self,
         resource: dict[str, Any],
