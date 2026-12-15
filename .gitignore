@@ -125,6 +125,16 @@ coverage.xml
 /data/terminology_cache/*
 !/data/terminology_cache/.gitkeep
 
+# ------------------------------------------------------------------------------
+# 6b. Guide d'Implémentation FHIR Togo (ig/) — sorties HTML volumineuses
+# ------------------------------------------------------------------------------
+# Note : ig/fsh-generated/ (~212 Ko) est versionné pour les tests 100 % hors-ligne.
+/ig/output/*
+!/ig/output/.gitkeep
+/ig/temp/
+/ig/template/
+/ig/input-cache/*.jar
+
 
 # ------------------------------------------------------------------------------
 # 7. Mémoire de coordination multi-agents
