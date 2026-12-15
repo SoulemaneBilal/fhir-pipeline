@@ -1,0 +1,84 @@
+{
+  "bundles_scanned": 158,
+  "dhis2_indicators": {
+    "recovery_rate": 100.0,
+    "truth": 5280,
+    "validated": 5280
+  },
+  "engine_used": "togo_ig_local",
+  "final_bundles_written": 158,
+  "messages": {
+    "error": 0,
+    "information": 158,
+    "warning": 0
+  },
+  "overall_accounted_rate": 100.0,
+  "overall_recovery_rate": 99.4,
+  "quarantined_resources_count": 0,
+  "recovery_by_domain": [
+    {
+      "accounted_rate": 100.0,
+      "domain": "Patient",
+      "equivalent_truth_recovered": 1000,
+      "quarantined_upstream_count": 0,
+      "quarantined_validation_count": 0,
+      "recovery_rate": 100.0,
+      "truth_count": 1000,
+      "validated_fhir_count": 1000
+    },
+    {
+      "accounted_rate": 100.0,
+      "domain": "Encounter",
+      "equivalent_truth_recovered": 1302,
+      "quarantined_upstream_count": 0,
+      "quarantined_validation_count": 0,
+      "recovery_rate": 100.0,
+      "truth_count": 1302,
+      "validated_fhir_count": 1302
+    },
+    {
+      "accounted_rate": 100.0,
+      "domain": "Condition",
+      "equivalent_truth_recovered": 1302,
+      "quarantined_upstream_count": 0,
+      "quarantined_validation_count": 0,
+      "recovery_rate": 100.0,
+      "truth_count": 1302,
+      "validated_fhir_count": 1302
+    },
+    {
+      "accounted_rate": 100.0,
+      "domain": "Observation",
+      "equivalent_truth_recovered": 1758,
+      "quarantined_upstream_count": 42,
+      "quarantined_validation_count": 0,
+      "recovery_rate": 97.67,
+      "truth_count": 1800,
+      "validated_fhir_count": 1658
+    },
+    {
+      "accounted_rate": 100.0,
+      "domain": "MedicationRequest",
+      "equivalent_truth_recovered": 1302,
+      "quarantined_upstream_count": 0,
+      "quarantined_validation_count": 0,
+      "recovery_rate": 100.0,
+      "truth_count": 1302,
+      "validated_fhir_count": 1302
+    },
+    {
+      "accounted_rate": 100.0,
+      "domain": "Immunization",
+      "equivalent_truth_recovered": 305,
+      "quarantined_upstream_count": 0,
+      "quarantined_validation_count": 0,
+      "recovery_rate": 100.0,
+      "truth_count": 305,
+      "validated_fhir_count": 305
+    }
+  ],
+  "rejections_count": 0,
+  "rejections_sample": [],
+  "total_resources_scanned": 7830,
+  "valid_resources_count": 7830
+}

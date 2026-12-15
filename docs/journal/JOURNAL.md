@@ -761,3 +761,34 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_fhir_transform.py`, `tests/test_cli_fhir.py`, `tests/test_cli.py`, `tests/test_ig_validator.py` → **94 passed, 0 failed, 0 skipped** (159,72 s).
   - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 154 fichiers.
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-15T23:30:00Z : Étape 13 - Validation officielle HL7, quarantaine et taux de récupération
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 13 (Validation officielle HL7, classification des messages, quarantaine et taux de récupération contre la vérité terrain)
+- **Objectifs visés** :
+  1. **Pilote sous-processus HL7 Java (`src/validation/hl7_runner.py`)** : orchestration de `java -jar bin/validator_cli.jar` avec `-version 4.0.1 -ig ig/fsh-generated/resources -tx n/a -output <OperationOutcome.json>`, parseur natif `OperationOutcome` (et repli texte), classification stricte sur 3 niveaux (`error`, `warning`, `information`), et moteur hors-ligne transparent `togo_ig_local` (`fhir.resources.R4B` + `ResourceValidator` IG Togo) lorsque le JAR externe n'est pas présent (avec option `--strict` pour forcer l'exigence du JAR).
+  2. **Couche finale zéro erreur et registre des rejets (`src/validation/quarantine.py`)** : filtrage entrée par entrée garantissant 0 ressource en erreur dans `data/gold/fhir/validated/`, ré-identification UUID v5 déterministe des Bundles filtrés, et persistance du registre des rejets dans `data/quarantine/fhir_validation_rejections.parquet` et `.jsonl` avec chemin FHIRPath, code, message et traçabilité source (`source_file`, `source_row`, `content_hash`).
+  3. **Taux de récupération reproductible (`src/validation/recovery.py`)** : confrontation de la couche finale validée à `data/truth/*.parquet` (en tenant compte des 100 panels tension artérielle `85354-9` couvrant 200 mesures PAS/PAD et des quarantaines amont) et génération automatique des rapports `docs/reports/fhir_validation_report.md` et `.json`.
+  4. **Orchestrateur & CLI (`src/validation/engine.py`, `src/cli.py`)** : câblage complet de `pipeline fhir validate` (`--validator-jar`, `--input-dir`, `--output-dir`, `--quarantine-dir`, `--truth-dir`, `--ig-dir`, `--report-dir`, `--engine`, `--strict`, `--dry-run`) avec restitution Rich.
+- **Fichiers créés ou modifiés** :
+  - Modification de `.gitignore` (exclusion `/bin/*.jar`).
+  - Création de `src/validation/schemas.py`, `hl7_runner.py`, `quarantine.py`, `recovery.py`, `engine.py` et mise à jour de `src/validation/__init__.py`.
+  - Mise à jour de `src/cli.py` (`pipeline fhir validate`).
+  - Génération de `docs/reports/fhir_validation_report.md` et `docs/reports/fhir_validation_report.json`.
+  - Création de `tests/test_validation.py` (8 tests) et `tests/test_cli_validation.py` (4 tests).
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Exécution réelle (`uv run pipeline fhir validate --engine auto`)** :
+    * Moteur exécuté : `togo_ig_local` (`bin/validator_cli.jar` non présent localement).
+    * Bundles analysés et écrits en couche finale (`data/gold/fhir/validated/`) : **158 / 158**.
+    * Ressources validées (0 erreur) : **7 830 / 7 830**, **0 quarantaine de validation**.
+    * Messages classés : **0 erreur**, **0 avertissement**, **158 informations**.
+    * **Taux de récupération clinique face à `data/truth/`** : **99,40 %** (`Patient` 100 %, `Encounter` 100 %, `Condition` 100 %, `Observation` 97,67 % soit 1 758 mesures équivalentes + 42 rejets expliqués dans `canonical_quarantine.parquet`, `MedicationRequest` 100 %, `Immunization` 100 %) ; **100,00 % comptabilisées (0 perte silencieuse)**.
+    * **Agrégats DHIS2 (`MeasureReport`)** : **5 280 / 5 280 (100,00 %)**.
+  - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_validation.py`, `tests/test_cli_validation.py`, `tests/test_cli.py` -> **73 passed, 0 failed, 0 skipped** (119,55 s).
+  - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 161 fichiers.
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
