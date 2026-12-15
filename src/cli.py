@@ -1016,7 +1016,7 @@ def matching_audit(
         )
 
         matrix_table = Table(
-            title="Matrice de Confusion — Rapprochement Probabiliste vs Vérité Terrain (RULE-DUPL-001)"
+            title="Matrice de Confusion Rapprochement Probabiliste vs Vérité Terrain (RULE-DUPL-001)"
         )
         matrix_table.add_column("Vérité Terrain / Prédiction", style="bold cyan")
         matrix_table.add_column("Prédit Positif (Match)", justify="right", style="green")
@@ -1264,7 +1264,7 @@ def canonical_transform(
 
     console.print(table)
     console.print(
-        f"[bold green]OK[/bold green] : Transformation terminée en [bold]{result.execution_time_seconds:.2f}s[/bold] — "
+        f"[bold green]OK[/bold green] : Transformation terminée en [bold]{result.execution_time_seconds:.2f}s[/bold] "
         f"[green]{result.total_accepted:,} enregistrements validés[/green], "
         f"[yellow]{result.total_quarantined:,} en quarantaine[/yellow]."
     )
@@ -1411,7 +1411,7 @@ def canonical_validate(
 
     console.print(table)
     console.print(
-        f"[bold green]OK[/bold green] : Validation terminée — [green]{total_validated:,} enregistrements conformes[/green], "
+        f"[bold green]OK[/bold green] : Validation terminée [green]{total_validated:,} enregistrements conformes[/green], "
         f"[red]{total_errors} erreurs[/red]."
     )
 
@@ -1527,7 +1527,7 @@ def terminology_map(
     for d_name, m in report.domains.items():
         console.print(
             f"  • Domaine [bold cyan]{d_name}[/bold cyan] : {m.mapped_count}/{m.total_terms} mappés "
-            f"({m.mapping_rate_pct:.1f}%) — {m.validated_count} validé, {m.to_review_count} à revoir"
+            f"({m.mapping_rate_pct:.1f}%) {m.validated_count} validé, {m.to_review_count} à revoir"
         )
 
     sample_table = Table(
@@ -2521,12 +2521,105 @@ def fhir_generate(
             help="Nombre de ressources par Transaction Bundle.",
         ),
     ] = 50,
+    canonical_dir: Annotated[
+        Path,
+        typer.Option(
+            "--canonical-dir",
+            help="Répertoire contenant les tables Parquet du modèle canonique.",
+        ),
+    ] = Path("data/canonical"),
+    output_dir: Annotated[
+        Path,
+        typer.Option(
+            "--output-dir",
+            help="Répertoire cible pour les Bundles FHIR R4 et l'index.",
+        ),
+    ] = Path("data/gold/fhir"),
+    quarantine_dir: Annotated[
+        Path,
+        typer.Option(
+            "--quarantine-dir",
+            help="Répertoire cible pour le registre de quarantaine.",
+        ),
+    ] = Path("data/quarantine"),
+    config: Annotated[
+        Path,
+        typer.Option(
+            "--config",
+            help="Catalogue YAML déclaratif des règles de mapping FHIR R4.",
+        ),
+    ] = Path("config/fhir_mapping_rules.yaml"),
+    validate_ig: Annotated[
+        bool,
+        typer.Option(
+            "--validate-ig/--no-validate-ig",
+            help="Valider chaque ressource clinique contre les 9 profils IG Togo.",
+        ),
+    ] = True,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Exécuter le mapping et la validation sans écrire sur disque.",
+        ),
+    ] = False,
 ) -> None:
-    """Génère les ressources FHIR R4 avec UUID v5."""
+    """Génère les ressources FHIR R4 avec UUID v5 et Bundles transactionnels ordonnés."""
+    from src.fhir_transform.pipeline import run_fhir_transform_pipeline
+
+    if bundle_size < 1:
+        console.print(
+            f"[bold red]Erreur :[/bold red] --bundle-size doit être >= 1 (reçu : {bundle_size})."
+        )
+        raise typer.Exit(code=1)
+
     console.print(
-        f"[bold blue][FHIR][/bold blue] Génération des ressources FHIR R4. "
-        f"Bundles transactionnels ordonnés par lots de {bundle_size}."
+        f"[bold blue][FHIR][/bold blue] Génération des ressources FHIR R4 "
+        f"(lots de {bundle_size}, source=[cyan]{canonical_dir}[/cyan], "
+        f"sortie=[cyan]{output_dir}[/cyan], dry_run={dry_run})."
     )
+
+    try:
+        summary = run_fhir_transform_pipeline(
+            canonical_dir=canonical_dir,
+            output_dir=output_dir,
+            quarantine_dir=quarantine_dir,
+            config_path=config,
+            bundle_size=bundle_size,
+            validate_ig=validate_ig,
+            dry_run=dry_run,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        console.print(f"[bold red]Erreur :[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    table = Table(title="Ressources FHIR R4 Générées (UUID v5)")
+    table.add_column("Type de Ressource", style="cyan")
+    table.add_column("Nombre", justify="right", style="bold green")
+    for res_type, count in sorted(summary.counts_by_resource_type.items()):
+        table.add_row(res_type, str(count))
+    console.print(table)
+
+    ref_ok = summary.reference_audit.is_clean
+    ref_style = "green" if ref_ok else "red"
+    console.print(
+        Panel(
+            f"Ressources cliniques : [bold]{summary.total_clinical_resources}[/bold] "
+            f"({summary.clinical_bundle_count} Bundles transactionnels)\n"
+            f"Rapports agrégés DHIS2 (MeasureReport) : [bold]{summary.total_measure_reports}[/bold] "
+            f"({summary.measure_report_bundle_count} Bundles isolés INV-04)\n"
+            f"Références auditées : {summary.reference_audit.resolved_references} / "
+            f"{summary.reference_audit.total_references} "
+            f"([{ref_style}]{len(summary.reference_audit.broken_references)} brisée(s)[/{ref_style}])\n"
+            f"Quarantaine : {summary.quarantine_count} enregistrement(s)\n"
+            f"SHA-256 manifeste : [cyan]{summary.manifest_sha256 or 'N/A (dry-run)'}[/cyan]",
+            title="[bold green]Synthèse Transformation FHIR R4 (Étape 12)[/bold green]",
+            border_style="green" if ref_ok else "red",
+        )
+    )
+
+    if not ref_ok:
+        raise typer.Exit(code=1)
 
 
 @fhir_app.command(
