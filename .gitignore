@@ -135,6 +135,11 @@ coverage.xml
 /ig/template/
 /ig/input-cache/*.jar
 
+# ------------------------------------------------------------------------------
+# 6c. Binaires externes volumineux (validateur officiel HL7 Java)
+# ------------------------------------------------------------------------------
+/bin/*.jar
+
 
 # ------------------------------------------------------------------------------
 # 7. Mémoire de coordination multi-agents
