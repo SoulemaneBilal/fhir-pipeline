@@ -1,4 +1,4 @@
-"""Suite de tests adversariaux et d'audit forensique Tier 5 — Étape 10 (Terminologies et ConceptMaps).
+"""Suite de tests adversariaux et d'audit forensique Tier 5 Étape 10 (Terminologies et ConceptMaps).
 
 Rédigé par `challenger_etape10` conformément à AGENT.md (§6, §7, §10, §13.2, §13.7),
 ADR D-09 et VAL-002.

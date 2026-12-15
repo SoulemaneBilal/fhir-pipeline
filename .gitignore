@@ -1,5 +1,5 @@
 # ==============================================================================
-# .gitignore — fhir-pipeline (Togo Health Data Standardization Pipeline)
+# .gitignore fhir-pipeline (Togo Health Data Standardization Pipeline)
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -126,7 +126,7 @@ coverage.xml
 !/data/terminology_cache/.gitkeep
 
 # ------------------------------------------------------------------------------
-# 6b. Guide d'Implémentation FHIR Togo (ig/) — sorties HTML volumineuses
+# 6b. Guide d'Implémentation FHIR Togo (ig/) sorties HTML volumineuses
 # ------------------------------------------------------------------------------
 # Note : ig/fsh-generated/ (~212 Ko) est versionné pour les tests 100 % hors-ligne.
 /ig/output/*

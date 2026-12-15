@@ -1,4 +1,4 @@
-# Test Suite Readiness Notice — Étape 11: Guide d'Implémentation FHIR « Togo »
+# Test Suite Readiness Notice Étape 11: Guide d'Implémentation FHIR « Togo »
 
 **Date** : 2026-11-08  
 **Projet** : Togo Health Data Pipeline (`fhir-pipeline`)  

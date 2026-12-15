@@ -1,4 +1,4 @@
-# Test Infrastructure Specification — Étape 11: Guide d'Implémentation FHIR « Togo »
+# Test Infrastructure Specification Étape 11: Guide d'Implémentation FHIR « Togo »
 
 ## 1. Test Philosophy
 

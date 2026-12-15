@@ -218,7 +218,7 @@ _INDEX_TEMPLATE = """<!DOCTYPE html>
 <body>
   <header>
     <h1>{{ title }}</h1>
-    <p><span class="badge">FHIR {{ fhir_version }}</span> Package <code>{{ package_id }}</code> — Version <strong>{{ version }}</strong></p>
+    <p><span class="badge">FHIR {{ fhir_version }}</span> Package <code>{{ package_id }}</code> Version <strong>{{ version }}</strong></p>
     <nav>
       <a href="index.html">Accueil</a>
       <a href="artifacts.html">Artefacts ({{ total_artifacts }})</a>
@@ -250,7 +250,7 @@ _ARTIFACTS_TEMPLATE = """<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <title>Artefacts — {{ title }}</title>
+  <title>Artefacts {{ title }}</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 1080px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
     header { border-bottom: 3px solid #006a4e; padding-bottom: 1rem; margin-bottom: 1.5rem; }
@@ -263,7 +263,7 @@ _ARTIFACTS_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
   <header>
-    <h1>Catalogue des artefacts — {{ title }}</h1>
+    <h1>Catalogue des artefacts {{ title }}</h1>
     <nav>
       <a href="index.html">Accueil</a>
       <a href="artifacts.html">Artefacts ({{ artifacts|length }})</a>

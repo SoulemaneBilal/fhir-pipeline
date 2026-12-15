@@ -1,4 +1,4 @@
-"""Gestionnaire analytique DuckDB et cache local OHDSI Athena (Étape 10 — ADR D-09).
+"""Gestionnaire analytique DuckDB et cache local OHDSI Athena (Étape 10 ADR D-09).
 
 Ce module implémente :
 - La normalisation déterministe des termes cliniques (`normalize_clinical_term`).

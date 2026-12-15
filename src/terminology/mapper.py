@@ -62,7 +62,7 @@ FIXED_REPORT_TIMESTAMP = "2026-11-08T00:00:00Z"
 # Échantillon représentatif de saisies cliniques non codées (registres terrain togolais)
 # Permet de couvrir les 3 niveaux d'alignement (EXACT_TERM, APPROXIMATE_RAPIDFUZZ, MANUAL_REVIEW)
 CLINICAL_FREE_TEXT_BENCHMARK: list[dict[str, Any]] = [
-    # Niveau 1 — Correspondances exactes sur libellé sans code source (EXACT_TERM)
+    # Niveau 1 Correspondances exactes sur libellé sans code source (EXACT_TERM)
     {
         "domain": "Condition",
         "pathology_group": "Malnutrition",
@@ -87,7 +87,7 @@ CLINICAL_FREE_TEXT_BENCHMARK: list[dict[str, Any]] = [
         "source_term": "Poids corporel",
         "occurrence_count": 45,
     },
-    # Niveau 2 — Variantes orthographiques RapidFuzz >= 85% (APPROXIMATE -> 'à revoir')
+    # Niveau 2 Variantes orthographiques RapidFuzz >= 85% (APPROXIMATE -> 'à revoir')
     {
         "domain": "Condition",
         "pathology_group": "Malaria",
@@ -128,7 +128,7 @@ CLINICAL_FREE_TEXT_BENCHMARK: list[dict[str, Any]] = [
         "source_term": "Artemether et lumefantrine ACT comprimes",
         "occurrence_count": 15,
     },
-    # Niveau 3 — Termes cliniques ambigus/inconnus sous le seuil < 85% (MANUAL_REVIEW -> 'à revoir', target_code=None)
+    # Niveau 3 Termes cliniques ambigus/inconnus sous le seuil < 85% (MANUAL_REVIEW -> 'à revoir', target_code=None)
     {
         "domain": "Condition",
         "pathology_group": None,
@@ -283,7 +283,7 @@ class TerminologyMapper:
                 similarity_score=0.0,
                 threshold_applied=self.threshold,
                 status=MappingStatus.TO_REVIEW,
-                review_reason="Libellé clinique vide ou composé d'espaces sans code valide — revue humaine requise",
+                review_reason="Libellé clinique vide ou composé d'espaces sans code valide revue humaine requise",
                 candidate_code=None,
                 candidate_display_fr=None,
                 occurrence_count=occ,
@@ -344,7 +344,7 @@ class TerminologyMapper:
                 status=MappingStatus.TO_REVIEW,
                 review_reason=(
                     f"Alignement approché RapidFuzz ({rounded_score:.1f}% >= {self.threshold:.1f}%) "
-                    "— validation clinique humaine requise (VAL-002 / VAL-010)"
+                    "validation clinique humaine requise (VAL-002 / VAL-010)"
                 ),
                 candidate_code=t_code,
                 candidate_display_fr=t_disp_fr,
@@ -380,7 +380,7 @@ class TerminologyMapper:
             status=MappingStatus.TO_REVIEW,
             review_reason=(
                 f"Score RapidFuzz ({rounded_score:.1f}%) inférieur au seuil ({self.threshold:.1f}%) "
-                "— aucune promotion automatique autorisée"
+                "aucune promotion automatique autorisée"
             ),
             candidate_code=cand_code,
             candidate_display_fr=cand_fr,
@@ -611,7 +611,7 @@ def _format_markdown_report(report: TerminologyMappingReport) -> str:
     lines.extend(
         [
             "",
-            "## 3. Cas Orientés vers la Revue Humaine (`status = 'à revoir'` — VAL-010)",
+            "## 3. Cas Orientés vers la Revue Humaine (`status = 'à revoir'` VAL-010)",
             "",
             "| Domaine | Libellé Source | Niveau | Score (%) | Code Cible Retenu | Meilleur Candidat Indicatif | Motif de Revue |",
             "| :--- | :--- | :--- | ---: | :--- | :--- | :--- |",

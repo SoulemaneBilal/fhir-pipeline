@@ -1,6 +1,6 @@
 # REGISTRE DES DÉCISIONS D'ARCHITECTURE DU PROJET (ADR)
 
-**Projet** : Pipeline d'Interopérabilité et de Standardisation de Données de Santé — Togo (`fhir-pipeline`)  
+**Projet** : Pipeline d'Interopérabilité et de Standardisation de Données de Santé Togo (`fhir-pipeline`)  
 **Statut global** : Validé et opposable  
 **Dernière mise à jour** : 4 novembre 2026  
 **Source d'arbitrage** : `SYNTHESE_PROJET.md` (Section 6)  

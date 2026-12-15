@@ -1,5 +1,5 @@
 # ==============================================================================
-# Configuration des hooks pre-commit — fhir-pipeline (Togo)
+# Configuration des hooks pre-commit fhir-pipeline (Togo)
 # Validation locale : uv run pre-commit run --all-files
 # Validation syntaxique : uv run pre-commit validate-config .pre-commit-config.yaml
 # ==============================================================================

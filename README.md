@@ -1,4 +1,4 @@
-# fhir-pipeline — Plateforme d'Interopérabilité et de Standardisation de Données de Santé (Togo)
+# fhir-pipeline Plateforme d'Interopérabilité et de Standardisation de Données de Santé (Togo)
 
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
 [![uv](https://img.shields.io/badge/packaged%20with-uv-purple.svg)](https://github.com/astral-sh/uv)

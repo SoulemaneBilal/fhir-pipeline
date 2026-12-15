@@ -226,7 +226,7 @@ def test_t1_terminology_mapping_record_approximate_valid() -> None:
             "mapping_method": schemas.MappingMethod.APPROXIMATE_RAPIDFUZZ,
             "similarity_score": 94.2,
             "status": schemas.MappingStatus.TO_REVIEW,
-            "review_reason": "Alignement approché RapidFuzz (94.2% >= 85.0%) — validation clinique requise",
+            "review_reason": "Alignement approché RapidFuzz (94.2% >= 85.0%) validation clinique requise",
         }
     )
     rec = schemas.TerminologyMappingRecord(**kwargs)
@@ -308,7 +308,7 @@ def test_t2_terminology_mapping_record_similarity_score_bounds(invalid_score: fl
 
 
 def test_t2_terminology_mapping_record_approximate_cannot_be_validated() -> None:
-    """T2.5: INVARIANT CRITIQUE — Un alignement APPROXIMATE ne peut JAMAIS avoir le statut 'validé'."""
+    """T2.5: INVARIANT CRITIQUE Un alignement APPROXIMATE ne peut JAMAIS avoir le statut 'validé'."""
     schemas = _require_schemas()
     kwargs = _valid_exact_record_kwargs(schemas)
     kwargs.update(
@@ -324,7 +324,7 @@ def test_t2_terminology_mapping_record_approximate_cannot_be_validated() -> None
 
 
 def test_t2_terminology_mapping_record_manual_review_cannot_have_target_code() -> None:
-    """T2.6: INVARIANT CRITIQUE — Un enregistrement MANUAL_REVIEW ne peut JAMAIS promouvoir un target_code."""
+    """T2.6: INVARIANT CRITIQUE Un enregistrement MANUAL_REVIEW ne peut JAMAIS promouvoir un target_code."""
     schemas = _require_schemas()
     kwargs = _valid_exact_record_kwargs(schemas)
     kwargs.update(
@@ -343,7 +343,7 @@ def test_t2_terminology_mapping_record_manual_review_cannot_have_target_code() -
 
 
 def test_t2_terminology_mapping_record_manual_review_cannot_be_validated() -> None:
-    """T2.7: INVARIANT CRITIQUE — Un enregistrement MANUAL_REVIEW ne peut JAMAIS avoir le statut 'validé'."""
+    """T2.7: INVARIANT CRITIQUE Un enregistrement MANUAL_REVIEW ne peut JAMAIS avoir le statut 'validé'."""
     schemas = _require_schemas()
     kwargs = _valid_exact_record_kwargs(schemas)
     kwargs.update(
@@ -693,7 +693,7 @@ def test_t1_mapper_level1_exact_term_without_source_code(
 def test_t1_mapper_level2_approximate_rapidfuzz_mandatory_to_review(
     domain: str, typo_term: str, expected_code: str
 ) -> None:
-    """T1.17: Alignement Niveau 2 (APPROXIMATE_RAPIDFUZZ) — score >= 85% mais statut OBLIGATOIRE 'à revoir'."""
+    """T1.17: Alignement Niveau 2 (APPROXIMATE_RAPIDFUZZ) score >= 85% mais statut OBLIGATOIRE 'à revoir'."""
     schemas = _require_schemas()
     mapper_mod = _require_mapper()
     mapper = mapper_mod.TerminologyMapper(vocab_path=VOCAB_PARQUET_PATH, threshold=80.0)

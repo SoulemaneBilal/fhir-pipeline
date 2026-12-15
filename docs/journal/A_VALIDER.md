@@ -1,4 +1,4 @@
-# File d'Attente des Arbitrages et Validations Humaines — fhir-pipeline
+# File d'Attente des Arbitrages et Validations Humaines fhir-pipeline
 
 > **Cadre de gouvernance (AGENT.md §6)** :
 > L'agent IA peut proposer, mais ne peut **jamais valider de son propre chef**. Toute décision touchant l'une des 8 zones sensibles ci-dessous doit être consignée dans ce registre et validée formellement par un humain avant intégration finale.

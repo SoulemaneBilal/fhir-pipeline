@@ -1,4 +1,4 @@
-# Architecture des URI Canoniques et Systèmes d'Identifiants — Togo Health Data Pipeline
+# Architecture des URI Canoniques et Systèmes d'Identifiants Togo Health Data Pipeline
 
 **Version** : 1.0.0
 **Statut** : Validé / Opposable

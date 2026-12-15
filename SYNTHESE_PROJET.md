@@ -1,10 +1,10 @@
-# RAPPORT DE SYNTHÈSE GLOBALE DU PROJET — FHIR-PIPELINE TOGO
+# RAPPORT DE SYNTHÈSE GLOBALE DU PROJET FHIR-PIPELINE TOGO
 
 **Sous-titre** : Pipeline de standardisation et d’interopérabilité de données de santé : de sources fragmentées (DHIS2, Excel, systèmes propriétaires) vers FHIR R4, OpenHIE et OMOP CDM 5.4, avec un jeu de données propre et exportable pour l’IA  
 **Date d'émission** : 4 novembre 2026  
 **Auteur** : Équipe d'Analyse Multi-Agents (Business Spec Miner, Technical Spec Miner, Explorer Coherence, Synthesis Writer)  
 **Destinataires** : Porteur de projet, Architectes techniques, Évaluateurs et Auditeurs  
-**Statut du document** : Document de référence — Audit préalable et cadrage d'implémentation (Phase 1)
+**Statut du document** : Document de référence Audit préalable et cadrage d'implémentation (Phase 1)
 
 ---
 
