@@ -2634,11 +2634,145 @@ def fhir_validate(
             help="Chemin vers le validateur officiel HL7 Java.",
         ),
     ] = Path("bin/validator_cli.jar"),
+    input_dir: Annotated[
+        Path,
+        typer.Option(
+            "--input-dir",
+            help="Répertoire contenant les Bundles FHIR générés (Étape 12).",
+        ),
+    ] = Path("data/gold/fhir"),
+    output_dir: Annotated[
+        Path,
+        typer.Option(
+            "--output-dir",
+            help="Répertoire cible pour la couche finale validée (0 erreur).",
+        ),
+    ] = Path("data/gold/fhir/validated"),
+    quarantine_dir: Annotated[
+        Path,
+        typer.Option(
+            "--quarantine-dir",
+            help="Répertoire du registre des rejets de validation.",
+        ),
+    ] = Path("data/quarantine"),
+    truth_dir: Annotated[
+        Path,
+        typer.Option(
+            "--truth-dir",
+            help="Répertoire de la vérité terrain (Étape 3) pour le calcul du taux de récupération.",
+        ),
+    ] = Path("data/truth"),
+    ig_dir: Annotated[
+        Path,
+        typer.Option(
+            "--ig-dir",
+            help="Répertoire des StructureDefinitions compilées de l'IG Togo.",
+        ),
+    ] = Path("ig/fsh-generated/resources"),
+    report_dir: Annotated[
+        Path,
+        typer.Option(
+            "--report-dir",
+            help="Répertoire de sortie des rapports Markdown et JSON.",
+        ),
+    ] = Path("docs/reports"),
+    engine: Annotated[
+        str,
+        typer.Option(
+            "--engine",
+            help="Moteur de validation : auto (HL7 si JAR présent, sinon local), hl7 ou local.",
+        ),
+    ] = "auto",
+    strict: Annotated[
+        bool,
+        typer.Option(
+            "--strict",
+            help="Exiger strictement validator_cli.jar (code retour 1 si absent).",
+        ),
+    ] = False,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Exécuter la validation sans écrire la couche finale ni les rapports.",
+        ),
+    ] = False,
 ) -> None:
-    """Valide les Bundles avec HL7 Java Validator."""
+    """Valide les Bundles FHIR contre les profils Togo, isole les erreurs et calcule la récupération."""
+    from typing import Literal, cast
+
+    from src.validation.engine import run_fhir_validation_pipeline
+
+    engine_norm = engine.strip().lower()
+    if engine_norm not in {"auto", "hl7", "local"}:
+        console.print(
+            f"[bold red]Erreur :[/bold red] --engine invalide '{engine}' "
+            "(attendu : auto, hl7 ou local)."
+        )
+        raise typer.Exit(code=1)
+
     console.print(
-        f"[bold blue][FHIR][/bold blue] Validation HL7 Java contre les profils IG Togo (jar=[cyan]{validator_jar}[/cyan])."
+        f"[bold blue][FHIR][/bold blue] Validation FHIR contre les profils IG Togo "
+        f"(moteur={engine_norm}, jar=[cyan]{validator_jar}[/cyan], source=[cyan]{input_dir}[/cyan])."
     )
+
+    try:
+        summary = run_fhir_validation_pipeline(
+            input_dir=input_dir,
+            output_dir=output_dir,
+            quarantine_dir=quarantine_dir,
+            truth_dir=truth_dir,
+            ig_dir=ig_dir,
+            report_dir=report_dir,
+            validator_jar=validator_jar,
+            engine=cast("Literal['auto', 'hl7', 'local']", engine_norm),
+            strict=strict,
+            dry_run=dry_run,
+        )
+    except FileNotFoundError as exc:
+        console.print(f"[bold red]Erreur :[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    console.print(
+        Panel(
+            f"Moteur réellement exécuté : [bold cyan]{summary.engine_used}[/bold cyan]\n"
+            f"Bundles analysés : {summary.bundles_scanned} (écrits en couche finale : {summary.final_bundles_written})\n"
+            f"Ressources validées (0 erreur) : [bold green]{summary.valid_resources_count}[/bold green] / "
+            f"{summary.total_resources_scanned}\n"
+            f"Ressources isolées en quarantaine : [bold yellow]{summary.quarantined_resources_count}[/bold yellow]\n"
+            f"Messages classés : [red]{summary.error_count} erreur(s)[/red], "
+            f"[yellow]{summary.warning_count} avertissement(s)[/yellow], "
+            f"[blue]{summary.information_count} information(s)[/blue]\n"
+            f"Taux de récupération clinique : [bold green]{summary.overall_recovery_rate:.2f}%[/bold green] "
+            f"(comptabilisé avec quarantaines : [bold]{summary.overall_accounted_rate:.2f}%[/bold])\n"
+            f"Agrégats DHIS2 validés : {summary.dhis2_indicators_validated} / {summary.dhis2_indicators_truth}",
+            title="[bold green]Synthèse Validation Officielle et Quarantaine (Étape 13)[/bold green]",
+            border_style="green",
+        )
+    )
+
+    if summary.recovery_metrics:
+        rec_table = Table(title="Taux de Récupération par Domaine (face à data/truth/)")
+        rec_table.add_column("Domaine", style="cyan")
+        rec_table.add_column("Vérité", justify="right")
+        rec_table.add_column("FHIR Valides", justify="right", style="green")
+        rec_table.add_column("Équiv. Mesures", justify="right")
+        rec_table.add_column("Quar. Amont", justify="right", style="yellow")
+        rec_table.add_column("Rejets Val.", justify="right", style="red")
+        rec_table.add_column("Récup.", justify="right", style="bold")
+        rec_table.add_column("Expliqué", justify="right", style="bold green")
+        for m in summary.recovery_metrics:
+            rec_table.add_row(
+                m.domain,
+                str(m.truth_count),
+                str(m.validated_fhir_count),
+                str(m.equivalent_truth_recovered),
+                str(m.quarantined_upstream_count),
+                str(m.quarantined_validation_count),
+                f"{m.recovery_rate:.2f}%",
+                f"{m.accounted_rate:.2f}%",
+            )
+        console.print(rec_table)
 
 
 @fhir_app.command(
