@@ -2791,22 +2791,186 @@ def fhir_load(
         str | None,
         typer.Option(
             "--endpoint",
-            help="URL cible (déduit automatiquement : http://localhost:5001/fhir via OpenHIM ou http://localhost:8080/fhir).",
+            help="URL cible (déduit automatiquement : http://localhost:5050/fhir via OpenHIM ou http://localhost:8080/fhir).",
         ),
     ] = None,
+    validated_dir: Annotated[
+        Path,
+        typer.Option(
+            "--validated-dir",
+            help="Répertoire des Bundles FHIR validés (couche finale 0 erreur, Étape 13).",
+        ),
+    ] = Path("data/gold/fhir/validated"),
+    terminology_dir: Annotated[
+        Path,
+        typer.Option(
+            "--terminology-dir",
+            help="Répertoire des ConceptMaps et ValueSets pour le Service Terminologique OpenHIE.",
+        ),
+    ] = Path("terminology"),
+    ig_dir: Annotated[
+        Path,
+        typer.Option(
+            "--ig-dir",
+            help="Répertoire des CodeSystems/ValueSets compilés de l'IG Togo.",
+        ),
+    ] = Path("ig/fsh-generated/resources"),
+    include_terminology: Annotated[
+        bool,
+        typer.Option(
+            "--include-terminology/--no-include-terminology",
+            help="Charger également le Service Terminologique (CodeSystem, ValueSet, ConceptMap).",
+        ),
+    ] = True,
+    include_measure_reports: Annotated[
+        bool,
+        typer.Option(
+            "--include-measure-reports/--no-include-measure-reports",
+            help="Charger également les MeasureReport agrégés DHIS2.",
+        ),
+    ] = True,
+    strict: Annotated[
+        bool,
+        typer.Option(
+            "--strict",
+            help="Échouer en code retour 1 si le serveur OpenHIM/HAPI cible est injoignable.",
+        ),
+    ] = False,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Simuler l'ordonnancement OpenHIE sans envoyer de requêtes HTTP d'écriture.",
+        ),
+    ] = False,
 ) -> None:
-    """Charge les transactions FHIR sur le serveur opérationnel."""
+    """Charge les transactions FHIR ordonnées (TS -> FR -> CR/MPI -> SHR) sur le serveur."""
+    from src.loading.fhir_loader import FhirTransactionLoader
+    from src.loading.schemas import LoadConfig
+
     mode_str = (
         "Passerelle OpenHIM (sécurisé/audité)"
         if use_openhim
         else "Direct HAPI FHIR (performance/tests)"
     )
-    target_url = endpoint or (
-        "http://localhost:5001/fhir" if use_openhim else "http://localhost:8080/fhir"
-    )
+    cfg = LoadConfig.from_env(use_openhim=use_openhim, endpoint=endpoint)
     console.print(
         f"[bold blue][FHIR][/bold blue] Chargement des données FHIR. "
-        f"Mode d'acheminement : [cyan]{mode_str}[/cyan] vers [yellow]{target_url}[/yellow] (ADR D-06)."
+        f"Mode d'acheminement : [cyan]{mode_str}[/cyan] vers [yellow]{cfg.endpoint}[/yellow] (ADR D-06)."
+    )
+
+    loader = FhirTransactionLoader(config=cfg)
+    if not dry_run:
+        reachable, status_detail = loader.check_server_health()
+        if not reachable:
+            console.print(
+                f"[yellow]Avertissement :[/yellow] serveur cible injoignable ({status_detail}). "
+                "Aucune transaction n'a été envoyée."
+            )
+            if strict:
+                raise typer.Exit(code=1)
+            return
+
+    summary = loader.load_all(
+        validated_dir=validated_dir,
+        terminology_dir=terminology_dir,
+        ig_dir=ig_dir,
+        include_terminology=include_terminology,
+        include_measure_reports=include_measure_reports,
+        audit_log_path=Path("data/gold/fhir/load_audit_log.json") if not dry_run else None,
+        dry_run=dry_run,
+    )
+
+    table = Table(title="Chargement OpenHIE par Composant (TS -> FR -> CR -> SHR)")
+    table.add_column("Phase OpenHIE", style="cyan")
+    table.add_column("Ressources", justify="right", style="bold green")
+    for phase_name, cnt in summary.counts_by_phase.items():
+        table.add_row(phase_name, str(cnt))
+    console.print(table)
+
+    console.print(
+        Panel(
+            f"Mode : [cyan]{summary.mode.value}[/cyan] | Endpoint : [yellow]{summary.endpoint}[/yellow]\n"
+            f"Bundles envoyés : {summary.bundles_sent} "
+            f"(réussis={summary.bundles_succeeded}, échecs={summary.bundles_failed})\n"
+            f"Ressources terminologiques : {summary.terminology_resources_loaded} | "
+            f"Ressources cliniques/agrégées : {summary.resources_loaded}",
+            title="[bold green]Synthèse Chargement OpenHIE (Étape 14)[/bold green]",
+            border_style="green" if summary.bundles_failed == 0 else "red",
+        )
+    )
+    if summary.bundles_failed > 0:
+        raise typer.Exit(code=1)
+
+
+@fhir_app.command(
+    name="export-dhis2",
+    help="Générer et valider les exports agrégés DHIS2 (dataValueSets JSON et IHE ADX XML) depuis les MeasureReport.",
+)
+def fhir_export_dhis2(
+    validated_dir: Annotated[
+        Path,
+        typer.Option(
+            "--validated-dir",
+            help="Répertoire contenant les MeasureReport validés (Étape 13).",
+        ),
+    ] = Path("data/gold/fhir/validated"),
+    output_dir: Annotated[
+        Path,
+        typer.Option(
+            "--output-dir",
+            help="Répertoire cible pour dhis2_data_value_sets.json et dhis2_adx_report.xml.",
+        ),
+    ] = Path("data/gold/fhir/dhis2_exports"),
+    push_url: Annotated[
+        str | None,
+        typer.Option(
+            "--push-url",
+            help="URL optionnelle d'un mock/serveur DHIS2 local (écriture bloquée sur play.dhis2.org).",
+        ),
+    ] = None,
+) -> None:
+    """Exporte les indicateurs agrégés validés au format DHIS2 dataValueSets JSON et ADX XML."""
+    import os
+
+    from src.loading.dhis2_export import (
+        export_measure_reports_to_dhis2,
+        push_dhis2_data_value_sets,
+    )
+
+    console.print(
+        f"[bold blue][FHIR/DHIS2][/bold blue] Génération des exports agrégés DHIS2 dans [cyan]{output_dir}[/cyan]."
+    )
+    try:
+        summary = export_measure_reports_to_dhis2(
+            validated_dir=validated_dir,
+            output_dir=output_dir,
+        )
+        if push_url:
+            resp = push_dhis2_data_value_sets(
+                json_path=summary.json_path,
+                endpoint=push_url,
+                username=os.environ.get("DHIS2_USERNAME"),
+                password=os.environ.get("DHIS2_PASSWORD"),
+            )
+            summary.push_status = str(resp.get("status", "OK"))
+            import_cnt = resp.get("importCount", {})
+            summary.push_imported = int(import_cnt.get("imported", 0))
+            summary.push_updated = int(import_cnt.get("updated", 0))
+    except (FileNotFoundError, ValueError) as exc:
+        console.print(f"[bold red]Erreur :[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    console.print(
+        Panel(
+            f"Valeurs agrégées exportées : [bold green]{summary.data_values_count}[/bold green] "
+            f"({summary.districts_count} districts, {summary.periods_count} mois, {summary.indicators_count} indicateurs)\n"
+            f"dataValueSets JSON : [cyan]{summary.json_path}[/cyan] (valide={summary.json_valid})\n"
+            f"IHE ADX XML : [cyan]{summary.adx_xml_path}[/cyan] (valide={summary.adx_valid})\n"
+            f"Statut push DHIS2 : {summary.push_status}",
+            title="[bold green]Exports DHIS2 Conformes (Étape 14)[/bold green]",
+            border_style="green",
+        )
     )
 
 
