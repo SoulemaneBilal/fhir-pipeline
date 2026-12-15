@@ -1,0 +1,147 @@
+version: "1.0.0"
+description: "Catalogue déclaratif des règles de transformation du modèle canonique vers HL7 FHIR R4 (Étape 12)"
+
+namespace_url: "http://interop-sante.gouv.tg/fhir"
+traceability_system: "http://interop-sante.gouv.tg/fhir/cs/traceability"
+measure_canonical_url: "http://interop-sante.gouv.tg/fhir/Measure/dhis2-monthly-district-indicators"
+
+dependency_order:
+  - "Organization"
+  - "Location"
+  - "Patient"
+  - "Encounter"
+  - "Condition"
+  - "Observation"
+  - "Procedure"
+  - "MedicationRequest"
+  - "Immunization"
+
+aggregate_resource_types:
+  - "MeasureReport"
+
+bundle_defaults:
+  bundle_size: 50
+  request_method: "PUT"
+  separate_measure_reports: true
+
+composite_observations:
+  blood_pressure_panel:
+    enabled: true
+    panel_loinc: "85354-9"
+    panel_display: "Pression artérielle (panel systolique/diastolique)"
+    category: "vital-signs"
+    component_loinc_codes:
+      - "8480-6"
+      - "8462-4"
+    group_by:
+      - "mpi_id"
+      - "encounter_id"
+
+qualitative_value_mappings:
+  "positif":
+    system: "http://terminology.hl7.org/CodeSystem/v2-0078"
+    code: "POS"
+    display: "Positif"
+  "négatif":
+    system: "http://terminology.hl7.org/CodeSystem/v2-0078"
+    code: "NEG"
+    display: "Négatif"
+  "negatif":
+    system: "http://terminology.hl7.org/CodeSystem/v2-0078"
+    code: "NEG"
+    display: "Négatif"
+  "mtb détecté":
+    system: "http://snomed.info/sct"
+    code: "260373001"
+    display: "Détecté (Mycobacterium tuberculosis)"
+  "mtb detecte":
+    system: "http://snomed.info/sct"
+    code: "260373001"
+    display: "Détecté (Mycobacterium tuberculosis)"
+  "mtb non détecté":
+    system: "http://snomed.info/sct"
+    code: "260415000"
+    display: "Non détecté"
+  "mtb non detecte":
+    system: "http://snomed.info/sct"
+    code: "260415000"
+    display: "Non détecté"
+
+encounter_class_mapping:
+  ambulatory:
+    code: "AMB"
+    display: "Ambulatoire"
+  amb:
+    code: "AMB"
+    display: "Ambulatoire"
+  inpatient:
+    code: "IMP"
+    display: "Hospitalisation"
+  imp:
+    code: "IMP"
+    display: "Hospitalisation"
+  emergency:
+    code: "EMER"
+    display: "Urgence"
+  emer:
+    code: "EMER"
+    display: "Urgence"
+
+pathology_group_mapping:
+  malaria: "MALARIA"
+  paludisme: "MALARIA"
+  ari: "ARI"
+  ira: "ARI"
+  respiratory: "ARI"
+  diarrhea: "DIARRHEA"
+  diarrhee: "DIARRHEA"
+  hiv: "HIV"
+  vih: "HIV"
+  tb: "TB"
+  tuberculosis: "TB"
+  tuberculose: "TB"
+  hta: "HTA"
+  hypertension: "HTA"
+  diabetes: "DIABETES"
+  diabete: "DIABETES"
+  smi: "SMI"
+  maternal: "SMI"
+  malnutrition: "MALNUTRITION"
+
+age_precision_mapping:
+  exact:
+    code: "EXACT"
+    display: "Date de naissance exacte"
+  approximate-year:
+    code: "YEAR_ONLY"
+    display: "Année seule connue (convention mi-année VAL-003)"
+  year_only:
+    code: "YEAR_ONLY"
+    display: "Année seule connue"
+  estimated:
+    code: "ESTIMATED"
+    display: "Âge estimé"
+
+observation_category_mapping:
+  vital-signs:
+    code: "vital-signs"
+    display: "Signes vitaux"
+  laboratory:
+    code: "laboratory"
+    display: "Biologie / Laboratoire"
+  exam:
+    code: "exam"
+    display: "Examen clinique"
+  survey:
+    code: "survey"
+    display: "Questionnaire / Mesure anthropométrique"
+
+obstetrical_rules:
+  snomed_codes:
+    - "11466000"
+    - "236973005"
+  icd10_prefixes:
+    - "O80"
+    - "O82"
+    - "O66"
+    - "Z34"
