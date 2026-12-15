@@ -2987,7 +2987,7 @@ app.add_typer(omop_app, name="omop")
 
 @omop_app.command(
     name="init",
-    help="Initialiser les tables du schéma relationnel OMOP CDM 5.4 sur PostgreSQL dédié (omop_cdm, ADR D-05).",
+    help="Initialiser les tables du schéma relationnel OMOP CDM 5.4 sur PostgreSQL dédié (omop_cdm, ADR D-05) et/ou DuckDB.",
 )
 def omop_init(
     db_name: Annotated[
@@ -3004,16 +3004,64 @@ def omop_init(
             help="Supprimer les tables existantes avant initialisation (DANGER).",
         ),
     ] = False,
+    duckdb_path: Annotated[
+        Path,
+        typer.Option(
+            "--duckdb-path",
+            help="Chemin vers la base DuckDB locale OMOP CDM 5.4.",
+        ),
+    ] = Path("data/gold/omop/omop_cdm.duckdb"),
+    target: Annotated[
+        str,
+        typer.Option(
+            "--target",
+            help="Cible d'initialisation : duckdb (défaut hors-ligne), postgres ou both.",
+        ),
+    ] = "duckdb",
 ) -> None:
-    """Initialise le schéma OMOP CDM 5.4."""
+    """Initialise le schéma OMOP CDM 5.4 (cdm54 et vocab)."""
+    from src.omop_etl.ddl import init_duckdb_omop_schema
+    from src.omop_etl.postgres_loader import PostgresOmopLoader
+
+    tgt = target.strip().lower()
+    if tgt not in {"duckdb", "postgres", "both"}:
+        console.print(
+            f"[bold red]Erreur :[/bold red] --target invalide '{target}' (duckdb, postgres ou both)."
+        )
+        raise typer.Exit(code=1)
+
     console.print(
-        f"[bold blue][OMOP][/bold blue] Initialisation du schéma DDL OMOP CDM 5.4 sur PostgreSQL : [cyan]{db_name}[/cyan] (drop={drop_existing})."
+        f"[bold blue][OMOP][/bold blue] Initialisation du schéma DDL OMOP CDM 5.4 "
+        f"(cible=[cyan]{tgt}[/cyan], db=[cyan]{db_name}[/cyan], drop={drop_existing})."
     )
+
+    if tgt in {"duckdb", "both"}:
+        tables = init_duckdb_omop_schema(db_path=duckdb_path, drop_existing=drop_existing)
+        console.print(
+            f"[green]DuckDB initialisé :[/green] {len(tables)} tables créées dans [cyan]{duckdb_path}[/cyan]."
+        )
+
+    if tgt in {"postgres", "both"}:
+        pg = PostgresOmopLoader(db_name=db_name)
+        if not pg.is_available():
+            console.print(
+                f"[yellow]Avertissement :[/yellow] PostgreSQL ({db_name}) non joignable localement."
+            )
+            if tgt == "postgres":
+                raise typer.Exit(code=1)
+        else:
+            ok, msg = pg.init_schema(drop_existing=drop_existing)
+            if not ok:
+                console.print(f"[bold red]Erreur PostgreSQL :[/bold red] {msg}")
+                raise typer.Exit(code=1)
+            console.print(
+                f"[green]PostgreSQL initialisé :[/green] schémas cdm54 & vocab déployés dans [cyan]{db_name}[/cyan]."
+            )
 
 
 @omop_app.command(
     name="transform",
-    help="Exécuter l'ETL de transformation des ressources FHIR vers les tables relationnelles OMOP CDM.",
+    help="Exécuter l'ETL de transformation des ressources FHIR validées vers les tables relationnelles OMOP CDM 5.4.",
 )
 def omop_transform(
     batch_size: Annotated[
@@ -3023,11 +3071,133 @@ def omop_transform(
             help="Nombre d'enregistrements par lot d'insertion OMOP.",
         ),
     ] = 1000,
+    validated_dir: Annotated[
+        Path,
+        typer.Option(
+            "--validated-dir",
+            help="Répertoire des Bundles FHIR validés (couche finale Étape 13).",
+        ),
+    ] = Path("data/gold/fhir/validated"),
+    output_dir: Annotated[
+        Path,
+        typer.Option(
+            "--output-dir",
+            help="Répertoire cible pour les tables Parquet OMOP, DuckDB et gold_dhis2_indicators.parquet.",
+        ),
+    ] = Path("data/gold/omop"),
+    vocab_dir: Annotated[
+        Path,
+        typer.Option(
+            "--vocab-dir",
+            help="Répertoire du cache Athena local (repli automatique sur le mock < 1 Mo ADR D-09).",
+        ),
+    ] = Path("data/terminology_cache"),
+    config: Annotated[
+        Path,
+        typer.Option(
+            "--config",
+            help="Catalogue YAML déclaratif des règles OMOP CDM 5.4.",
+        ),
+    ] = Path("config/omop_mapping_rules.yaml"),
+    report_dir: Annotated[
+        Path,
+        typer.Option(
+            "--report-dir",
+            help="Répertoire de sortie des rapports Markdown et JSON.",
+        ),
+    ] = Path("docs/reports"),
+    target: Annotated[
+        str,
+        typer.Option(
+            "--target",
+            help="Cible de chargement : duckdb (défaut), postgres ou both.",
+        ),
+    ] = "duckdb",
+    immunization_procedure_trace: Annotated[
+        bool,
+        typer.Option(
+            "--immunization-procedure-trace/--no-immunization-procedure-trace",
+            help="Ajouter également une trace des vaccinations dans PROCEDURE_OCCURRENCE.",
+        ),
+    ] = False,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Exécuter la transformation et l'audit SQL en mémoire sans écrire sur disque.",
+        ),
+    ] = False,
 ) -> None:
-    """Exécute l'ETL FHIR vers OMOP CDM."""
+    """Exécute l'ETL FHIR validé vers OMOP CDM 5.4."""
+    from typing import Literal, cast
+
+    from src.omop_etl.pipeline import run_omop_etl_pipeline
+
+    tgt = target.strip().lower()
+    if tgt not in {"duckdb", "postgres", "both"}:
+        console.print(
+            f"[bold red]Erreur :[/bold red] --target invalide '{target}' (duckdb, postgres ou both)."
+        )
+        raise typer.Exit(code=1)
+
     console.print(
-        f"[bold blue][OMOP][/bold blue] Exécution de l'ETL vers OMOP CDM (PERSON, VISIT, CONDITION...). Lot de {batch_size}."
+        f"[bold blue][OMOP][/bold blue] Exécution de l'ETL FHIR -> OMOP CDM 5.4 "
+        f"(lot={batch_size}, cible=[cyan]{tgt}[/cyan], dry_run={dry_run})."
     )
+
+    try:
+        summary = run_omop_etl_pipeline(
+            validated_dir=validated_dir,
+            output_dir=output_dir,
+            vocab_dir=vocab_dir,
+            config_path=config,
+            report_dir=report_dir,
+            target=cast("Literal['duckdb', 'postgres', 'both']", tgt),
+            immunization_procedure_trace=immunization_procedure_trace,
+            dry_run=dry_run,
+        )
+    except (FileNotFoundError, ValueError) as exc:
+        console.print(f"[bold red]Erreur :[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    tbl = Table(title="Tables OMOP CDM 5.4 Chargées (cdm54)")
+    tbl.add_column("Table OMOP", style="cyan")
+    tbl.add_column("Lignes", justify="right", style="bold green")
+    for name, cnt in sorted(summary.table_counts.items()):
+        tbl.add_row(name, str(cnt))
+    console.print(tbl)
+
+    ctbl = Table(title="Couverture Conceptuelle et % Concept 0 par Domaine")
+    ctbl.add_column("Domaine", style="cyan")
+    ctbl.add_column("Total", justify="right")
+    ctbl.add_column("Mappées (> 0)", justify="right", style="green")
+    ctbl.add_column("Concept 0", justify="right", style="yellow")
+    ctbl.add_column("% Concept 0", justify="right", style="bold")
+    for m in summary.concept_metrics:
+        ctbl.add_row(
+            m.domain,
+            str(m.total_rows),
+            str(m.mapped_rows),
+            str(m.concept_zero_rows),
+            f"{m.concept_zero_rate:.2f}%",
+        )
+    console.print(ctbl)
+
+    fk_ok = summary.referential_integrity.is_clean
+    console.print(
+        Panel(
+            f"Concordance comptes OMOP vs FHIR : [bold]{'CONFORME' if summary.counts_match else 'ECART'}[/bold]\n"
+            f"Intégrité référentielle (16 FK) : [{'green' if fk_ok else 'red'}]"
+            f"{summary.referential_integrity.total_orphans} orphelin(s)[/{'green' if fk_ok else 'red'}]\n"
+            f"Étanchéité DHIS2 (INV-04) : {summary.dhis2_isolated_count} indicateurs dans "
+            f"gold_dhis2_indicators.parquet ({summary.dhis2_leaked_in_clinical} fuite clinique)\n"
+            f"Taux global de concept 0 : [bold]{summary.overall_concept_zero_rate:.2f}%[/bold]",
+            title="[bold green]Synthèse ETL OMOP CDM 5.4 (Étape 15)[/bold green]",
+            border_style="green" if (fk_ok and summary.counts_match) else "red",
+        )
+    )
+    if not fk_ok or not summary.counts_match or summary.dhis2_leaked_in_clinical > 0:
+        raise typer.Exit(code=1)
 
 
 @omop_app.command(
