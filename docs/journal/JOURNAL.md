@@ -792,3 +792,34 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_validation.py`, `tests/test_cli_validation.py`, `tests/test_cli.py` -> **73 passed, 0 failed, 0 skipped** (119,55 s).
   - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 161 fichiers.
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-15T23:42:00Z : Étape 14 - Chargement ordonné, architecture OpenHIE / OpenHIM et exports DHIS2
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 14 (Chargement HAPI FHIR via OpenHIM, concrétisation des 4 composants OpenHIE, exports DHIS2 ADX/dataValueSets et tests d'intégration)
+- **Objectifs visés** :
+  1. **Configuration déclarative OpenHIM (`docker/openhim/`)** : définition du canal privé `openhim-channel-fhir.json` (`^/fhir(/.*)?$` -> `hapi-fhir:8080`, rôle autorisé `togo-fhir-pipeline`, audit complet) et du client `openhim-client-pipeline.json`, pilotés par `OpenHIMProvisioner` (`src/loading/openhim.py`, authentification salée SHA-512).
+  2. **Chargeur transactionnel ordonné OpenHIE (`src/loading/fhir_loader.py`)** : double mode ADR D-06 (`--use-openhim` authentifié par défaut vs `--direct-hapi`), ordonnancement strict des 4 composants OpenHIE :
+     - Phase 0 : **Service Terminologique (TS)** (`CodeSystem`, `ValueSet` FR, `ConceptMap`) par `PUT` idempotent ;
+     - Phase 1 : **Registre des Formations (FR)** (`TogoOrganization`, `TogoLocation`) ;
+     - Phase 2 : **Registre Client (CR / MPI)** (`TogoPatient` consolidés Splink `TG-MPI-...`) ;
+     - Phase 3 : **Dossier Clinique Partagé (SHR)** (`Encounter`, `Condition`, `Observation`, `Procedure`, `MedicationRequest`, `Immunization`) ;
+     - Phase 4 : Agrégats `MeasureReport`.
+  3. **Exports DHIS2 destination (`src/loading/dhis2_export.py`)** : génération et validation de `dhis2_data_value_sets.json` et `dhis2_adx_report.xml` (`urn:ihe:qrph:adx:2015`) depuis les 528 `MeasureReport` validés (**5 280 valeurs**, 44 districts, 12 mois, 10 indicateurs, contrôle `INV-04` zéro identifiant patient, idempotence bit-à-bit, garde-fou bloquant toute écriture sur `play.dhis2.org`).
+  4. **Mocks FastAPI OpenHIE & DHIS2 (`src/loading/mock_openhie.py`)** : tests d'intégration complets 100 % hors-ligne prouvant rejet **HTTP 401** sans authentification OpenHIM, lecture unitaire, recherche multi-critères, journalisation de médiation OpenHIM, relance idempotente sans doublon et ingestion DHIS2 JSON + ADX.
+  5. **Documentation & CLI (`docs/architecture_openhie.md`, `src/cli.py`)** : schéma Mermaid d'architecture OpenHIE, scénario d'échange complet de bout en bout, câblage de `pipeline fhir load` et ajout de `pipeline fhir export-dhis2`.
+- **Fichiers créés ou modifiés** :
+  - Création de `docker/openhim/openhim-channel-fhir.json`, `docker/openhim/openhim-client-pipeline.json`.
+  - Création de `src/loading/schemas.py`, `openhim.py`, `fhir_loader.py`, `dhis2_export.py`, `mock_openhie.py` et mise à jour de `src/loading/__init__.py`.
+  - Mise à jour de `src/cli.py` (`pipeline fhir load` et `pipeline fhir export-dhis2`).
+  - Création de `docs/architecture_openhie.md`.
+  - Création de `tests/test_loading_openhie.py` (10 tests d'intégration complets).
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Export DHIS2 réel (`uv run pipeline fhir export-dhis2`)** : **5 280 valeurs agrégées** (44 districts, 12 mois, 10 indicateurs), `dhis2_data_value_sets.json` valide (`True`) et `dhis2_adx_report.xml` valide (`True`), idempotence SHA-256 bit-à-bit vérifiée.
+  - **Tests d'intégration OpenHIE + Docker Compose (`STRICT_E2E=1 uv run pytest tests/test_loading_openhie.py tests/test_docker_compose.py -v`)** : **18 passed, 0 failed, 0 skipped** (3,80 s) : accès refusé `401` sans auth OpenHIM, ordre TS->FR->CR->SHR vérifié, recherche/lecture OK, relance sans doublon (comptes identiques), mode direct HAPI OK, push DHIS2 JSON (`imported=5280` puis `updated=5280`) + ADX OK, garde-fou `play.dhis2.org` OK.
+  - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 169 fichiers.
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
