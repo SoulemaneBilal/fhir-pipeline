@@ -1,0 +1,65 @@
+version: "1.0.0"
+description: "Catalogue déclaratif de transformation FHIR R4 vers OMOP CDM 5.4 (Étape 15)"
+
+cdm_metadata:
+  cdm_source_name: "Togo Synthetic FHIR-to-OMOP Pipeline"
+  cdm_source_abbreviation: "TG_FHIR_OMOP"
+  cdm_holder: "MSHP Togo / fhir-pipeline (données synthétiques)"
+  source_description: "Entrepôt OMOP CDM 5.4 issu des ressources FHIR R4 validées (Étapes 12-13), sans agrégats DHIS2 (INV-04)."
+  cdm_version: "v5.4"
+  cdm_version_concept_id: 756265
+  vocabulary_version: "Athena Togo Mock v1.0"
+  source_release_date: "2025-12-31"
+  cdm_release_date: "2025-12-31"
+
+type_concepts:
+  ehr_encounter_record: 32827
+  ehr_record: 32817
+  immunization_drug_type: 32827
+
+gender_concepts:
+  male: 8507
+  female: 8532
+  other: 0
+  unknown: 0
+
+visit_concepts:
+  AMB: 9202
+  IMP: 9201
+  EMER: 9203
+
+place_of_service_concepts:
+  CHU: 8717
+  CHR: 8717
+  Hospital: 8717
+  CMS: 8756
+  USP: 8756
+
+country_concept_id: 4075697
+
+unit_concepts:
+  "Cel": 586323
+  "mm[Hg]": 8876
+  "g/L": 8636
+  "mmol/L": 8753
+  "{breaths}/min": 8541
+  "/min": 8541
+  "wk": 8512
+  "mm": 8588
+  "kg": 9529
+  "cm": 8582
+
+qualitative_value_concepts:
+  "POS": 9191
+  "NEG": 9189
+  "260373001": 4126681
+  "260415000": 4132135
+
+pev_to_atc_mapping:
+  "BCG": "J07AN01"
+  "VPO": "J07BF02"
+  "PENTA": "J07CA09"
+  "RR": "J07BD53"
+  "VAA": "J07BL01"
+
+immunization_procedure_trace: false
