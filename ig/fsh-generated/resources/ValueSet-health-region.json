@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoHealthRegionVS",
+  "id": "health-region",
+  "title": "Régions Sanitaires du Togo",
+  "description": "Jeux de valeurs des 6 régions sanitaires officielles du Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/health-region",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/health-region"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoConsentModeVS",
+  "id": "consent-mode",
+  "title": "Modalités de Consentement Togo",
+  "description": "Jeux de valeurs des modalités de recueil du consentement du patient.",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/consent-mode",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/consent-mode"
+      }
+    ]
+  }
+}

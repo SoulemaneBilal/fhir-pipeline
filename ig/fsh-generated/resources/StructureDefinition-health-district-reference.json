@@ -1,0 +1,90 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "health-district-reference",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/health-district-reference",
+  "name": "HealthDistrictReference",
+  "title": "Référence au district sanitaire",
+  "status": "active",
+  "description": "Rattachement explicite d'une formation sanitaire ou du domicile d'un patient à l'un des 44 districts sanitaires du Togo.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "Location"
+    },
+    {
+      "type": "element",
+      "expression": "Patient.address"
+    },
+    {
+      "type": "element",
+      "expression": "Address"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Référence au district sanitaire",
+        "definition": "Rattachement explicite d'une formation sanitaire ou du domicile d'un patient à l'un des 44 districts sanitaires du Togo."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/StructureDefinition/health-district-reference"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        },
+        "type": [
+          {
+            "code": "Coding"
+          },
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Location"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Extension.value[x]:valueCoding",
+        "path": "Extension.value[x]",
+        "sliceName": "valueCoding",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "http://interop-sante.gouv.tg/fhir/vs/health-district"
+        }
+      }
+    ]
+  }
+}

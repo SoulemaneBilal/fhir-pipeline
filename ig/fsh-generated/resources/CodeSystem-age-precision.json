@@ -1,0 +1,30 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoAgePrecisionCS",
+  "id": "age-precision",
+  "title": "Précision de l'Âge Estimé",
+  "description": "Qualification du niveau de précision des dates de naissance en contexte d'état civil incomplet.",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/age-precision",
+  "concept": [
+    {
+      "code": "EXACT",
+      "display": "Date de naissance exacte",
+      "definition": "Date de naissance connue au jour près attestée par acte d'état civil ou carnet"
+    },
+    {
+      "code": "YEAR_ONLY",
+      "display": "Année de naissance uniquement (jour et mois estimés)",
+      "definition": "Seule l'année de naissance est connue; le 1er janvier est conventionnellement renseigné"
+    },
+    {
+      "code": "ESTIMATED",
+      "display": "Date entièrement estimée",
+      "definition": "Date et âge estimés cliniquement lors de la consultation sans pièce d'identité"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 3
+}

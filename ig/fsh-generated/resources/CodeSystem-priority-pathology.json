@@ -1,0 +1,60 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoPriorityPathologyCS",
+  "id": "priority-pathology",
+  "title": "Pathologies Prioritaires du Togo",
+  "description": "Catalogue officiel des 9 groupes de pathologies prioritaires pour la santé publique au Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/priority-pathology",
+  "concept": [
+    {
+      "code": "MALARIA",
+      "display": "Paludisme",
+      "definition": "Endémie palustre à Plasmodium falciparum sous ses formes simples et graves"
+    },
+    {
+      "code": "ARI",
+      "display": "Infections Respiratoires Aiguës",
+      "definition": "Infections des voies respiratoires supérieures et pneumopathies aiguës"
+    },
+    {
+      "code": "DIARRHEA",
+      "display": "Maladies diarrhéiques",
+      "definition": "Gastro-entérites infectieuses, diarrhées aiguës avec déshydratation"
+    },
+    {
+      "code": "HIV",
+      "display": "Infection par le VIH / SIDA",
+      "definition": "Infection par le virus de l'immunodéficience humaine et comorbidités associées"
+    },
+    {
+      "code": "TB",
+      "display": "Tuberculose",
+      "definition": "Tuberculose pulmonaire et extra-pulmonaire, sensible ou résistante"
+    },
+    {
+      "code": "HTA",
+      "display": "Hypertension Artérielle",
+      "definition": "Maladie cardiovasculaire chronique et complications hypertensives"
+    },
+    {
+      "code": "DIABETES",
+      "display": "Diabète",
+      "definition": "Diabètes de type 1 et 2 et troubles métaboliques glycémiques"
+    },
+    {
+      "code": "SMI",
+      "display": "Santé Maternelle et Infantile",
+      "definition": "Obstétrique, accouchement, césarienne d'urgence, consultations prénatales"
+    },
+    {
+      "code": "MALNUTRITION",
+      "display": "Malnutrition",
+      "definition": "Malnutrition aiguë sévère (MAS) et modérée (MAM), carences en micronutriments"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 9
+}

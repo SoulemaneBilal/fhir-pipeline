@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "local-facility-identifier",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/local-facility-identifier",
+  "name": "LocalFacilityIdentifier",
+  "title": "Identifiant local de formation sanitaire",
+  "status": "active",
+  "description": "Identifiant interne de la formation sanitaire propre au système d'information source.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "Location"
+    },
+    {
+      "type": "element",
+      "expression": "Organization"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Identifiant local de formation sanitaire",
+        "definition": "Identifiant interne de la formation sanitaire propre au système d'information source."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/StructureDefinition/local-facility-identifier"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          },
+          {
+            "code": "Identifier"
+          }
+        ]
+      }
+    ]
+  }
+}

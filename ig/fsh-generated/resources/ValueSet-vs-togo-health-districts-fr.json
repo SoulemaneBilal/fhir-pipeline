@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "VSTogoHealthDistrictsFR",
+  "id": "vs-togo-health-districts-fr",
+  "title": "Jeu de valeurs des 44 districts sanitaires du Togo (ADR D-08)",
+  "description": "Les 44 districts sanitaires officiels du Togo rattachés aux 6 régions sanitaires.",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-health-districts-fr",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/health-district"
+      }
+    ]
+  }
+}

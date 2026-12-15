@@ -1,0 +1,95 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoLocalClinicalTermsCS",
+  "id": "local-clinical-terms",
+  "title": "Termes Cliniques Locaux du Togo",
+  "description": "Nomenclature des libellés et diagnostics cliniques locaux usuels en français au Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/local-clinical-terms",
+  "concept": [
+    {
+      "code": "TG-DIAG-B509",
+      "display": "Paludisme à Plasmodium falciparum sans complication"
+    },
+    {
+      "code": "TG-DIAG-B500",
+      "display": "Paludisme grave avec complications cérébrales"
+    },
+    {
+      "code": "TG-DIAG-B54",
+      "display": "Paludisme sans précision"
+    },
+    {
+      "code": "TG-DIAG-J069",
+      "display": "Infection aiguë des voies respiratoires supérieures"
+    },
+    {
+      "code": "TG-DIAG-J189",
+      "display": "Pneumopathie aiguë sans précision"
+    },
+    {
+      "code": "TG-DIAG-J209",
+      "display": "Bronchite aiguë sans précision"
+    },
+    {
+      "code": "TG-DIAG-A090",
+      "display": "Gastro-entérite d'origine infectieuse"
+    },
+    {
+      "code": "TG-DIAG-E86",
+      "display": "Déshydratation aiguë"
+    },
+    {
+      "code": "TG-DIAG-B20",
+      "display": "Maladie par le VIH avec maladies infectieuses et parasitaires"
+    },
+    {
+      "code": "TG-DIAG-B24",
+      "display": "Infection par le virus de l'immunodéficience humaine (VIH)"
+    },
+    {
+      "code": "TG-DIAG-A150",
+      "display": "Tuberculose pulmonaire confirmée par microscopie"
+    },
+    {
+      "code": "TG-DIAG-A162",
+      "display": "Tuberculose pulmonaire sans confirmation bactériologique"
+    },
+    {
+      "code": "TG-DIAG-I10",
+      "display": "Hypertension artérielle essentielle"
+    },
+    {
+      "code": "TG-DIAG-E109",
+      "display": "Diabète de type 1 sans complication"
+    },
+    {
+      "code": "TG-DIAG-E119",
+      "display": "Diabète de type 2 sans complication"
+    },
+    {
+      "code": "TG-DIAG-O80",
+      "display": "Accouchement unique spontané"
+    },
+    {
+      "code": "TG-DIAG-O82",
+      "display": "Accouchement unique par césarienne"
+    },
+    {
+      "code": "TG-DIAG-Z340",
+      "display": "Surveillance de première grossesse normale (CPN)"
+    },
+    {
+      "code": "TG-DIAG-E43",
+      "display": "Malnutrition protéino-énergétique sévère (MAS)"
+    },
+    {
+      "code": "TG-DIAG-E440",
+      "display": "Malnutrition protéino-énergétique modérée (MAM)"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 20
+}

@@ -1,0 +1,83 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "consent-mode",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/consent-mode",
+  "name": "ConsentMode",
+  "title": "Modalité de consentement",
+  "status": "active",
+  "description": "Modalité de consentement éclairé du patient (OPT_IN, OPT_OUT, EMERGENCY_OVERRIDE).",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "Patient"
+    },
+    {
+      "type": "element",
+      "expression": "Encounter"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Modalité de consentement",
+        "definition": "Modalité de consentement éclairé du patient (OPT_IN, OPT_OUT, EMERGENCY_OVERRIDE)."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/StructureDefinition/consent-mode"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        },
+        "type": [
+          {
+            "code": "code"
+          },
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.value[x]:valueCode",
+        "path": "Extension.value[x]",
+        "sliceName": "valueCode",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "code"
+          }
+        ],
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "http://interop-sante.gouv.tg/fhir/vs/consent-mode"
+        }
+      }
+    ]
+  }
+}

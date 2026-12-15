@@ -1,0 +1,67 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "VSTogoProceduresFR",
+  "id": "vs-togo-procedures-fr",
+  "title": "Jeu de valeurs des actes médico-chirurgicaux et obstétricaux du Togo (Français)",
+  "description": "Codes SNOMED CT d'actes chirurgicaux, obstétricaux et de soins essentiels au Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-procedures-fr",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "11466000",
+            "display": "Césarienne"
+          },
+          {
+            "code": "236973005",
+            "display": "Accouchement normal par voie basse"
+          },
+          {
+            "code": "169446002",
+            "display": "Consultation prénatale (CPN)"
+          },
+          {
+            "code": "28318000",
+            "display": "Épisiotomie"
+          },
+          {
+            "code": "80146002",
+            "display": "Appendicectomie"
+          },
+          {
+            "code": "52735008",
+            "display": "Cure de hernie / Herniorraphie"
+          },
+          {
+            "code": "44870007",
+            "display": "Circoncision"
+          },
+          {
+            "code": "182705007",
+            "display": "Perfusion intraveineuse"
+          },
+          {
+            "code": "5447007",
+            "display": "Transfusion de sang total ou concentré érythrocytaire"
+          },
+          {
+            "code": "225358003",
+            "display": "Soins de plaie et pansement"
+          },
+          {
+            "code": "225725000",
+            "display": "Réanimation néonatale"
+          },
+          {
+            "code": "399097000",
+            "display": "Administration de vaccin"
+          }
+        ]
+      }
+    ]
+  }
+}

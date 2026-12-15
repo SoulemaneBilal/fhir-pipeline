@@ -1,0 +1,162 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "togo-location",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-location",
+  "name": "TogoLocation",
+  "title": "Profil TogoLocation - Formation Sanitaire et Lieu Géographique",
+  "status": "active",
+  "description": "Profil national pour les formations sanitaires physiques (FOSA) géoréférencées (GPS) et catégorisées selon la pyramide sanitaire.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Location",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Location",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Location.extension",
+        "path": "Location.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Location.extension:localFacilityId",
+        "path": "Location.extension",
+        "sliceName": "localFacilityId",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/local-facility-identifier"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Location.extension:healthDistrict",
+        "path": "Location.extension",
+        "sliceName": "healthDistrict",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/health-district-reference"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Location.identifier",
+        "path": "Location.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open",
+          "description": "Slicing des identifiants FOSA"
+        }
+      },
+      {
+        "id": "Location.identifier:facilityId",
+        "path": "Location.identifier",
+        "sliceName": "facilityId",
+        "short": "Identifiant national FOSA",
+        "min": 0,
+        "max": "*",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.identifier:facilityId.system",
+        "path": "Location.identifier.system",
+        "min": 1,
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/sid/facility"
+      },
+      {
+        "id": "Location.identifier:facilityId.value",
+        "path": "Location.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Location.status",
+        "path": "Location.status",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.name",
+        "path": "Location.name",
+        "min": 1,
+        "mustSupport": true
+      },
+      {
+        "id": "Location.type",
+        "path": "Location.type",
+        "mustSupport": true,
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "http://interop-sante.gouv.tg/fhir/vs/facility-category"
+        }
+      },
+      {
+        "id": "Location.address",
+        "path": "Location.address",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.address.district",
+        "path": "Location.address.district",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.address.state",
+        "path": "Location.address.state",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.position",
+        "path": "Location.position",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.position.longitude",
+        "path": "Location.position.longitude",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.position.latitude",
+        "path": "Location.position.latitude",
+        "mustSupport": true
+      },
+      {
+        "id": "Location.managingOrganization",
+        "path": "Location.managingOrganization",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-organization"
+            ]
+          }
+        ],
+        "mustSupport": true
+      }
+    ]
+  }
+}

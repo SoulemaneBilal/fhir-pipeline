@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoPEVVaccinesVS",
+  "id": "pev-vaccines",
+  "title": "Vaccins du Programme Élargi de Vaccination",
+  "description": "Jeux de valeurs des antigènes du calendrier PEV Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/pev-vaccines",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/pev-vaccines"
+      }
+    ]
+  }
+}

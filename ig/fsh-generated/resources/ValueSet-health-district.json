@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoHealthDistrictVS",
+  "id": "health-district",
+  "title": "Districts Sanitaires du Togo",
+  "description": "Jeux de valeurs des 44 districts sanitaires officiels du Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/health-district",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/health-district"
+      }
+    ]
+  }
+}

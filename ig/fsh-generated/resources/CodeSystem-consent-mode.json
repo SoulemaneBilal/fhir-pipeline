@@ -1,0 +1,30 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoConsentModeCS",
+  "id": "consent-mode",
+  "title": "Modalités de Consentement Togo",
+  "description": "Niveaux de recueil du consentement du patient pour le partage et l'interopérabilité des données.",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/consent-mode",
+  "concept": [
+    {
+      "code": "OPT_IN",
+      "display": "Consentement exprès donné par le patient",
+      "definition": "Accord formel et explicite du patient pour l'échange de ses données de santé"
+    },
+    {
+      "code": "OPT_OUT",
+      "display": "Non-opposition du patient au partage des données",
+      "definition": "Absence d'opposition expresse après information préalable du patient"
+    },
+    {
+      "code": "EMERGENCY",
+      "display": "Consentement d'urgence présumé (soins vitaux)",
+      "definition": "Prise en charge vitale en situation d'urgence où le recueil est impossible"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 3
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "outputFile": "CodeSystem-age-precision.json",
+    "fshName": "TogoAgePrecisionCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 125,
+    "endLine": 135
+  },
+  {
+    "outputFile": "CodeSystem-consent-mode.json",
+    "fshName": "TogoConsentModeCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 137,
+    "endLine": 147
+  },
+  {
+    "outputFile": "CodeSystem-facility-category.json",
+    "fshName": "TogoFacilityCategoryCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 5,
+    "endLine": 17
+  },
+  {
+    "outputFile": "CodeSystem-health-district.json",
+    "fshName": "TogoHealthDistrictCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 34,
+    "endLine": 85
+  },
+  {
+    "outputFile": "CodeSystem-health-region.json",
+    "fshName": "TogoHealthRegionCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 19,
+    "endLine": 32
+  },
+  {
+    "outputFile": "CodeSystem-local-clinical-terms.json",
+    "fshName": "TogoLocalClinicalTermsCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 149,
+    "endLine": 176
+  },
+  {
+    "outputFile": "CodeSystem-pev-vaccines.json",
+    "fshName": "TogoPEVVaccinesCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 105,
+    "endLine": 123
+  },
+  {
+    "outputFile": "CodeSystem-priority-pathology.json",
+    "fshName": "TogoPriorityPathologyCS",
+    "fshType": "CodeSystem",
+    "fshFile": "terminologies/codesystems.fsh",
+    "startLine": 87,
+    "endLine": 103
+  },
+  {
+    "outputFile": "StructureDefinition-consent-mode.json",
+    "fshName": "ConsentMode",
+    "fshType": "Extension",
+    "fshFile": "extensions/consent_mode.fsh",
+    "startLine": 1,
+    "endLine": 12
+  },
+  {
+    "outputFile": "StructureDefinition-estimated-age-precision.json",
+    "fshName": "EstimatedAgePrecision",
+    "fshType": "Extension",
+    "fshFile": "extensions/age_precision.fsh",
+    "startLine": 1,
+    "endLine": 14
+  },
+  {
+    "outputFile": "StructureDefinition-health-district-reference.json",
+    "fshName": "HealthDistrictReference",
+    "fshType": "Extension",
+    "fshFile": "extensions/district_ref.fsh",
+    "startLine": 1,
+    "endLine": 14
+  },
+  {
+    "outputFile": "StructureDefinition-local-facility-identifier.json",
+    "fshName": "LocalFacilityIdentifier",
+    "fshType": "Extension",
+    "fshFile": "extensions/facility_id.fsh",
+    "startLine": 1,
+    "endLine": 11
+  },
+  {
+    "outputFile": "StructureDefinition-togo-condition.json",
+    "fshName": "TogoCondition",
+    "fshType": "Profile",
+    "fshFile": "profiles/condition.fsh",
+    "startLine": 1,
+    "endLine": 36
+  },
+  {
+    "outputFile": "StructureDefinition-togo-encounter.json",
+    "fshName": "TogoEncounter",
+    "fshType": "Profile",
+    "fshFile": "profiles/encounter.fsh",
+    "startLine": 1,
+    "endLine": 24
+  },
+  {
+    "outputFile": "StructureDefinition-togo-immunization.json",
+    "fshName": "TogoImmunization",
+    "fshType": "Profile",
+    "fshFile": "profiles/immunization.fsh",
+    "startLine": 1,
+    "endLine": 23
+  },
+  {
+    "outputFile": "StructureDefinition-togo-location.json",
+    "fshName": "TogoLocation",
+    "fshType": "Profile",
+    "fshFile": "profiles/location.fsh",
+    "startLine": 1,
+    "endLine": 36
+  },
+  {
+    "outputFile": "StructureDefinition-togo-medication-request.json",
+    "fshName": "TogoMedicationRequest",
+    "fshType": "Profile",
+    "fshFile": "profiles/medication.fsh",
+    "startLine": 1,
+    "endLine": 18
+  },
+  {
+    "outputFile": "StructureDefinition-togo-observation.json",
+    "fshName": "TogoObservation",
+    "fshType": "Profile",
+    "fshFile": "profiles/observation.fsh",
+    "startLine": 1,
+    "endLine": 28
+  },
+  {
+    "outputFile": "StructureDefinition-togo-organization.json",
+    "fshName": "TogoOrganization",
+    "fshType": "Profile",
+    "fshFile": "profiles/organization.fsh",
+    "startLine": 1,
+    "endLine": 18
+  },
+  {
+    "outputFile": "StructureDefinition-togo-patient.json",
+    "fshName": "TogoPatient",
+    "fshType": "Profile",
+    "fshFile": "profiles/patient.fsh",
+    "startLine": 1,
+    "endLine": 50
+  },
+  {
+    "outputFile": "StructureDefinition-togo-procedure.json",
+    "fshName": "TogoProcedure",
+    "fshType": "Profile",
+    "fshFile": "profiles/procedure.fsh",
+    "startLine": 1,
+    "endLine": 22
+  },
+  {
+    "outputFile": "ValueSet-age-precision.json",
+    "fshName": "TogoAgePrecisionVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 146,
+    "endLine": 153
+  },
+  {
+    "outputFile": "ValueSet-consent-mode.json",
+    "fshName": "TogoConsentModeVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 157,
+    "endLine": 164
+  },
+  {
+    "outputFile": "ValueSet-facility-category.json",
+    "fshName": "TogoFacilityCategoryVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 6,
+    "endLine": 13
+  },
+  {
+    "outputFile": "ValueSet-health-district.json",
+    "fshName": "TogoHealthDistrictVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 46,
+    "endLine": 53
+  },
+  {
+    "outputFile": "ValueSet-health-region.json",
+    "fshName": "TogoHealthRegionVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 26,
+    "endLine": 33
+  },
+  {
+    "outputFile": "ValueSet-pev-vaccines.json",
+    "fshName": "TogoPEVVaccinesVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 121,
+    "endLine": 128
+  },
+  {
+    "outputFile": "ValueSet-priority-pathology.json",
+    "fshName": "TogoPriorityPathologyVS",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 66,
+    "endLine": 73
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-essential-medications-fr.json",
+    "fshName": "VSTogoEssentialMedicationsFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 199,
+    "endLine": 226
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-facility-categories-fr.json",
+    "fshName": "VSTogoFacilityCategoriesFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 15,
+    "endLine": 22
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-health-districts-fr.json",
+    "fshName": "VSTogoHealthDistrictsFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 55,
+    "endLine": 62
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-health-regions-fr.json",
+    "fshName": "VSTogoHealthRegionsFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 35,
+    "endLine": 42
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-pev-vaccines-fr.json",
+    "fshName": "VSTogoPEVVaccinesFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 130,
+    "endLine": 142
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-priority-conditions-fr.json",
+    "fshName": "VSTogoPriorityConditionsFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 75,
+    "endLine": 117
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-procedures-fr.json",
+    "fshName": "VSTogoProceduresFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 230,
+    "endLine": 248
+  },
+  {
+    "outputFile": "ValueSet-vs-togo-vital-signs-lab-fr.json",
+    "fshName": "VSTogoVitalSignsLabFR",
+    "fshType": "ValueSet",
+    "fshFile": "terminologies/valuesets.fsh",
+    "startLine": 168,
+    "endLine": 195
+  }
+]

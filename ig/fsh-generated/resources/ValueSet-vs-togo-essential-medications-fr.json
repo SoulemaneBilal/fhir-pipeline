@@ -1,0 +1,103 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "VSTogoEssentialMedicationsFR",
+  "id": "vs-togo-essential-medications-fr",
+  "title": "Jeu de valeurs des médicaments essentiels du Togo ATC (Français)",
+  "description": "Codes ATC OMS en français pour les protocoles thérapeutiques nationaux du Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-essential-medications-fr",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.whocc.no/atc",
+        "concept": [
+          {
+            "code": "A07CA",
+            "display": "Sels de réhydratation orale (SRO)"
+          },
+          {
+            "code": "A10BA02",
+            "display": "Metformine"
+          },
+          {
+            "code": "A10BB01",
+            "display": "Glibenclamide"
+          },
+          {
+            "code": "A11CA01",
+            "display": "Vitamine A (rétinol)"
+          },
+          {
+            "code": "A12CB01",
+            "display": "Sulfate de zinc pédiatrique"
+          },
+          {
+            "code": "B03AA07",
+            "display": "Sulfate ferreux + acide folique"
+          },
+          {
+            "code": "C08CA01",
+            "display": "Amlodipine"
+          },
+          {
+            "code": "C09AA02",
+            "display": "Énalapril"
+          },
+          {
+            "code": "C09CA01",
+            "display": "Losartan"
+          },
+          {
+            "code": "H01BB02",
+            "display": "Ocytocine (prévention hémorragie délivrance)"
+          },
+          {
+            "code": "J01CA04",
+            "display": "Amoxicilline"
+          },
+          {
+            "code": "J01DB04",
+            "display": "Céfazoline injectable (antibioprophylaxie obstétricale)"
+          },
+          {
+            "code": "J04AK02",
+            "display": "4FDC (RHZE) Antituberculeux combiné"
+          },
+          {
+            "code": "J04AM06",
+            "display": "RH (Rifampicine + Isoniazide)"
+          },
+          {
+            "code": "J05AJ03",
+            "display": "Dolutégravir (DTG)"
+          },
+          {
+            "code": "J05AR13",
+            "display": "TLD (Ténofovir + Lamivudine + Dolutégravir)"
+          },
+          {
+            "code": "P01BD51",
+            "display": "Sulfadoxine-pyriméthamine (TPI grossesse)"
+          },
+          {
+            "code": "P01BE03",
+            "display": "Artésunate injectable (paludisme grave)"
+          },
+          {
+            "code": "P01BF01",
+            "display": "Artéméther et luméfantrine (ACT)"
+          },
+          {
+            "code": "R03AC02",
+            "display": "Salbutamol aérosol"
+          },
+          {
+            "code": "V06DX",
+            "display": "Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)"
+          }
+        ]
+      }
+    ]
+  }
+}

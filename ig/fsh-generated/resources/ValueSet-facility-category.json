@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoFacilityCategoryVS",
+  "id": "facility-category",
+  "title": "Catégories de Formations Sanitaires du Togo",
+  "description": "Jeux de valeurs des 5 catégories de la pyramide sanitaire togolaise (CHU, CHR, Hospital, CMS, USP).",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/facility-category",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/facility-category"
+      }
+    ]
+  }
+}

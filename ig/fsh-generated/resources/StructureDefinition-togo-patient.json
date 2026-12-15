@@ -1,0 +1,245 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "togo-patient",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-patient",
+  "name": "TogoPatient",
+  "title": "Profil TogoPatient - Patient National Togolais",
+  "status": "active",
+  "description": "Profil national patient avec slicing multi-identifiants (MPI, IPP local, NNI civil) et extensions démographiques togolaises.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient.extension",
+        "path": "Patient.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.extension:consentMode",
+        "path": "Patient.extension",
+        "sliceName": "consentMode",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/consent-mode"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.extension:estimatedAgePrecisionRoot",
+        "path": "Patient.extension",
+        "sliceName": "estimatedAgePrecisionRoot",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/estimated-age-precision"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.identifier",
+        "path": "Patient.identifier",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "rules": "open",
+          "description": "Slicing multi-identifiants (MPI, IPP local, NNI)"
+        }
+      },
+      {
+        "id": "Patient.identifier:mpi",
+        "path": "Patient.identifier",
+        "sliceName": "mpi",
+        "short": "Identifiant Maître Patient (MPI Splink)",
+        "min": 0,
+        "max": "1",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.identifier:mpi.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/sid/patient-mpi"
+      },
+      {
+        "id": "Patient.identifier:mpi.value",
+        "path": "Patient.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Patient.identifier:local",
+        "path": "Patient.identifier",
+        "sliceName": "local",
+        "short": "Identifiant Permanent du Patient (IPP local)",
+        "min": 0,
+        "max": "*",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.identifier:local.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/sid/patient-local"
+      },
+      {
+        "id": "Patient.identifier:local.value",
+        "path": "Patient.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Patient.identifier:nni",
+        "path": "Patient.identifier",
+        "sliceName": "nni",
+        "short": "Numéro National d'Identification civil",
+        "min": 0,
+        "max": "1",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.identifier:nni.system",
+        "path": "Patient.identifier.system",
+        "min": 1,
+        "fixedUri": "http://interop-sante.gouv.tg/fhir/sid/nni"
+      },
+      {
+        "id": "Patient.identifier:nni.value",
+        "path": "Patient.identifier.value",
+        "min": 1
+      },
+      {
+        "id": "Patient.name",
+        "path": "Patient.name",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.name.family",
+        "path": "Patient.name.family",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.name.given",
+        "path": "Patient.name.given",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.telecom",
+        "path": "Patient.telecom",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.gender",
+        "path": "Patient.gender",
+        "min": 1,
+        "mustSupport": true,
+        "binding": {
+          "strength": "required",
+          "valueSet": "http://hl7.org/fhir/ValueSet/administrative-gender"
+        }
+      },
+      {
+        "id": "Patient.birthDate",
+        "path": "Patient.birthDate",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.birthDate.extension",
+        "path": "Patient.birthDate.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Patient.birthDate.extension:estimatedAgePrecision",
+        "path": "Patient.birthDate.extension",
+        "sliceName": "estimatedAgePrecision",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/estimated-age-precision"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.address",
+        "path": "Patient.address",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.address.extension:healthDistrict",
+        "path": "Patient.address.extension",
+        "sliceName": "healthDistrict",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/health-district-reference"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.address.city",
+        "path": "Patient.address.city",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.address.district",
+        "path": "Patient.address.district",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.address.state",
+        "path": "Patient.address.state",
+        "mustSupport": true
+      },
+      {
+        "id": "Patient.address.country",
+        "path": "Patient.address.country",
+        "mustSupport": true
+      }
+    ]
+  }
+}

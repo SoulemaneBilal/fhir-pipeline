@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "VSTogoFacilityCategoriesFR",
+  "id": "vs-togo-facility-categories-fr",
+  "title": "Jeu de valeurs des catégories de la pyramide sanitaire du Togo (Français)",
+  "description": "Niveaux et types d'établissements de soins du Togo (CHU, CHR, CHP/Hôpital, CMS, USP).",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-facility-categories-fr",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/facility-category"
+      }
+    ]
+  }
+}

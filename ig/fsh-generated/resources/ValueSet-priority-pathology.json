@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoPriorityPathologyVS",
+  "id": "priority-pathology",
+  "title": "Pathologies Prioritaires du Togo",
+  "description": "Jeux de valeurs des 9 groupes de pathologies prioritaires nationales.",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/priority-pathology",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/priority-pathology"
+      }
+    ]
+  }
+}

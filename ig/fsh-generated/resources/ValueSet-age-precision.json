@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "TogoAgePrecisionVS",
+  "id": "age-precision",
+  "title": "Précision de l'Âge Estimé",
+  "description": "Jeux de valeurs des niveaux de précision de l'âge.",
+  "url": "http://interop-sante.gouv.tg/fhir/vs/age-precision",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/age-precision"
+      }
+    ]
+  }
+}

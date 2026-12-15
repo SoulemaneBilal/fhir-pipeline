@@ -1,0 +1,379 @@
+{
+  "resourceType": "ImplementationGuide",
+  "id": "togo.fhir.ig",
+  "url": "http://interop-sante.gouv.tg/fhir/ImplementationGuide/togo.fhir.ig",
+  "version": "1.0.0",
+  "name": "TogoFHIRImplementationGuide",
+  "title": "Guide d'Implémentation FHIR Togo",
+  "status": "active",
+  "publisher": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+  "contact": [
+    {
+      "name": "Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://sante.gouv.tg"
+        }
+      ]
+    },
+    {
+      "name": "Direction des Systèmes d'Information et de l'Informatique Médicale (DSIIM - MSHP Togo)",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://sante.gouv.tg"
+        }
+      ]
+    }
+  ],
+  "description": "Guide d'Implémentation FHIR officiel du Togo pour le système de santé numérique et l'interopérabilité sémantique nationale (R4).",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "code": "TG",
+          "system": "urn:iso:std:iso:3166",
+          "display": "Togo"
+        }
+      ]
+    }
+  ],
+  "packageId": "togo.fhir.ig",
+  "license": "CC0-1.0",
+  "fhirVersion": [
+    "4.0.1"
+  ],
+  "dependsOn": [
+    {
+      "packageId": "hl7.terminology.r4",
+      "version": "7.5.0",
+      "uri": "http://terminology.hl7.org/ImplementationGuide/hl7.terminology",
+      "id": "hl7_terminology_r4"
+    },
+    {
+      "packageId": "hl7.fhir.uv.extensions.r4",
+      "version": "5.4.0",
+      "uri": "http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions",
+      "id": "hl7_fhir_uv_extensions_r4"
+    }
+  ],
+  "definition": {
+    "resource": [
+      {
+        "reference": {
+          "reference": "CodeSystem/facility-category"
+        },
+        "name": "Catégories d'Établissements de Santé du Togo",
+        "description": "Pyramide sanitaire togolaise à 4 niveaux de soins (CHU, CHR, Hospital, CMS, USP).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/facility-category"
+        },
+        "name": "Catégories de Formations Sanitaires du Togo",
+        "description": "Jeux de valeurs des 5 catégories de la pyramide sanitaire togolaise (CHU, CHR, Hospital, CMS, USP).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/health-district"
+        },
+        "name": "Districts Sanitaires du Togo",
+        "description": "Jeux de valeurs des 44 districts sanitaires officiels du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/health-district"
+        },
+        "name": "Districts Sanitaires du Togo",
+        "description": "Nomenclature officielle des 44 districts sanitaires de la République Togolaise (ADR D-08).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/local-facility-identifier"
+        },
+        "name": "Identifiant local de formation sanitaire",
+        "description": "Identifiant interne de la formation sanitaire propre au système d'information source.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-health-districts-fr"
+        },
+        "name": "Jeu de valeurs des 44 districts sanitaires du Togo (ADR D-08)",
+        "description": "Les 44 districts sanitaires officiels du Togo rattachés aux 6 régions sanitaires.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-health-regions-fr"
+        },
+        "name": "Jeu de valeurs des 6 régions sanitaires du Togo (ADR D-08)",
+        "description": "Les 6 régions sanitaires officielles du Togo (Savanes, Kara, Centrale, Plateaux, Maritime, Grand Lomé).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-priority-conditions-fr"
+        },
+        "name": "Jeu de valeurs des 9 pathologies prioritaires du Togo (Français)",
+        "description": "Codes diagnostiques CIM-10, SNOMED CT et nationaux en français couvrant les 9 pathologies prioritaires du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-procedures-fr"
+        },
+        "name": "Jeu de valeurs des actes médico-chirurgicaux et obstétricaux du Togo (Français)",
+        "description": "Codes SNOMED CT d'actes chirurgicaux, obstétricaux et de soins essentiels au Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-facility-categories-fr"
+        },
+        "name": "Jeu de valeurs des catégories de la pyramide sanitaire du Togo (Français)",
+        "description": "Niveaux et types d'établissements de soins du Togo (CHU, CHR, CHP/Hôpital, CMS, USP).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-vital-signs-lab-fr"
+        },
+        "name": "Jeu de valeurs des constantes vitales et examens biologiques LOINC (Français)",
+        "description": "Codes LOINC avec libellés officiels en français pour les signes vitaux et examens biologiques au Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-essential-medications-fr"
+        },
+        "name": "Jeu de valeurs des médicaments essentiels du Togo ATC (Français)",
+        "description": "Codes ATC OMS en français pour les protocoles thérapeutiques nationaux du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/vs-togo-pev-vaccines-fr"
+        },
+        "name": "Jeu de valeurs des vaccins du Programme Élargi de Vaccination du Togo (Français)",
+        "description": "Vaccins essentiels PEV Togo selon codes nationaux et codes ATC.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/consent-mode"
+        },
+        "name": "Modalité de consentement",
+        "description": "Modalité de consentement éclairé du patient (OPT_IN, OPT_OUT, EMERGENCY_OVERRIDE).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/consent-mode"
+        },
+        "name": "Modalités de Consentement Togo",
+        "description": "Jeux de valeurs des modalités de recueil du consentement du patient.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/consent-mode"
+        },
+        "name": "Modalités de Consentement Togo",
+        "description": "Niveaux de recueil du consentement du patient pour le partage et l'interopérabilité des données.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/priority-pathology"
+        },
+        "name": "Pathologies Prioritaires du Togo",
+        "description": "Jeux de valeurs des 9 groupes de pathologies prioritaires nationales.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/priority-pathology"
+        },
+        "name": "Pathologies Prioritaires du Togo",
+        "description": "Catalogue officiel des 9 groupes de pathologies prioritaires pour la santé publique au Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-condition"
+        },
+        "name": "Profil Togo Condition (Diagnostic et Pathologie)",
+        "description": "Profil national pour l'enregistrement des diagnostics et problèmes de santé des patients au Togo, conforme aux 9 pathologies prioritaires nationales et au double codage CIM-10 / SNOMED CT.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-immunization"
+        },
+        "name": "Profil Togo Immunization (Vaccination PEV)",
+        "description": "Profil national pour l'administration vaccinale selon le calendrier officiel du Programme Élargi de Vaccination (PEV) du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-medication-request"
+        },
+        "name": "Profil Togo MedicationRequest (Prescription Thérapeutique)",
+        "description": "Profil national pour les prescriptions de médicaments essentiels au Togo selon la nomenclature ATC de l'OMS.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-observation"
+        },
+        "name": "Profil Togo Observation (Signes Vitaux et Biologie)",
+        "description": "Profil national pour les signes vitaux, examens biologiques de laboratoire et mesures anthropométriques au Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-procedure"
+        },
+        "name": "Profil Togo Procedure (Actes et Chirurgies Obstétricales)",
+        "description": "Profil national pour les actes médico-chirurgicaux et chirurgies obstétricales (césariennes, accouchements) au Togo, avec gouvernance de l'invariant biologique INV-02.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-encounter"
+        },
+        "name": "Profil TogoEncounter - Consultation et Séjour Hospitalier",
+        "description": "Profil national pour les consultations externes, urgences et hospitalisations au Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-location"
+        },
+        "name": "Profil TogoLocation - Formation Sanitaire et Lieu Géographique",
+        "description": "Profil national pour les formations sanitaires physiques (FOSA) géoréférencées (GPS) et catégorisées selon la pyramide sanitaire.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-organization"
+        },
+        "name": "Profil TogoOrganization - Organisation et Structure Sanitaire",
+        "description": "Profil national pour les entités administratives de santé (MSHP, DRS, districts, hôpitaux) avec hiérarchie administrative partOf.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/togo-patient"
+        },
+        "name": "Profil TogoPatient - Patient National Togolais",
+        "description": "Profil national patient avec slicing multi-identifiants (MPI, IPP local, NNI civil) et extensions démographiques togolaises.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/estimated-age-precision"
+        },
+        "name": "Précision de l'âge estimé",
+        "description": "Qualification du niveau de précision des dates de naissance (EXACT, YEAR_ONLY, ESTIMATED) en contexte d'état civil incomplet.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/age-precision"
+        },
+        "name": "Précision de l'Âge Estimé",
+        "description": "Jeux de valeurs des niveaux de précision de l'âge.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/age-precision"
+        },
+        "name": "Précision de l'Âge Estimé",
+        "description": "Qualification du niveau de précision des dates de naissance en contexte d'état civil incomplet.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/health-district-reference"
+        },
+        "name": "Référence au district sanitaire",
+        "description": "Rattachement explicite d'une formation sanitaire ou du domicile d'un patient à l'un des 44 districts sanitaires du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/health-region"
+        },
+        "name": "Régions Sanitaires du Togo",
+        "description": "Jeux de valeurs des 6 régions sanitaires officielles du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/health-region"
+        },
+        "name": "Régions Sanitaires du Togo",
+        "description": "Nomenclature officielle des 6 régions sanitaires de la République Togolaise (ADR D-08).",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/local-clinical-terms"
+        },
+        "name": "Termes Cliniques Locaux du Togo",
+        "description": "Nomenclature des libellés et diagnostics cliniques locaux usuels en français au Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "CodeSystem/pev-vaccines"
+        },
+        "name": "Vaccins du Calendrier PEV Togo",
+        "description": "Nomenclature des antigènes et vaccins du Programme Élargi de Vaccination officiel du Togo.",
+        "exampleBoolean": false
+      },
+      {
+        "reference": {
+          "reference": "ValueSet/pev-vaccines"
+        },
+        "name": "Vaccins du Programme Élargi de Vaccination",
+        "description": "Jeux de valeurs des antigènes du calendrier PEV Togo.",
+        "exampleBoolean": false
+      }
+    ],
+    "page": {
+      "nameUrl": "toc.html",
+      "title": "Table of Contents",
+      "generation": "html",
+      "page": [
+        {
+          "nameUrl": "index.html",
+          "title": "Home",
+          "generation": "markdown"
+        }
+      ]
+    },
+    "parameter": [
+      {
+        "code": "copyrightyear",
+        "value": "2026+"
+      },
+      {
+        "code": "releaselabel",
+        "value": "trial-use"
+      },
+      {
+        "code": "show-inherited-invariants",
+        "value": "false"
+      }
+    ]
+  }
+}

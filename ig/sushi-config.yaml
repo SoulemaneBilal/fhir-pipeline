@@ -1,0 +1,29 @@
+id: togo.fhir.ig
+canonical: http://interop-sante.gouv.tg/fhir
+name: TogoFHIRImplementationGuide
+title: Guide d'Implémentation FHIR Togo
+description: Guide d'Implémentation FHIR officiel du Togo pour le système de santé numérique et l'interopérabilité sémantique nationale (R4).
+status: active
+version: 1.0.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: trial-use
+publisher:
+  name: Ministère de la Santé et de l'Hygiène Publique du Togo (MSHP)
+  url: http://sante.gouv.tg
+contact:
+  - name: Direction des Systèmes d'Information et de l'Informatique Médicale (DSIIM - MSHP Togo)
+    telecom:
+      - system: url
+        value: http://sante.gouv.tg
+license: CC0-1.0
+jurisdiction: urn:iso:std:iso:3166#TG "Togo"
+dependencies:
+  hl7.terminology.r4: 7.5.0
+  hl7.fhir.uv.extensions.r4: 5.4.0
+parameters:
+  show-inherited-invariants: false
+menu:
+  IG Home: index.html
+  Table of Contents: toc.html
+  Artifacts: artifacts.html

@@ -1,0 +1,17 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "VSTogoHealthRegionsFR",
+  "id": "vs-togo-health-regions-fr",
+  "title": "Jeu de valeurs des 6 régions sanitaires du Togo (ADR D-08)",
+  "description": "Les 6 régions sanitaires officielles du Togo (Savanes, Kara, Centrale, Plateaux, Maritime, Grand Lomé).",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-health-regions-fr",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/health-region"
+      }
+    ]
+  }
+}

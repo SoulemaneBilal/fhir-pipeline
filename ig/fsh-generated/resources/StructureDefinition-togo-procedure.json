@@ -1,0 +1,134 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "togo-procedure",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-procedure",
+  "name": "TogoProcedure",
+  "title": "Profil Togo Procedure (Actes et Chirurgies Obstétricales)",
+  "status": "active",
+  "description": "Profil national pour les actes médico-chirurgicaux et chirurgies obstétricales (césariennes, accouchements) au Togo, avec gouvernance de l'invariant biologique INV-02.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Procedure",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Procedure",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Procedure",
+        "path": "Procedure",
+        "constraint": [
+          {
+            "key": "inv-02",
+            "severity": "error",
+            "human": "Les actes obstétricaux et de santé maternelle (césarienne, accouchement) sont strictement réservés aux patientes de sexe féminin (INV-02).",
+            "expression": "(code.coding.where(system = 'http://snomed.info/sct' and (code = '11466000' or code = '236973005')).exists() or code.coding.where(system = 'http://hl7.org/fhir/sid/icd-10' and (code = 'O80' or code = 'O82')).exists()) implies (subject.resolve().gender = 'female' or subject.empty() or subject.resolve().gender.empty())",
+            "source": "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-procedure"
+          }
+        ]
+      },
+      {
+        "id": "Procedure.status",
+        "path": "Procedure.status",
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.code",
+        "path": "Procedure.code",
+        "min": 1,
+        "mustSupport": true,
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-procedures-fr"
+        }
+      },
+      {
+        "id": "Procedure.subject",
+        "path": "Procedure.subject",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-patient"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.encounter",
+        "path": "Procedure.encounter",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-encounter"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.performed[x]",
+        "path": "Procedure.performed[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        },
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.performed[x]:performedDateTime",
+        "path": "Procedure.performed[x]",
+        "sliceName": "performedDateTime",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.performer",
+        "path": "Procedure.performer",
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.performer.actor",
+        "path": "Procedure.performer.actor",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Practitioner",
+              "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-organization"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Procedure.location",
+        "path": "Procedure.location",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-location"
+            ]
+          }
+        ],
+        "mustSupport": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoFacilityCategoryCS",
+  "id": "facility-category",
+  "title": "Catégories d'Établissements de Santé du Togo",
+  "description": "Pyramide sanitaire togolaise à 4 niveaux de soins (CHU, CHR, Hospital, CMS, USP).",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/facility-category",
+  "concept": [
+    {
+      "code": "CHU",
+      "display": "Centre Hospitalier Universitaire (Niveau 4)",
+      "definition": "Établissement national de soins tertiaires, d'enseignement et de recherche médicale"
+    },
+    {
+      "code": "CHR",
+      "display": "Centre Hospitalier Régional (Niveau 3)",
+      "definition": "Établissement de référence régionale pour les soins secondaires spécialisés"
+    },
+    {
+      "code": "Hospital",
+      "display": "Centre Hospitalier Préfectoral / Hôpital de District (Niveau 2)",
+      "definition": "Établissement hospitalier préfectoral ou de district assurant la chirurgie de premier recours"
+    },
+    {
+      "code": "CMS",
+      "display": "Centre Médico-Social (Niveau 1)",
+      "definition": "Formation sanitaire de premier niveau avec plateau technique allégé"
+    },
+    {
+      "code": "USP",
+      "display": "Unité de Soins Périphériques (Niveau 1)",
+      "definition": "Formation sanitaire périphérique de premier contact communautaire et de soins primaires"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 5
+}

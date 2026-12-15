@@ -1,0 +1,128 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "togo-immunization",
+  "url": "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-immunization",
+  "name": "TogoImmunization",
+  "title": "Profil Togo Immunization (Vaccination PEV)",
+  "status": "active",
+  "description": "Profil national pour l'administration vaccinale selon le calendrier officiel du Programme Élargi de Vaccination (PEV) du Togo.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Immunization",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Immunization",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Immunization.status",
+        "path": "Immunization.status",
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.vaccineCode",
+        "path": "Immunization.vaccineCode",
+        "mustSupport": true,
+        "binding": {
+          "strength": "extensible",
+          "valueSet": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-pev-vaccines-fr"
+        }
+      },
+      {
+        "id": "Immunization.patient",
+        "path": "Immunization.patient",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-patient"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.encounter",
+        "path": "Immunization.encounter",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-encounter"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.occurrence[x]",
+        "path": "Immunization.occurrence[x]",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.location",
+        "path": "Immunization.location",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-location"
+            ]
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.lotNumber",
+        "path": "Immunization.lotNumber",
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.protocolApplied",
+        "path": "Immunization.protocolApplied",
+        "constraint": [
+          {
+            "key": "inv-imm-dose",
+            "severity": "error",
+            "human": "Le numéro de dose doit être compris entre 1 et 5 selon le calendrier vaccinal PEV Togo.",
+            "expression": "doseNumberPositiveInt.empty() or (doseNumberPositiveInt >= 1 and doseNumberPositiveInt <= 5)",
+            "source": "http://interop-sante.gouv.tg/fhir/StructureDefinition/togo-immunization"
+          }
+        ],
+        "mustSupport": true
+      },
+      {
+        "id": "Immunization.protocolApplied.doseNumber[x]",
+        "path": "Immunization.protocolApplied.doseNumber[x]",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "type",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Immunization.protocolApplied.doseNumber[x]:doseNumberPositiveInt",
+        "path": "Immunization.protocolApplied.doseNumber[x]",
+        "sliceName": "doseNumberPositiveInt",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "positiveInt"
+          }
+        ],
+        "mustSupport": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoHealthRegionCS",
+  "id": "health-region",
+  "title": "Régions Sanitaires du Togo",
+  "description": "Nomenclature officielle des 6 régions sanitaires de la République Togolaise (ADR D-08).",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/health-region",
+  "concept": [
+    {
+      "code": "TG-SAV",
+      "display": "Région sanitaire Savanes",
+      "definition": "Région sanitaire septentrionale (chef-lieu Dapaong)"
+    },
+    {
+      "code": "TG-KAR",
+      "display": "Région sanitaire Kara",
+      "definition": "Région sanitaire du Nord (chef-lieu Kara)"
+    },
+    {
+      "code": "TG-CEN",
+      "display": "Région sanitaire Centrale",
+      "definition": "Région sanitaire du Centre (chef-lieu Sokodé)"
+    },
+    {
+      "code": "TG-PLA",
+      "display": "Région sanitaire Plateaux",
+      "definition": "Région sanitaire des Plateaux (chef-lieu Atakpamé)"
+    },
+    {
+      "code": "TG-MAR",
+      "display": "Région sanitaire Maritime",
+      "definition": "Région sanitaire Maritime (chef-lieu Tsévié)"
+    },
+    {
+      "code": "TG-LOM",
+      "display": "Région sanitaire Grand Lomé",
+      "definition": "Région sanitaire métropolitaine de la capitale Lomé"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 6
+}

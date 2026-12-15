@@ -1,0 +1,70 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "active",
+  "content": "complete",
+  "name": "TogoPEVVaccinesCS",
+  "id": "pev-vaccines",
+  "title": "Vaccins du Calendrier PEV Togo",
+  "description": "Nomenclature des antigènes et vaccins du Programme Élargi de Vaccination officiel du Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/cs/pev-vaccines",
+  "concept": [
+    {
+      "code": "BCG",
+      "display": "Vaccin BCG (Tuberculose)",
+      "definition": "Bacille Calmette-Guérin pour la prévention de la tuberculose du nouveau-né"
+    },
+    {
+      "code": "VPO",
+      "display": "Vaccin Poliomyélite Oral (VPO)",
+      "definition": "Vaccin antipoliomyélitique oral bivalent"
+    },
+    {
+      "code": "VPI",
+      "display": "Vaccin Poliomyélite Injectable (VPI)",
+      "definition": "Vaccin antipoliomyélitique inactivé injectable"
+    },
+    {
+      "code": "PENTA",
+      "display": "Vaccin Pentavalent (DTC-HepB-Hib)",
+      "definition": "Vaccin combiné diphtérie, tétanos, coqueluche, hépatite B et Hib"
+    },
+    {
+      "code": "PCV13",
+      "display": "Vaccin Pneumococcique Conjugué (PCV13)",
+      "definition": "Vaccin conjugué 13-valent contre le pneumocoque"
+    },
+    {
+      "code": "ROTA",
+      "display": "Vaccin Rotavirus (Diarrhée à Rotavirus)",
+      "definition": "Vaccin oral atténué contre les diarrhées sévères à rotavirus"
+    },
+    {
+      "code": "RR",
+      "display": "Vaccin Rougeole-Rubéole (RR)",
+      "definition": "Vaccin combiné atténué contre la rougeole et la rubéole"
+    },
+    {
+      "code": "VAA",
+      "display": "Vaccin Anti-Amaril / Fièvre Jaune (VAA)",
+      "definition": "Vaccin vivant atténué contre la fièvre jaune"
+    },
+    {
+      "code": "MEN-A",
+      "display": "Vaccin Méningite A (Men-A)",
+      "definition": "Vaccin méningococcique conjugué A"
+    },
+    {
+      "code": "VPH",
+      "display": "Vaccin Papillomavirus Humain (VPH)",
+      "definition": "Vaccin recombinant contre les papillomavirus oncogènes"
+    },
+    {
+      "code": "COVID19",
+      "display": "Vaccin COVID-19",
+      "definition": "Vaccins autorisés contre l'infection à SARS-CoV-2 au Togo"
+    }
+  ],
+  "experimental": false,
+  "caseSensitive": true,
+  "count": 11
+}

@@ -1,0 +1,167 @@
+{
+  "resourceType": "ValueSet",
+  "status": "active",
+  "name": "VSTogoPriorityConditionsFR",
+  "id": "vs-togo-priority-conditions-fr",
+  "title": "Jeu de valeurs des 9 pathologies prioritaires du Togo (Français)",
+  "description": "Codes diagnostiques CIM-10, SNOMED CT et nationaux en français couvrant les 9 pathologies prioritaires du Togo.",
+  "url": "http://interop-sante.gouv.tg/fhir/ValueSet/vs-togo-priority-conditions-fr",
+  "experimental": false,
+  "compose": {
+    "include": [
+      {
+        "system": "http://interop-sante.gouv.tg/fhir/cs/priority-pathology"
+      },
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10",
+        "concept": [
+          {
+            "code": "A09.0",
+            "display": "Gastro-entérite d'origine infectieuse"
+          },
+          {
+            "code": "A15.0",
+            "display": "Tuberculose pulmonaire confirmée par microscopie"
+          },
+          {
+            "code": "A16.2",
+            "display": "Tuberculose pulmonaire sans confirmation bactériologique"
+          },
+          {
+            "code": "B20",
+            "display": "Maladie par le VIH avec maladies infectieuses et parasitaires"
+          },
+          {
+            "code": "B24",
+            "display": "Infection par le virus de l'immunodéficience humaine (VIH)"
+          },
+          {
+            "code": "B50.0",
+            "display": "Paludisme grave avec complications cérébrales"
+          },
+          {
+            "code": "B50.9",
+            "display": "Paludisme à Plasmodium falciparum"
+          },
+          {
+            "code": "B54",
+            "display": "Paludisme sans précision"
+          },
+          {
+            "code": "E10.9",
+            "display": "Diabète de type 1 sans complication"
+          },
+          {
+            "code": "E11.9",
+            "display": "Diabète de type 2 sans complication"
+          },
+          {
+            "code": "E43",
+            "display": "Malnutrition protéino-énergétique sévère (MAS)"
+          },
+          {
+            "code": "E44.0",
+            "display": "Malnutrition protéino-énergétique modérée (MAM)"
+          },
+          {
+            "code": "E86",
+            "display": "Déshydratation aiguë"
+          },
+          {
+            "code": "I10",
+            "display": "Hypertension artérielle essentielle"
+          },
+          {
+            "code": "J06.9",
+            "display": "Infection aiguë des voies respiratoires supérieures"
+          },
+          {
+            "code": "J18.9",
+            "display": "Pneumopathie aiguë sans précision"
+          },
+          {
+            "code": "J20.9",
+            "display": "Bronchite aiguë sans précision"
+          },
+          {
+            "code": "O80",
+            "display": "Accouchement unique spontané"
+          },
+          {
+            "code": "O82",
+            "display": "Accouchement unique par césarienne"
+          },
+          {
+            "code": "Z34.0",
+            "display": "Surveillance de première grossesse normale (CPN)"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "154283005",
+            "display": "Tuberculose pulmonaire"
+          },
+          {
+            "code": "169446002",
+            "display": "Soins prénatals (CPN)"
+          },
+          {
+            "code": "195708003",
+            "display": "Infection respiratoire aiguë (IRA)"
+          },
+          {
+            "code": "233604007",
+            "display": "Pneumonie"
+          },
+          {
+            "code": "236070008",
+            "display": "Déshydratation"
+          },
+          {
+            "code": "236973005",
+            "display": "Accouchement normal"
+          },
+          {
+            "code": "238107002",
+            "display": "Malnutrition aiguë modérée"
+          },
+          {
+            "code": "238108007",
+            "display": "Malnutrition aiguë sévère"
+          },
+          {
+            "code": "240742007",
+            "display": "Infection à Plasmodium falciparum"
+          },
+          {
+            "code": "44054006",
+            "display": "Diabète de type 2"
+          },
+          {
+            "code": "46635009",
+            "display": "Diabète de type 1"
+          },
+          {
+            "code": "59621000",
+            "display": "Hypertension artérielle"
+          },
+          {
+            "code": "61462000",
+            "display": "Paludisme (Concept standard)"
+          },
+          {
+            "code": "62315008",
+            "display": "Diarrhée"
+          },
+          {
+            "code": "86406008",
+            "display": "Infection à VIH"
+          }
+        ]
+      }
+    ]
+  }
+}
