@@ -1,0 +1,167 @@
+{
+  "concept_metrics_by_domain": [
+    {
+      "concept_zero_rate": 0.0,
+      "concept_zero_rows": 0,
+      "domain": "Condition",
+      "mapped_rate": 100.0,
+      "mapped_rows": 1302,
+      "table_name": "cdm54.condition_occurrence",
+      "total_rows": 1302,
+      "unmapped_source_values": []
+    },
+    {
+      "concept_zero_rate": 0.0,
+      "concept_zero_rows": 0,
+      "domain": "Measurement",
+      "mapped_rate": 100.0,
+      "mapped_rows": 1758,
+      "table_name": "cdm54.measurement",
+      "total_rows": 1758,
+      "unmapped_source_values": []
+    },
+    {
+      "concept_zero_rate": 0.0,
+      "concept_zero_rows": 0,
+      "domain": "Observation",
+      "mapped_rate": 100.0,
+      "mapped_rows": 0,
+      "table_name": "cdm54.observation",
+      "total_rows": 0,
+      "unmapped_source_values": []
+    },
+    {
+      "concept_zero_rate": 0.0,
+      "concept_zero_rows": 0,
+      "domain": "Drug",
+      "mapped_rate": 100.0,
+      "mapped_rows": 1607,
+      "table_name": "cdm54.drug_exposure",
+      "total_rows": 1607,
+      "unmapped_source_values": []
+    },
+    {
+      "concept_zero_rate": 0.0,
+      "concept_zero_rows": 0,
+      "domain": "Procedure",
+      "mapped_rate": 100.0,
+      "mapped_rows": 12,
+      "table_name": "cdm54.procedure_occurrence",
+      "total_rows": 12,
+      "unmapped_source_values": []
+    }
+  ],
+  "counts_match": true,
+  "dhis2_isolated_count": 5280,
+  "dhis2_leaked_in_clinical": 0,
+  "expected_fhir_counts": {
+    "care_site": 185,
+    "condition_occurrence": 1302,
+    "drug_exposure": 1607,
+    "measurement_plus_observation": 1758,
+    "observation_period": 1000,
+    "person": 1000,
+    "procedure_occurrence": 12,
+    "visit_occurrence": 1302
+  },
+  "overall_concept_zero_rate": 0.0,
+  "referential_integrity": {
+    "checks": [
+      {
+        "check_name": "care_site.location_id -> location",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "person.location_id -> location",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "person.care_site_id -> care_site",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "observation_period.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "visit_occurrence.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "visit_occurrence.care_site_id -> care_site",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "condition_occurrence.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "condition_occurrence.visit_occurrence_id -> visit_occurrence",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "measurement.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "measurement.visit_occurrence_id -> visit_occurrence",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "observation.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "observation.visit_occurrence_id -> visit_occurrence",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "drug_exposure.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "drug_exposure.visit_occurrence_id -> visit_occurrence",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "procedure_occurrence.person_id -> person",
+        "orphan_count": 0,
+        "passed": true
+      },
+      {
+        "check_name": "procedure_occurrence.visit_occurrence_id -> visit_occurrence",
+        "orphan_count": 0,
+        "passed": true
+      }
+    ],
+    "is_clean": true,
+    "total_orphans": 0
+  },
+  "table_counts": {
+    "care_site": 185,
+    "cdm_source": 1,
+    "condition_occurrence": 1302,
+    "drug_exposure": 1607,
+    "location": 88,
+    "measurement": 1758,
+    "observation": 0,
+    "observation_period": 1000,
+    "person": 1000,
+    "procedure_occurrence": 12,
+    "visit_occurrence": 1302
+  }
+}

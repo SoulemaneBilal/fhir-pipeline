@@ -823,3 +823,41 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Tests d'intégration OpenHIE + Docker Compose (`STRICT_E2E=1 uv run pytest tests/test_loading_openhie.py tests/test_docker_compose.py -v`)** : **18 passed, 0 failed, 0 skipped** (3,80 s) : accès refusé `401` sans auth OpenHIM, ordre TS->FR->CR->SHR vérifié, recherche/lecture OK, relance sans doublon (comptes identiques), mode direct HAPI OK, push DHIS2 JSON (`imported=5280` puis `updated=5280`) + ADX OK, garde-fou `play.dhis2.org` OK.
   - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 169 fichiers.
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-15T23:55:00Z : Étape 15 - ETL FHIR R4 vers OMOP CDM 5.4, Intégrité Référentielle et Isolation DHIS2
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 15 (Schéma relationnel OMOP CDM 5.4, chargement des vocabulaires Athena, ETL FHIR -> OMOP, isolation stricte des agrégats DHIS2 et publication du % concept 0)
+- **Objectifs visés** :
+  1. **Schéma relationnel OMOP CDM 5.4 (`docker/postgres/omop_cdm_54_ddl.sql`, `src/omop_etl/ddl.py`)** : DDL complet pour les schémas `cdm54` (11 tables : `location`, `care_site`, `cdm_source`, `person`, `observation_period`, `visit_occurrence`, `condition_occurrence`, `measurement`, `observation`, `drug_exposure`, `procedure_occurrence`) et `vocab` (5 tables : `concept`, `concept_relationship`, `concept_synonym`, `vocabulary`, `domain`), déployable sur PostgreSQL 15 (`omop_cdm`, ADR D-05 via `src/omop_etl/postgres_loader.py` sans nouvelle dépendance Python) et DuckDB (`data/gold/omop/omop_cdm.duckdb`).
+  2. **Catalogue déclaratif & Vocabulaires Athena (`config/omop_mapping_rules.yaml`, `src/omop_etl/vocab.py`)** : chargement depuis `data/terminology_cache/` ou le mock versionné < 1 Mo (ADR D-09), résolution `'Maps to'` vers `standard_concept_id`, affectation explicite du concept `0` à tout code non apparié sans jamais deviner.
+  3. **Transformateur ETL complet (`src/omop_etl/transformer.py`)** :
+     - `TogoLocation`/`TogoOrganization` -> `LOCATION` (88) & `CARE_SITE` (185).
+     - `TogoPatient` -> `PERSON` (1 000) + `OBSERVATION_PERIOD` (1 000, requis par Achilles/DQD Étape 16).
+     - `TogoEncounter` -> `VISIT_OCCURRENCE` (1 302).
+     - `TogoCondition` -> `CONDITION_OCCURRENCE` (1 302).
+     - `TogoObservation` (1 658 ressources dont 100 panels tension artérielle `85354-9` dépliés en 200 mesures PAS/PAD) -> `MEASUREMENT` (1 758) / `OBSERVATION` (0).
+     - `TogoMedicationRequest` (1 302) + `TogoImmunization` (305, avec `drug_type_concept_id = 32827` - EHR encounter record, et option `--immunization-procedure-trace`) -> `DRUG_EXPOSURE` (1 607).
+     - `TogoProcedure` -> `PROCEDURE_OCCURRENCE` (12).
+     - **Étanchéité stricte `INV-04`** : exclusion absolue des 528 `MeasureReport` des tables cliniques OMOP ; isolation dans `data/gold/omop/gold_dhis2_indicators.parquet` (**5 280 indicateurs**, 0 colonne patient).
+  4. **Audit SQL & Rapports (`src/omop_etl/audit.py`, `src/omop_etl/pipeline.py`, `src/cli.py`)** : 16 contrôles SQL de clés étrangères, vérification comptes OMOP == comptes FHIR attendus, calcul du `% concept 0` par domaine, rapports `docs/reports/omop_etl_report.md` & `.json`, et câblage CLI `pipeline omop init` & `pipeline omop transform`.
+- **Fichiers créés ou modifiés** :
+  - Création de `docker/postgres/omop_cdm_54_ddl.sql` et `config/omop_mapping_rules.yaml`.
+  - Création de `src/omop_etl/schemas.py`, `ddl.py`, `vocab.py`, `transformer.py`, `audit.py`, `postgres_loader.py`, `pipeline.py` et mise à jour de `src/omop_etl/__init__.py`.
+  - Mise à jour de `src/cli.py` (`pipeline omop init` et `pipeline omop transform`).
+  - Génération de `docs/reports/omop_etl_report.md` et `docs/reports/omop_etl_report.json`.
+  - Création de `tests/test_omop_etl.py` (8 tests E2E, intégrité FK, concept 0, INV-04, idempotence, CLI).
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Exécution réelle (`uv run pipeline omop init --target duckdb && uv run pipeline omop transform --target duckdb`)** :
+    * 16 tables créées (`cdm54` & `vocab`) dans `data/gold/omop/omop_cdm.duckdb` + exports Parquet SNAPPY dans `data/gold/omop/`.
+    * Comptes OMOP == comptes FHIR attendus (**CONFORME**) : `person=1000`, `observation_period=1000`, `care_site=185`, `location=88`, `visit_occurrence=1302`, `condition_occurrence=1302`, `measurement=1758`, `observation=0`, `drug_exposure=1607`, `procedure_occurrence=12`, `cdm_source=1`.
+    * Intégrité référentielle SQL : **0 orphelin sur 16 contrôles de clés étrangères**.
+    * Étanchéité `INV-04` : **5 280 indicateurs** isolés dans `gold_dhis2_indicators.parquet`, **0 fuite** dans les tables cliniques OMOP.
+    * Taux de `concept_id = 0` par domaine : `Condition` 0,00 % (1 302/1 302), `Measurement` 0,00 % (1 758/1 758), `Drug` 0,00 % (1 607/1 607), `Procedure` 0,00 % (12/12) -> **0,00 % global** (et affectation à `0` prouvée par test unitaire sur code inconnu).
+  - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_omop_etl.py` -> **8 passed, 0 failed, 0 skipped** (48,67 s), idempotence SHA-256 bit-à-bit prouvée.
+  - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 177 fichiers.
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
