@@ -1,0 +1,35 @@
+{
+  "name": "Togo FHIR R4 OpenHIE Channel",
+  "urlPattern": "^/fhir(/.*)?$",
+  "type": "http",
+  "allow": [
+    "togo-fhir-pipeline"
+  ],
+  "methods": [
+    "GET",
+    "POST",
+    "PUT",
+    "DELETE",
+    "HEAD",
+    "OPTIONS"
+  ],
+  "routes": [
+    {
+      "name": "HAPI FHIR JPA R4 (Togo SHR & Registries)",
+      "host": "hapi-fhir",
+      "port": 8080,
+      "path": "",
+      "pathTransform": "",
+      "primary": true,
+      "type": "http",
+      "status": "enabled"
+    }
+  ],
+  "requestBody": true,
+  "responseBody": true,
+  "rewriteUrls": false,
+  "addAutoRewriteRules": true,
+  "status": "enabled",
+  "priority": 1,
+  "authType": "private"
+}

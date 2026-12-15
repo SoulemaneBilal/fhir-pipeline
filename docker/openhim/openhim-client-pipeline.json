@@ -1,0 +1,10 @@
+{
+  "clientID": "togo-fhir-pipeline",
+  "name": "Togo FHIR Batch Standardization Pipeline (ADR D-06)",
+  "roles": [
+    "togo-fhir-pipeline"
+  ],
+  "passwordAlgorithm": "sha512",
+  "passwordSalt": "",
+  "passwordHash": ""
+}
