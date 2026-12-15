@@ -2234,16 +2234,77 @@ def ig_build(
             help="Répertoire contenant les fichiers FHIR Shorthand (*.fsh).",
         ),
     ] = Path("ig"),
+    clean: Annotated[
+        bool,
+        typer.Option(
+            "--clean",
+            help="Nettoyer le répertoire fsh-generated avant la compilation.",
+        ),
+    ] = False,
+    strict: Annotated[
+        bool,
+        typer.Option(
+            "--strict",
+            help="Échouer avec code retour 1 si le runtime SUSHI ou sushi-config.yaml est absent.",
+        ),
+    ] = False,
 ) -> None:
-    """Compile l'IG FHIR Togo."""
+    """Compile l'IG FHIR Togo via SUSHI (conteneurisé ou local)."""
+    from src.ig.builder import (
+        build_ig,
+        is_sushi_runtime_available,
+        verify_compiled_artifacts,
+    )
+
     console.print(
         f"[bold blue][IG][/bold blue] Compilation FSH via SUSHI (Docker={use_docker}, dossier=[cyan]{ig_dir}[/cyan])."
     )
 
+    sushi_config = ig_dir / "sushi-config.yaml"
+    if not sushi_config.exists():
+        console.print(
+            f"[yellow]Avertissement :[/yellow] fichier [cyan]{sushi_config}[/cyan] introuvable. "
+            "Compilation SUSHI non déclenchée."
+        )
+        if strict:
+            raise typer.Exit(code=1)
+        return
+
+    if not is_sushi_runtime_available(use_docker=use_docker):
+        mode_label = "image Docker fhir-sushi:latest" if use_docker else "binaire local fsh-sushi"
+        console.print(
+            f"[yellow]Avertissement :[/yellow] runtime SUSHI indisponible ({mode_label}). "
+            "SUSHI n'a pas été exécuté dans cette commande."
+        )
+        audit = verify_compiled_artifacts(ig_dir)
+        if audit.generated_files:
+            console.print(
+                f"[dim]Vérification des artefacts pré-compilés : {len(audit.generated_files)} "
+                f"fichiers JSON ({audit.errors_count} erreur(s)).[/dim]"
+            )
+        if strict:
+            raise typer.Exit(code=1)
+        return
+
+    result = build_ig(ig_dir=ig_dir, use_docker=use_docker, clean=clean)
+    table = Table(title="Résultat Compilation SUSHI (IG Togo)")
+    table.add_column("Indicateur", style="cyan")
+    table.add_column("Valeur", style="bold")
+    table.add_row("Statut", "[green]SUCCÈS[/green]" if result.success else "[red]ÉCHEC[/red]")
+    table.add_row("Erreurs", str(result.errors_count))
+    table.add_row("Avertissements", str(result.warnings_count))
+    table.add_row("Artefacts JSON générés", str(len(result.generated_files)))
+    console.print(table)
+
+    if not result.success:
+        if result.log:
+            console.print(Panel(result.log[-1500:], title="Journal SUSHI", border_style="red"))
+        raise typer.Exit(code=1)
+
 
 @ig_app.command(
     name="validate",
-    help="Vérifier la validité des profils nationaux togolais générés (TogoPatient, TogoEncounter, etc.).",
+    help="Vérifier la validité des profils nationaux togolais générés et des ressources « or » (TogoPatient, TogoEncounter, etc.).",
 )
 def ig_validate(
     profiles: Annotated[
@@ -2253,16 +2314,124 @@ def ig_validate(
             help="Profils spécifiques à valider (all, TogoPatient, TogoEncounter...).",
         ),
     ] = "all",
+    profiles_dir: Annotated[
+        Path,
+        typer.Option(
+            "--profiles-dir",
+            help="Répertoire des StructureDefinitions compilées.",
+        ),
+    ] = Path("ig/fsh-generated/resources"),
+    resource_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--resource-path",
+            help="Chemin optionnel vers un fichier JSON FHIR individuel à valider.",
+        ),
+    ] = None,
+    dataset_type: Annotated[
+        str | None,
+        typer.Option(
+            "--dataset-type",
+            help="Jeu de données « or » à valider contre les profils (canonical ou truth).",
+        ),
+    ] = None,
+    sample_limit: Annotated[
+        int,
+        typer.Option(
+            "--sample-limit",
+            help="Nombre maximal de lignes validées par table (0 = 100 % des lignes).",
+        ),
+    ] = 100,
 ) -> None:
-    """Valide les profils nationaux togolais."""
+    """Valide les profils nationaux togolais et les ressources de référence."""
+    from src.ig.validator import ResourceValidator
+
     console.print(
         f"[bold blue][IG][/bold blue] Validation des StructureDefinitions nationales : [cyan]{profiles}[/cyan]."
     )
 
+    validator = ResourceValidator(profiles_dir=profiles_dir)
+
+    if resource_path is not None:
+        report = validator.validate_file(resource_path)
+        status_txt = "[green]VALIDE[/green]" if report.is_valid else "[red]INVALIDE[/red]"
+        console.print(
+            f"Ressource [cyan]{resource_path}[/cyan] ({report.resource_type}) : {status_txt} "
+            f"({len(report.errors)} erreur(s), {len(report.warnings)} avertissement(s))."
+        )
+        for err in report.errors:
+            console.print(f"  [red]- [{err.rule_id}] {err.path}[/red] : {err.message}")
+        if not report.is_valid:
+            raise typer.Exit(code=1)
+        return
+
+    try:
+        sd_summary = validator.validate_profiles_artifacts(profile_filter=profiles)
+    except ValueError as exc:
+        console.print(f"[bold red]Erreur :[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    sd_table = Table(title="Conformité des StructureDefinitions IG Togo")
+    sd_table.add_column("Profil", style="cyan")
+    sd_table.add_column("URI Canonique")
+    sd_table.add_column("Statut", justify="center")
+    for rep in sd_summary.reports:
+        badge = "[green]CONFORME[/green]" if rep.is_valid else "[red]ERREUR[/red]"
+        sd_table.add_row(str(rep.resource_id or ""), rep.profile_url, badge)
+    console.print(sd_table)
+
+    has_errors = sd_summary.invalid_count > 0
+
+    resolved_type = dataset_type
+    if resolved_type is None and Path("data/canonical").exists():
+        resolved_type = "canonical"
+    elif resolved_type is None and Path("data/truth").exists():
+        resolved_type = "truth"
+
+    if resolved_type is not None:
+        if resolved_type not in {"canonical", "truth"}:
+            console.print(
+                f"[bold red]Erreur :[/bold red] --dataset-type invalide '{resolved_type}' "
+                "(attendu : 'canonical' ou 'truth')."
+            )
+            raise typer.Exit(code=1)
+
+        dataset_dir = Path("data") / resolved_type
+        if dataset_dir.exists():
+            gold_results = validator.validate_gold_parquet_dataset(
+                dataset_dir=dataset_dir,
+                dataset_type=resolved_type,
+                profile_filter=profiles,
+                sample_limit=sample_limit,
+            )
+            if gold_results:
+                data_table = Table(
+                    title=f"Validation des ressources « or » ({resolved_type}, limite={sample_limit or '100%'})"
+                )
+                data_table.add_column("Profil Togo", style="cyan")
+                data_table.add_column("Total", justify="right")
+                data_table.add_column("Valides", justify="right", style="green")
+                data_table.add_column("Invalides", justify="right", style="red")
+                data_table.add_column("Taux", justify="right")
+                for prof_name, summary in gold_results.items():
+                    data_table.add_row(
+                        prof_name,
+                        str(summary.total_count),
+                        str(summary.valid_count),
+                        str(summary.invalid_count),
+                        f"{summary.conformance_rate:.2f}%",
+                    )
+                    if summary.invalid_count > 0:
+                        has_errors = True
+                console.print(data_table)
+
+    if has_errors:
+        raise typer.Exit(code=1)
+
 
 @ig_app.command(
     name="publish",
-    help="Générer le site statique de documentation HTML via l'IG Publisher HL7.",
+    help="Générer le site statique de documentation HTML via l'IG Publisher HL7 (ou mode hors-ligne Jinja2).",
 )
 def ig_publish(
     output_dir: Annotated[
@@ -2272,11 +2441,61 @@ def ig_publish(
             help="Répertoire de publication HTML.",
         ),
     ] = Path("ig/output"),
+    ig_dir: Annotated[
+        Path,
+        typer.Option(
+            "--ig-dir",
+            help="Répertoire racine du Guide d'Implémentation.",
+        ),
+    ] = Path("ig"),
+    use_docker: Annotated[
+        bool,
+        typer.Option(
+            "--docker/--no-docker",
+            help="Exécuter l'IG Publisher HL7 dans un conteneur Docker.",
+        ),
+    ] = True,
+    strict: Annotated[
+        bool,
+        typer.Option(
+            "--strict",
+            help="Exiger l'IG Publisher HL7 sans repli sur le générateur statique hors-ligne.",
+        ),
+    ] = False,
 ) -> None:
-    """Publie la documentation web de l'IG."""
+    """Publie la documentation web de l'IG Togo."""
+    from src.ig.publisher import (
+        generate_offline_ig_site,
+        is_ig_publisher_available,
+        publish_ig,
+    )
+
     console.print(
         f"[bold blue][IG][/bold blue] Publication du site IG Togo dans : [cyan]{output_dir}[/cyan]."
     )
+
+    if is_ig_publisher_available(use_docker=use_docker, ig_dir=ig_dir):
+        result = publish_ig(ig_dir=ig_dir, output_dir=output_dir, use_docker=use_docker)
+    elif strict:
+        console.print(
+            "[bold red]Erreur :[/bold red] HL7 IG Publisher indisponible localement (--strict activé)."
+        )
+        raise typer.Exit(code=1)
+    else:
+        result = generate_offline_ig_site(ig_dir=ig_dir, output_dir=output_dir)
+
+    status_color = "green" if result.success else "red"
+    console.print(
+        Panel(
+            f"Répertoire de sortie : [cyan]{result.output_dir}[/cyan]\n"
+            f"Pages générées : {len(result.generated_pages)}\n"
+            f"{result.log}",
+            title=f"[bold {status_color}]Publication IG Togo[/bold {status_color}]",
+            border_style=status_color,
+        )
+    )
+    if not result.success:
+        raise typer.Exit(code=1)
 
 
 # ==============================================================================
