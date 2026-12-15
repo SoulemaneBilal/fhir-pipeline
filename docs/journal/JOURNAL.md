@@ -525,3 +525,199 @@
   - `STRICT_E2E=1 uv run pytest tests/test_terminology_mapping.py tests/test_cli_terminology.py -v` : **106 passed, 0 skipped, 0 failed**.
   - Qualité et formatage du code : `uv run ruff check .` et `uv run ruff format --check .` validés avec **0 erreur**.
 - **Statut de l'étape** : Terminée avec succès et prête pour l'audit indépendant.
+
+
+---
+
+## 2026-11-08T18:00:00Z — Bilan de Situation et Synthèse Globale des Étapes 0 à 10 : Socle de Production Pré-Étape 11
+
+- **Auteurs / Rôles** : Équipe d'Ingénierie Multi-Agents (`m1_explorer_1`, `m1_explorer_2`, `m1_explorer_3`, Orchestrator, Worker M1 / Implementer, QA, Architecte Sémantique)
+- **Étape de la Roadmap** : Jalon M1 — Synthèse et Point de Situation Documenté des Étapes 0 à 10 (Exigence R1 de l'Étape 11)
+- **Objectifs visés** :
+  1. Dresser un bilan de situation exhaustif, vérifié et documenté de l'ensemble des livrables, architectures et flux de données des Étapes 0 à 10 du pipeline FHIR Togo.
+  2. Valider l'intégrité de la chaîne de traitement de bout en bout : du cadrage initial (Étape 0) jusqu'à l'alignement terminologique 3 niveaux Athena/ConceptMaps (Étape 10).
+  3. Fournir la matrice consolidée des métriques de volumétrie, de performance, de couverture de test et de conformité aux invariants métier (`INV-01` à `INV-06`), aux décisions d'architecture (`ADR D-01` à `D-09`) et aux points d'arbitrage (`VAL-001` à `VAL-010`).
+  4. Certifier la non-régression absolue de la suite complète de 1 210 tests automatisés à 100 % de succès.
+  5. Établir le certificat formel d'éligibilité et délivrer le feu vert pour le déploiement de l'Étape 11 (Guide d'Implémentation FHIR Togo sous outillage conteneurisé SUSHI / IG Publisher).
+
+### 1. Tableau Synthétique Consolidé de la Roadmap (Étapes 0 à 10)
+
+| Étape | Intitulé & Rôle Clé | Livrables Principaux | Métriques Clés Certifiées | Tests Automatisés | ADRs / Arbitrages | Statut |
+| :--- | :--- | :--- | :--- | :---: | :---: | :---: |
+| **0** | **Cadrage du Socle & Normalisation** | `pyproject.toml`, `uv.lock`, 14 packages `src/`, 9 dossiers `data/`, registres de gouvernance (`JOURNAL.md`, `DECISIONS.md`, `A_VALIDER.md`). | 18 discordances levées, CPython 3.11 strict, arborescence Medallion, premier commit propre. | **4** tests<br>(`test_socle.py`) | D-01 à D-09 | 🟢 **VALIDÉ** |
+| **1** | **Infrastructure Conteneurisée & CLI Modulaire** | `docker-compose.yml`, `init-multi-db.sh`, `src/cli.py`, `.github/workflows/ci.yml`, `.pre-commit-config.yaml`. | 5 services Docker, double base PostgreSQL 15 (`hapi_fhir` / `omop_cdm`), CLI Typer 12 modules, CI/CD opérationnel. | **69** tests<br>(`test_docker_compose.py`: 8, `test_cli.py`: 61) | D-05, D-06 | 🟢 **VALIDÉ** |
+| **2** | **Référentiels Territoriaux, URIs & Vocabulaires** | `data/reference/togo_health_geography.parquet`, `docs/architecture_uri.md`, `src/terminology/uris.py`, `sample_vocabularies.parquet`. | 185 FOSA (4 niveaux), 6 régions, 44 districts, racine canonique `http://interop-sante.gouv.tg/fhir`, mock terminologique 14.4 Ko (81 concepts). | **88** tests<br>(`test_uris.py`: 48, `test_geography.py`: 16, `test_terminology.py`: 11, `test_cli_etape2.py`: 13) | D-08, D-09,<br>VAL-001, VAL-002 | 🟢 **VALIDÉ** |
+| **3** | **Vérité Terrain Synthétique & Agrégats DHIS2** | `data/truth/*.parquet` (6 tables cliniques), `data/truth/dhis2/` (JSON et Parquet), générateurs Python contextuels (Voie B). | 1 000 patients, 1 302 consultations, 1 302 diagnostics, 1 800 observations, 1 302 prescriptions, 305 vaccins (7 011 lignes cliniques), 5 280 agrégats DHIS2, graine 42 déterministe. | **27** tests<br>(`test_generation.py`: 18, `test_cli_generation.py`: 9) | D-04 | 🟢 **VALIDÉ** |
+| **4** | **Dégradation Contrôlée Multi-Formats & Stress-Test** | `config/degradation_rules.yaml`, `src/degradation/`, `data/degraded/alterations_log.parquet`, jeux dégradés (CSV, XLSX, FHIR, DHIS2). | 16 règles déclaratives, 1 051 mutations tracées, 15 doublons Splink injectés (1 015 patients), 100% de réversibilité démontrée. | **46** tests<br>(`test_degradation.py`: 38, `test_cli_degradation.py`: 8) | RULE-DATE-001,<br>RULE-DUPL-001 | 🟢 **VALIDÉ** |
+| **5** | **Ingestion Multi-Formats & Couche Bronze** | `src/ingestion/`, connecteurs CSV/Excel/FHIR/DHIS2, `data/raw/` (immuable), `data/bronze/*.parquet`. | 4 colonnes techniques d'audit injectées (`source_file`, `source_row`, `ingested_at`, `raw_payload_hash`), tolérance aux pannes, 0 quarantaine. | **44** tests<br>(`test_ingestion.py`: 32, `test_cli_ingestion.py`: 12) | INV-01 | 🟢 **VALIDÉ** |
+| **6** | **Profilage Qualité Initial & Évaluation 6D** | `src/profiling/`, rapports `docs/reports/profiling_bronze.md` et `.json`, matrices de métriques. | Évaluation des 6 dimensions normatives, score global de santé Bronze 99.3%, calcul de rappel face à `alterations_log.parquet`. | **57** tests<br>(`test_profiling.py`: 49, `test_cli_profiling.py`: 8) | Norme ISO 25012 | 🟢 **VALIDÉ** |
+| **7** | **Nettoyage Déclaratif & Couche Silver** | `config/cleaning_rules.yaml`, `src/cleaning/`, couche `data/silver/*.parquet`, `data/silver/cleaning_audit_log.parquet`. | Normalisation dates (convention 1er juillet VAL-003), patronymes, UCUM (VAL-007), FOSA (VAL-009). 3 363 cellules réparées journalisées, score Silver 99.2%. | **143** tests<br>(`test_cleaning.py`: 130, `test_cli_cleaning.py`: 13) | VAL-003, VAL-007,<br>VAL-009 | 🟢 **VALIDÉ** |
+| **8** | **Rapprochement d'Identités Patients (MPI - Splink)** | `src/matching/`, Splink 5.0 sur DuckDB, table `data/silver/patient_mpi_linkage.parquet`. | Classification 3 tiers, IUP `TG-MPI-{UUIDv5}`, 0 fusion trans-sexe (`INV-02`), 1 015 patients -> 1 000 MPI, TP=15, FP=0, FN=0 (Précision 100%, Rappel 100%, F1 1.0000). | **116** tests<br>(`test_matching.py`: 60, `test_cli_matching.py`: 14, `test_adversarial_m2.py`: 17, `test_challenger_m2_empirical.py`: 25) | INV-01, INV-02,<br>INV-03, VAL-004 | 🟢 **VALIDÉ** |
+| **9** | **Modèle Canonique Pydantic v2 & Lakehouse Parquet** | `src/canonical_model/`, 9 modèles pivots, Lakehouse `data/canonical/*.parquet`, `canonical_quarantine.parquet`. | `strict=True`, `extra="forbid"`, 5 colonnes d'audit système, veto grossesse masculine `INV-02`, 28 sentinelles vaccinales réparées, 12 534 lignes acceptées, 42 en quarantaine (`VAL_ERR_PYDANTIC`). | **443** tests<br>(modèles: 100, transformateurs: 22, pipeline: 8, quarantaine: 20, CLI: 14, adversariaux: 157, challengers: 122) | INV-02, VAL-001,<br>VAL-002, VAL-004 | 🟢 **VALIDÉ** |
+| **10** | **Service Terminologique & ConceptMaps FHIR R4** | `src/terminology/`, cache local Athena DuckDB, `data/canonical/terminology_mappings.parquet`, 5 ConceptMaps, 7 ValueSets. | Alignement 3 niveaux (45 Exact, 5 Approché, 5 Revue manuelle `VAL-010`), 55 termes (4 801 occurrences), taux de mapping 90.91%, 5 ConceptMaps et 7 ValueSets `fr-TG` validés. | **173** tests<br>(`test_terminology_mapping.py`: 82, `test_cli_terminology.py`: 24, `test_adversarial_terminology_etape10.py`: 67) | D-09, VAL-010 | 🟢 **VALIDÉ** |
+| **TOTAL** | **Socle Complet Étapes 0 à 10** | **Ensemble de l'infrastructure, données Medallion, modèles et terminologies** | **12 534 lignes canoniques, 1 000 MPI uniques, 55 termes alignés à 90.91%, 42 quarantaines isolées, 0 régression** | **1 210 tests réussis / 1 210**<br>(100% succès) | **9 ADRs (D-01..09)<br>10 Validations (VAL-01..10)** | 🟢 **CERTIFIÉ PRÊT POUR ÉTAPE 11** |
+
+### 2. Synthèse Détaillée et Focus Technique sur les Étapes 8, 9 et 10
+
+#### 2.1. Étape 8 : Rapprochement des Patients (MPI - Splink sur DuckDB)
+- **Moteur et Algorithme** : Modèle probabiliste de Fellegi-Sunter sous Splink 5.0 avec moteur SQL vectorisé DuckDB in-memory (`DuckDBAPI`), exécutant les 514 605 comparaisons de paires en moins de 5 secondes.
+- **Règles de Blocage et Fonctions de Comparaison** :
+  1. Blocage sur le téléphone exact (`phone_number`).
+  2. Blocage conjoint sur le patronyme et la région sanitaire (`family_name` + `address_region_code`).
+  3. Blocage phonétique (Double Metaphone / Soundex) avec fenêtre temporelle approchée sur l'année de naissance ($\pm 1$ an).
+  - Comparaisons floues par distance de Levenshtein ($\le 1, \le 2$) sur les noms/prénoms et fenêtres calendaires sur les dates de naissance.
+- **Classification 3 Tiers (VAL-004)** :
+  - **Tier 1 (Fusion automatique, $P \ge 0.95$)** : 15 paires réconciliées (30 enregistrements sources).
+  - **Tier 2 (Revue humaine manuelle, $0.70 \le P < 0.95$)** : 0 paire ambiguë résiduelle dans les données nettoyées.
+  - **Tier 3 (Dossiers distincts, $P < 0.70$)** : 985 singletons.
+- **Invariants Respectés** :
+  - `INV-01` (Traçabilité & Immuabilité) : La table Silver `data/silver/patients.parquet` n'a subi aucune altération directe.
+  - `INV-02` (Zéro fusion trans-sexe) : Interdiction absolue et vérifiée de fusionner deux dossiers de sexes biologiques discordants (**0 cluster trans-sexe**).
+  - `INV-03` (Déterminisme de l'IUP) : Identifiant maître `TG-MPI-{UUIDv5}` calculé sur le minimum lexicographique canonique des identifiants patients du cluster, insensible aux variations d'ordre d'ingestion.
+- **Table de Correspondance (`data/silver/patient_mpi_linkage.parquet`)** : 1 015 enregistrements rattachés à 1 000 MPI uniques. Schéma certifié à 11 colonnes (`mpi_id`, `source_patient_id`, `cluster_id`, `cluster_size`, `link_tier`, `match_probability`, `match_weight`, `source_file`, `source_row`, `content_hash`, `linked_at`).
+- **Évaluation face à la Vérité Terrain (`RULE-DUPL-001`)** :
+  - Vrais Positifs (TP) = 15, Faux Positifs (FP) = 0, Faux Négatifs (FN) = 0, Vrais Négatifs (TN) = 514 590.
+  - Précision = **100.0%**, Rappel = **100.0%**, F1-Score = **1.0000**.
+- **Couverture de Test** : 116 tests réussis (`test_matching.py`: 60, `test_cli_matching.py`: 14, `test_adversarial_m2.py`: 17, `test_challenger_m2_empirical.py`: 25).
+
+#### 2.2. Étape 9 : Modèle Canonique Métier Unifié Pydantic v2 et Lakehouse Parquet
+- **Schémas Pydantic v2 Stricts** :
+  - Héritage de `CanonicalBaseModel` avec `strict=True`, `extra="forbid"`, `frozen=True` et traçabilité système obligatoire sur 5 champs (`source_file`, `source_row`, `content_hash`, `canonicalized_at`, `pipeline_version`).
+  - 9 entités métiers pivots : `CanonicalPatient`, `CanonicalFacility`, `CanonicalEncounter`, `CanonicalCondition`, `CanonicalObservation`, `CanonicalMedication`, `CanonicalImmunization`, `CanonicalPregnancy`, `CanonicalAggregateIndicator` (avec leurs alias bilingues français correspondants).
+- **Règles Métier & Invariants Fondamentaux** :
+  - `INV-02` : Veto biologique impératif rejetant en quarantaine toute grossesse masculine sous le code `VAL_ERR_CLINICAL_CONSISTENCY`.
+  - Ségrégation absolue des agrégats DHIS2 : `CanonicalAggregateIndicator` interdit rigoureusement tout identifiant direct ou indirect de patient.
+  - Réparation déterministe de 28 sentinelles de formations sanitaires dans les vaccinations par inférence depuis la consultation parente.
+- **Volumétrie du Lakehouse Canonique (`data/canonical/`)** :
+  - **12 534 enregistrements canoniques valides** :
+    * `aggregate_indicators.parquet` : 5 280
+    * `observations.parquet` : 1 758
+    * `encounters.parquet` : 1 302
+    * `conditions.parquet` : 1 302
+    * `medications.parquet` : 1 302
+    * `patients.parquet` : 1 015
+    * `immunizations.parquet` : 305
+    * `facility.parquet` : 185
+    * `pregnancy.parquet` : 85
+- **Moteur de Quarantaine Non-Bloquante (`data/quarantine/canonical_quarantine.parquet`)** :
+  - Exactement **42 enregistrements isolés** (observations incomplètes ou discordantes sous code `VAL_ERR_PYDANTIC`), schéma 9 colonnes préservé avec typage Arrow natif.
+- **Couverture de Test** : 443 tests dédiés réussis.
+
+#### 2.3. Étape 10 : Service Terminologique, Alignement 3 Niveaux et ConceptMaps FHIR R4
+- **Cache Local Athena DuckDB (ADR D-09)** :
+  - Store analytique `TerminologyDuckDBStore` matérialisé sous `data/terminology_cache/` (exclu de Git) avec `concept.parquet` (81 concepts), `concept_synonym.parquet` (162 synonymes FR/EN) et `concept_relationship.parquet` (81 relations).
+  - Mock synthétique versionné < 1 Mo dans Git : `terminology/sample_vocabularies.parquet` (14.4 Ko, SHA-256 vérifié).
+- **Moteur d'Alignement à 3 Niveaux** :
+  - *Niveau 1 (`EXACT`)* : 45 termes alignés avec statut `'validé'` (adossé à `VAL-002`).
+  - *Niveau 2 (`APPROXIMATE` $\ge 85.0\%$ RapidFuzz)* : 5 termes alignés avec statut obligatoire `'à revoir'`.
+  - *Niveau 3 (`MANUAL_REVIEW` $< 85.0\%$)* : 5 termes orientés vers l'arbitrage humain (`VAL-010`) avec statut `'à revoir'` et interdiction formelle de mapper vers un concept arbitraire (`target_code = None`, `omop_concept_id = 0`).
+- **Alignement du Lakehouse (`data/canonical/terminology_mappings.parquet`)** :
+  - 55 termes cliniques distincts analysés représentant 4 801 occurrences dans le Lakehouse.
+  - Taux global de mapping : **90.91 %** (50/55 alignés).
+  - Taux par domaine OMOP : Condition **88.00 %** (22/25), Drug **94.12 %** (16/17), Measurement **92.31 %** (12/13).
+- **Ressources FHIR R4 Exportées (`terminology/`)** :
+  - 5 `ConceptMap` JSON : `cm-togo-local-to-icd10`, `cm-togo-icd10-to-snomed`, `cm-togo-local-to-loinc`, `cm-togo-local-to-atc`, `cm-togo-unified-clinical`.
+  - 7 `ValueSet` JSON en français `fr-TG` : `vs-togo-priority-conditions-fr`, `vs-togo-vital-signs-lab-fr`, `vs-togo-essential-medications-fr`, `vs-togo-pev-vaccines-fr`, `vs-togo-facility-categories-fr`, `vs-togo-health-regions-fr`, `vs-togo-health-districts-fr`.
+- **Couverture de Test** : 173 tests dédiés réussis.
+
+### 3. Matrice de Gouvernance : Invariants, Décisions (ADRs) et Validations
+
+| Identifiant | Domaine / Thématique | Description Sommaire | Statut Vérifié |
+| :--- | :--- | :--- | :---: |
+| **INV-01** | Traçabilité & Immuabilité | Conservation immuable des données sources et traçabilité de bout en bout | 🟢 Respecté |
+| **INV-02** | Veto Clinique | Zéro fusion trans-sexe au matching & Veto sur grossesse masculine | 🟢 Respecté |
+| **INV-03** | Déterminisme de l'Identifiant | Génération idempotente et stable par permutation des identifiants `TG-MPI-...` | 🟢 Respecté |
+| **INV-04** | Ségrégation des Agrégats | Cloisonnement strict des indicateurs DHIS2 vis-à-vis des données individuelles | 🟢 Respecté |
+| **INV-05** | Quarantaine Non-Bloquante | Isolation déterministe des anomalies sans interruption du flux nominal | 🟢 Respecté |
+| **INV-06** | Autonomie Réseau | 100% des tests exécutables hors-ligne avec mocks terminologiques < 1 Mo | 🟢 Respecté |
+| **ADR D-01** | Gestionnaire de Paquets | Adoption de `uv` avec `pyproject.toml` et `uv.lock` | 🟢 Actif |
+| **ADR D-02** | Version Python | CPython 3.11 strict (`requires-python = ">=3.11,<3.12"`) | 🟢 Actif |
+| **ADR D-03** | Nomenclature Code | Sous-paquets `src/` en anglais, documentation et registres en français | 🟢 Actif |
+| **ADR D-04** | Vérité Terrain | Voie B contextuelle Python déterministe prioritaire sur Synthea | 🟢 Actif |
+| **ADR D-05** | Stockage OMOP | PostgreSQL 15 dédié (`omop_cdm`) avec schémas `cdm54` et `vocab` | 🟢 Actif |
+| **ADR D-06** | Passerelle OpenHIM | Double mode CLI Typer avec routage OpenHIM par défaut (`--use-openhim`) | 🟢 Actif |
+| **ADR D-07** | Compilation SUSHI | Exécution conteneurisée de SUSHI / FHIR Shorthand (Docker Node 20) | 🟢 Actif (Prêt Étape 11) |
+| **ADR D-08** | Découpage Territorial | 6 régions sanitaires et 44 districts sanitaires du Togo (VAL-001) | 🟢 Actif |
+| **ADR D-09** | Vocabulaires Athena | Mock < 1 Mo versionné dans Git + cache DuckDB local externe | 🟢 Actif |
+| **VAL-001** | Découpage Territorial | Nomenclature officielle 6 régions et 44 districts | 🟢 Arbitré & Figé |
+| **VAL-002** | Pathologies Prioritaires | 9 pathologies prioritaires, PEV Togo, LOINC et ATC essentiels | 🟢 Arbitré & Figé |
+| **VAL-003** | Dates de Naissance Estimées | Convention mi-année (1er juillet) pour âges approximatifs textuels | 🟢 Arbitré & Figé |
+| **VAL-004** | Seuils Splink | Seuil match $\ge 0.95$, revue $0.70 \le P < 0.95$, rejet $< 0.70$ | 🟢 Consigné |
+| **VAL-006** | Profil TogoProcedure | Inclusion de `Procedure` pour actes obstétricaux et santé maternelle | 🟢 Arbitré pour Étape 11 |
+| **VAL-007** | Symboles UCUM | Standardisation stricte UCUM et correction magnitude pression artérielle | 🟢 Arbitré & Figé |
+| **VAL-008** | Éthique des Données | 100% de données synthétiques ouvertes, 0 donnée nominative réelle | 🟢 Arbitré & Sanctuarisé |
+| **VAL-009** | Seuil FOSA RapidFuzz | Seuil de réconciliation 80.0% face aux 185 formations sanitaires | 🟢 Arbitré & Figé |
+| **VAL-010** | Arbitrage Terminologique | Maintien du statut `'à revoir'` pour les 5 alignements approchés et 5 manuels | 🟢 Consigné |
+
+### 4. Bilan d'Exécution des Tests, Qualité de Code et Sanctuarisation Docker
+
+1. **Suite Complète de Tests Automatisés (`uv run pytest`)** :
+   - **1 210 tests exécutés sur 1 210 avec 100 % de succès** (0 échec, 0 avertissement bloquant, 0 test sauté).
+   - Répartition par bloc fonctionnel :
+     * Socle, Infrastructure et CLI globale (Étapes 0-1) : **73 tests**
+     * Référentiels géographiques et terminologiques (Étape 2) : **88 tests**
+     * Vérité terrain clinique et DHIS2 (Étape 3) : **27 tests**
+     * Dégradation contrôlée et mutations (Étape 4) : **46 tests**
+     * Ingestion multi-formats et couche Bronze (Étape 5) : **44 tests**
+     * Profilage qualité 6D initial (Étape 6) : **57 tests**
+     * Nettoyage déclaratif et couche Silver (Étape 7) : **143 tests**
+     * Rapprochement d'identités patients Splink MPI (Étape 8) : **116 tests**
+     * Modèle canonique Pydantic v2 et Lakehouse (Étape 9) : **443 tests**
+     * Service terminologique et ConceptMaps FHIR R4 (Étape 10) : **173 tests**
+   - Temps d'exécution global nominal : ~180 secondes avec exécution in-memory vectorisée.
+2. **Qualité et Hygiène de Code** :
+   - Linter : `uv run ruff check .` validé avec **0 erreur**.
+   - Formateur : `uv run ruff format --check .` validé avec **0 erreur** sur les 125 fichiers du projet.
+3. **Sanctuarisation de l'Infrastructure Docker Hôte** :
+   - Les 5 conteneurs Docker hôtes préexistants (`backend`, `backend-db`, `fhir`, `icd-api`, `frontend`) sont demeurés en exécution continue sans interruption, avec état `healthy` et compteurs de redémarrage `RestartCount = 0`.
+
+### 5. Certificat de Maturité et Feu Vert pour l'Étape 11
+
+Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicielle et architecturale exemplaire :
+- Les données cliniques de référence sont parfaitement stabilisées et enrichies d'identifiants déterministes nationaux `TG-MPI-...`.
+- Le modèle canonique Pydantic v2 encapsule avec rigueur l'ensemble des règles métier, contextuelles et biologiques togolaises.
+- L'alignement terminologique 3 niveaux fournit les vocabulaires contrôlés nécessaires aux liaisons FHIR.
+- L'infrastructure conteneurisée préserve l'intégrité du système et prépare l'exécution hors-ligne de SUSHI (ADR D-07).
+
+**DÉCISION FORMELLE : FEU VERT ACCORDÉ POUR L'ENGAGEMENT DE L'ÉTAPE 11 (GUIDE D'IMPLÉMENTATION FHIR « TOGO »).**
+- **Statut de l'étape** : Jalon M1 validé avec succès, documenté et opposable pour l'audit.
+
+
+---
+
+## 2026-12-15T22:28:00Z — Étape 11 : Guide d'Implémentation FHIR « Togo » (Jalons M2, M3, M4 et M5)
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity` — finalisation M3, M4, M5 sur le socle M1/M2 existant)
+- **Étape de la Roadmap** : Étape 11 (Guide d'Implémentation FHIR « Togo » — profils FSH, compilation SUSHI conteneurisée, publication et validation des ressources « or »)
+- **Objectifs visés** :
+  1. **M2 (Définitions FSH & Terminologies FR dans `ig/`)** : 9 profils nationaux (`TogoPatient`, `TogoEncounter`, `TogoCondition`, `TogoObservation`, `TogoProcedure`, `TogoMedicationRequest`, `TogoImmunization`, `TogoLocation`, `TogoOrganization`), 4 extensions contextuelles (`estimated-age-precision`, `local-facility-identifier`, `health-district-reference`, `consent-mode`), CodeSystems et ValueSets en français, configuration `ig/sushi-config.yaml` (`id: togo.fhir.ig`, `canonical: http://interop-sante.gouv.tg/fhir`, `fhirVersion: 4.0.1`) et `ig/ig.ini`.
+  2. **M3 (Outillage conteneurisé SUSHI & IG Publisher — ADR D-07)** :
+     - Création de `docker/sushi/Dockerfile` (`node:20-alpine` + `fsh-sushi@3.21.0`) et construction locale de l'image `fhir-sushi:latest`.
+     - Implémentation de `src/ig/builder.py` (`BuildResult`, `build_ig`, `is_sushi_runtime_available`, `verify_compiled_artifacts`) avec montage du cache local `~/.fhir` pour exécution 100 % hors-ligne.
+     - Implémentation de `src/ig/publisher.py` (`PublishResult`, `publish_ig`, `is_ig_publisher_available`, `generate_offline_ig_site`) avec orchestration HL7 IG Publisher (`-tx n/a`) et générateur HTML statique déterministe Jinja2 en repli transparent hors-ligne.
+     - Exécution réelle de `uv run pipeline ig build --docker --ig-dir ig --clean --strict` : **SUCCÈS — 0 erreur, 0 avertissement, 37 artefacts JSON générés** dans `ig/fsh-generated/resources/`.
+  3. **M4 (Validateur de conformité sur les 9 profils Togo et données « or »)** :
+     - Implémentation de `src/ig/validator.py` (`ResourceValidator`, `ValidationReport`, `ValidationErrorDetail`, `DatasetValidationSummary`) combinant validation structurelle `fhir.resources.R4B`, contraintes des 9 profils Togo (UCUM obligatoire sur `TogoObservation`, `INV-02` sur `TogoProcedure`/`TogoCondition`, `inv-imm-dose` sur `TogoImmunization`, bornes GPS sur `TogoLocation`, ordre chronologique sur `TogoEncounter`) et projection déterministe des jeux Parquet `data/canonical/` et `data/truth/`.
+     - Câblage complet dans `src/cli.py` des commandes `pipeline ig build`, `pipeline ig validate` et `pipeline ig publish` avec option `--strict` et restitution Rich.
+  4. **M5 (Validation E2E, Qualité et Gouvernance)** :
+     - Enrichissement de `tests/test_ig_builder.py` et `tests/test_ig_validator.py`.
+     - Consignation de **`VAL-011`** (Zone sensible **#7** — profils FHIR IG Togo) dans `docs/journal/A_VALIDER.md` en statut **`En attente`**.
+- **Fichiers créés ou modifiés (jalons M3–M5)** :
+  - Création de `docker/sushi/Dockerfile`.
+  - Création de `src/ig/builder.py`, `src/ig/publisher.py`, `src/ig/validator.py` et mise à jour de `src/ig/__init__.py`.
+  - Mise à jour de `src/cli.py` (section `7. IG` : `build`, `validate`, `publish`).
+  - Mise à jour de `.gitignore` (exclusion des sorties HTML `ig/output/*`, conservation de `ig/fsh-generated/`).
+  - Enrichissement de `tests/test_ig_builder.py` et `tests/test_ig_validator.py`.
+  - Mise à jour de `docs/journal/A_VALIDER.md` (`VAL-011`) et `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Compilation SUSHI réelle (`pipeline ig build --docker --ig-dir ig --clean --strict`)** : code retour `0`, **0 erreur**, **0 avertissement**, **37 artefacts JSON** générés dans `ig/fsh-generated/resources/`.
+  - **Validation 100 % des ressources « or » (`pipeline ig validate --profiles all --sample-limit 0`)** :
+    * `StructureDefinition` compilées : **9 / 9 CONFORMES**.
+    * `data/canonical/` : **7 366 / 7 366 valides (100,00 %)** sur les 9 profils (`TogoPatient` 1 015, `TogoLocation` 185, `TogoOrganization` 185, `TogoEncounter` 1 302, `TogoCondition` 1 302, `TogoObservation` 1 758, `TogoMedicationRequest` 1 302, `TogoImmunization` 305, `TogoProcedure` 12).
+    * `data/truth/` : **7 393 / 7 393 valides (100,00 %)** sur les 9 profils (`TogoPatient` 1 000, `TogoLocation` 185, `TogoOrganization` 185, `TogoEncounter` 1 302, `TogoCondition` 1 302, `TogoObservation` 1 800, `TogoMedicationRequest` 1 302, `TogoImmunization` 305, `TogoProcedure` 12).
+  - **Publication HTML (`pipeline ig publish --output-dir /tmp/test_ig_site`)** : code retour `0`, 2 pages HTML statiques déterministes (`index.html`, `artifacts.html`, 37 artefacts documentés, mode hors-ligne Jinja2).
+  - **Suite dédiée Étape 11 (`STRICT_E2E=1 uv run pytest tests/test_ig_*.py tests/test_cli_ig.py -v`)** : **162 passed, 0 failed, 0 skipped** (20,12 s).
+  - **Non-régression globale (`STRICT_E2E=1 uv run pytest`)** : **1 371 passed, 1 failed** (283,07 s) — unique échec externe : `tests/test_matching.py::test_tier4_docker_containers_untouched` car les 5 conteneurs hôtes externes (`backend`, `backend-db`, `fhir`, `icd-api`, `frontend`) étaient arrêtés sur la machine avant la session (`docker ps` vide).
+  - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 136 fichiers.
+- **Points à validation humaine** : `VAL-011` dans `docs/journal/A_VALIDER.md` (Zone sensible #7 — validation des 9 profils FHIR Togo, cardinalités, liaisons terminologiques et 4 extensions).
+- **Statut de l'étape** : Implémentée, compilée, validée et prête pour relecture humaine (`VAL-011`) et commit Git.
