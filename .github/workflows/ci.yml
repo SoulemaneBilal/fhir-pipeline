@@ -57,6 +57,10 @@ jobs:
           uv run pipeline omop dqd --strict
 
       - name: Run automated test suite (Pytest)
+        env:
+          TERM: dumb
+          NO_COLOR: "1"
+          COLUMNS: "120"
         run: uv run pytest
 
       - name: Validate Docker Compose specification syntax
