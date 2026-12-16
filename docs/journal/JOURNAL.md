@@ -908,3 +908,33 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - `uv run pre-commit validate-config .pre-commit-config.yaml` : OK.
   - `uv run ruff check . && uv run ruff format --check .` : 0 erreur sur 182 fichiers.
   - `STRICT_E2E=1 uv run pytest tests/test_omop_dqd.py -v` : **8 passed, 0 failed** (5,41 s).
+
+
+---
+
+## 2026-12-16T02:25:00Z : Étape 17 - Exports Analytiques IA (Parquet/CSV, Pseudonymisation VAL-005, Contrats Pandera et Datasheet Éthique) & Correctif ANSI CI
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 17 (Exports Parquet par table OMOP + tables aplaties séjour/patient avec séparation explicite features/targets, miroir CSV, pseudonymisation salée HMAC-SHA256, contrats Pandera stricts, preuve zéro identifiant direct et Datasheet éthique Gebru et al.) + Correctif CI ANSI Rich/Typer
+- **Objectifs visés** :
+  1. **Correctif CI ANSI (`tests/conftest.py`, `.github/workflows/ci.yml`)** : neutralisation déterministe des codes couleur ANSI Rich/Typer (`TERM=dumb`, `NO_COLOR=1`, `COLUMNS=120`) résolvant les 19 tests CLI `--help` qui échouaient sur GitHub Actions (`GITHUB_ACTIONS=true` + `TERM=xterm`).
+  2. **Configuration déclarative (`config/ai_export_rules.yaml`)** : règles HMAC-SHA256 (`VAL-005`), 6 tranches d'âge plafonnées `65+`, 6 régions sanitaires, 4 niveaux de structures, 40 colonnes interdites et 6 motifs regex anti-fuite (`TG-MPI-*`, `TG-FAC-*`, codes districts, dates ISO `YYYY-MM-DD`, téléphones, emails).
+  3. **Pseudonymisation, généralisation et audit anti-fuite (`src/export_ai/pseudonymizer.py`)** : `hmac_pseudonymize()` déterministe 32 car. hex, garde-fou strict en `ENVIRONMENT=production` (refus du sel de dev ou `< 32` octets), `audit_no_direct_identifiers()` scannant 100 % des noms de colonnes, valeurs textuelles et noms d'établissements avant écriture disque, et calcul empirique du k-anonymat.
+  4. **10 Contrats Pandera stricts (`src/export_ai/contracts.py`)** : validation `strict=True` des 6 tables OMOP pseudonymisées (`person_pseudo`, `visit_occurrence_pseudo`, `condition_occurrence_pseudo`, `measurement_pseudo`, `drug_exposure_pseudo`, `procedure_occurrence_pseudo`) et des 4 tables ML dénormalisées (`visit_features`, `visit_targets`, `patient_features`, `patient_targets`).
+  5. **Générateur Parquet/CSV et Datasheet dynamique (`src/export_ai/builder.py`, `datasheet.py`, `src/cli.py`)** : export Apache Parquet (SNAPPY) + miroir CSV sur les 4 tables dénormalisées, séparation physique stricte features/targets (0 colonne `target_*` ni code diagnostic dans `*_features`), manifeste SHA-256 sans jamais écrire le sel, Datasheet Gebru et al. 7 sections publiée dans `data/gold/ai/DATASHEET.md` et versionnée dans `docs/reports/ai_datasheet.md`.
+- **Fichiers créés ou modifiés** :
+  - Mise à jour de `tests/conftest.py` et `.github/workflows/ci.yml` (correctif ANSI CI).
+  - Création de `config/ai_export_rules.yaml`.
+  - Création de `src/export_ai/schemas.py`, `pseudonymizer.py`, `contracts.py`, `builder.py`, `datasheet.py` et mise à jour de `src/export_ai/__init__.py`.
+  - Mise à jour de `src/cli.py` (`pipeline export-ai generate` et `pipeline export-ai datasheet`).
+  - Publication de `docs/reports/ai_datasheet.md` (copie versionnée de `data/gold/ai/DATASHEET.md`).
+  - Création de `tests/test_export_ai.py` (5 suites : HMAC/garde-fou prod, rejet Pandera, blocage audit anti-fuite, E2E complet + idempotence SHA-256 + Datasheet, CLI).
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Exécution réelle (`uv run pipeline export-ai generate && uv run pipeline export-ai datasheet`)** :
+    * **10/10 tables validées Pandera `strict=True`** (`person_pseudo=1000`, `visit_occurrence_pseudo=1302`, `condition_occurrence_pseudo=1302`, `measurement_pseudo=1758`, `drug_exposure_pseudo=1607`, `procedure_occurrence_pseudo=12`, `visit_features=1302x25`, `visit_targets=1302x5`, `patient_features=1000x21`, `patient_targets=1000x5`).
+    * **Audit zéro identifiant direct** : **CONFORME (0 fuite)** sur 10 tables et 98 colonnes ; `k_min = 1`, `k_médian = 11,0` sur `(gender_code, age_group, health_region_code)` documentés honnêtement dans la Datasheet (`VAL-005` conservé `En attente` pour validation DPO).
+    * **Idempotence SHA-256 bit-à-bit** vérifiée sur les 10 Parquet et 4 miroirs CSV.
+  - **Tests automatisés (`GITHUB_ACTIONS=true CI=true TERM=xterm FORCE_COLOR=1 STRICT_E2E=1`)** : `tests/test_export_ai.py` **5 passed**, `tests/test_cli.py` **61 passed**, 18 tests CLI `--help` **18 passed**.
+  - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 189 fichiers.
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
