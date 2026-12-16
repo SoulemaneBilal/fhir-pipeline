@@ -39,6 +39,23 @@ jobs:
       - name: Lint source code (Ruff check)
         run: uv run ruff check .
 
+      - name: Bootstrap Medallion pipeline layers (E2E deterministic seed=42)
+        run: |
+          uv run pipeline generation run --count 1000 --seed 42
+          uv run pipeline generation dhis2-demo --offline --seed 42
+          uv run pipeline degradation apply --rate 0.15 --seed 42
+          uv run pipeline raw ingest
+          uv run pipeline bronze convert
+          uv run pipeline silver clean
+          uv run pipeline matching run
+          uv run pipeline canonical transform
+          uv run pipeline terminology map
+          uv run pipeline fhir generate
+          uv run pipeline fhir validate
+          uv run pipeline omop init --target duckdb
+          uv run pipeline omop transform --target duckdb
+          uv run pipeline omop dqd --strict
+
       - name: Run automated test suite (Pytest)
         run: uv run pytest
 

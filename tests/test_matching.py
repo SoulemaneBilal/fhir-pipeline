@@ -1739,7 +1739,15 @@ class TestTier4RealWorldScenarios:
         )
 
     def test_tier4_docker_containers_untouched(self) -> None:
-        """Vérifie que les conteneurs Docker hôtes préexistants sont intouchés et actifs."""
+        """Vérifie que les conteneurs Docker hôtes préexistants sont intouchés et actifs.
+
+        Activé explicitement via `CHECK_HOST_CONTAINERS=1` sur l'hôte de développement
+        disposant de ces 5 conteneurs tiers (absent en CI GitHub Actions et sur poste neuf).
+        """
+        if os.environ.get("CHECK_HOST_CONTAINERS") != "1":
+            pytest.skip(
+                "Vérification des 5 conteneurs Docker hôtes tiers réservée à CHECK_HOST_CONTAINERS=1"
+            )
         try:
             res = subprocess.run(
                 ["docker", "ps", "--format", "{{.Names}} {{.Status}}"],
