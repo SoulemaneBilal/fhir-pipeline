@@ -1,0 +1,1631 @@
+[
+  {
+    "analysis_id": 0,
+    "stratum_1": "Togo Synthetic FHIR-to-OMOP Pipeline",
+    "stratum_2": "v5.4",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1
+  },
+  {
+    "analysis_id": 1,
+    "stratum_1": null,
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1000
+  },
+  {
+    "analysis_id": 2,
+    "stratum_1": "8507",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 507
+  },
+  {
+    "analysis_id": 2,
+    "stratum_1": "8532",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 493
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1940",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1941",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 3
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1942",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1943",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1944",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 2
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1945",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1946",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 2
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1947",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 2
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1948",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 2
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1949",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1950",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1951",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 2
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1952",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1953",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 2
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1954",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 3
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1956",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 3
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1957",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1958",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1959",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 3
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1960",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 3
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1961",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 6
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1962",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1963",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 8
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1964",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 3
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1965",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1966",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 5
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1967",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1968",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1969",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 8
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1970",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 7
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1971",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 5
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1973",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1974",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 4
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1975",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 8
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1976",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 12
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1977",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 5
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1978",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 15
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1979",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 7
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1980",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 10
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1981",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1982",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 16
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1983",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1984",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1985",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 11
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1986",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 16
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1987",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 10
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1988",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1989",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 11
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1990",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 15
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1991",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 8
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1992",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 9
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1993",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 7
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1994",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 11
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1995",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 18
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1996",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 7
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1997",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 8
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1998",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 13
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "1999",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 10
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2000",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2001",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 21
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2002",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 23
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2003",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 21
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2004",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 23
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2005",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 25
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2006",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 13
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2007",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2008",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2009",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 14
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2010",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2011",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2012",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 22
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2013",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2014",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 28
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2015",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 22
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2016",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 26
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2017",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 26
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2018",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2019",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 41
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2020",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 23
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2021",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 21
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2022",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 30
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2023",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 23
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2024",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 29
+  },
+  {
+    "analysis_id": 3,
+    "stratum_1": "2025",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 30
+  },
+  {
+    "analysis_id": 4,
+    "stratum_1": "0",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1000
+  },
+  {
+    "analysis_id": 5,
+    "stratum_1": "0",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1000
+  },
+  {
+    "analysis_id": 105,
+    "stratum_1": null,
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1000
+  },
+  {
+    "analysis_id": 200,
+    "stratum_1": "9201",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 202
+  },
+  {
+    "analysis_id": 200,
+    "stratum_1": "9202",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 874
+  },
+  {
+    "analysis_id": 201,
+    "stratum_1": "9201",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 209
+  },
+  {
+    "analysis_id": 201,
+    "stratum_1": "9202",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 1093
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202501",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 106
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202502",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 107
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202503",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 119
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202504",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 111
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202505",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 99
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202506",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 117
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202507",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 110
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202508",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 111
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202509",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 106
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202510",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 95
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202511",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 107
+  },
+  {
+    "analysis_id": 202,
+    "stratum_1": "202512",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 114
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "196523",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 127
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "201826",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 44
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "253954",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 25
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "255848",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 357
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "320128",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "4066440",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 12
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "4148906",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 99
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "4216356",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 73
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "4323448",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "435308",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 426
+  },
+  {
+    "analysis_id": 400,
+    "stratum_1": "439727",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "196523",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 127
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "201826",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 44
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "253954",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 25
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "255848",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 357
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "320128",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "4066440",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 12
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "4148906",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 99
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "4216356",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 73
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "4323448",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "435308",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 426
+  },
+  {
+    "analysis_id": 401,
+    "stratum_1": "439727",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 600,
+    "stratum_1": "4066440",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 12
+  },
+  {
+    "analysis_id": 601,
+    "stratum_1": "4066440",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 12
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600021",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 357
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600375",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 25
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600461",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600712",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 44
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600862",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600874",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600885",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600890",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21600898",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21601386",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 127
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21601420",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 85
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21601782",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21604555",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21604683",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 99
+  },
+  {
+    "analysis_id": 700,
+    "stratum_1": "21604686",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 426
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600021",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 357
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600375",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 25
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600461",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 20
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600712",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 44
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600862",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600874",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600885",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600890",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21600898",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 61
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21601386",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 127
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21601420",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 85
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21601782",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21604555",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21604683",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 99
+  },
+  {
+    "analysis_id": 701,
+    "stratum_1": "21604686",
+    "stratum_2": "32827",
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 426
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3004249",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3004502",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 44
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3006322",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 85
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3012888",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3020287",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 24
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3020891",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 525
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3024171",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 357
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "3034509",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "40757603",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 485
+  },
+  {
+    "analysis_id": 1800,
+    "stratum_1": "40760447",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3004249",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3004502",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 44
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3006322",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 85
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3012888",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 100
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3020287",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 24
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3020891",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 525
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3024171",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 357
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "3034509",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "40757603",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 485
+  },
+  {
+    "analysis_id": 1801,
+    "stratum_1": "40760447",
+    "stratum_2": null,
+    "stratum_3": null,
+    "stratum_4": null,
+    "stratum_5": null,
+    "count_value": 19
+  }
+]

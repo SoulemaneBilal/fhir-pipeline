@@ -861,3 +861,35 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_omop_etl.py` -> **8 passed, 0 failed, 0 skipped** (48,67 s), idempotence SHA-256 bit-à-bit prouvée.
   - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 177 fichiers.
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-16T00:15:00Z : Étape 16 - Qualité OMOP (Achilles & Data Quality Dashboard selon le Cadre de Kahn)
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 16 (Exécution d'Achilles et du Data Quality Dashboard, analyse des échecs, correction de l'ETL OMOP et documentation formelle des exceptions justifiées)
+- **Objectifs visés** :
+  1. **Configuration déclarative et registre d'exceptions (`config/omop_dqd_rules.yaml`)** : définition des 7 bornes physiologiques togolaises (LOINC `8310-5`, `8480-6`, `8462-4`, `9279-1`, `1558-6`, `11884-4`, `56072-2`), des codes obstétricaux `INV-02` et du registre officiel des exceptions contextuelles justifiées (`FAIL_JUSTIFIED`).
+  2. **Conteneur officiel OHDSI R (`docker/ohdsi/Dockerfile`, `docker/ohdsi/run_achilles_dqd.R`)** : packaging reproductible de `OHDSI/Achilles` et `OHDSI/DataQualityDashboard` pour PostgreSQL (`omop_cdm`, ADR D-05, invocable via `--engine ohdsi_r`).
+  3. **Moteur Achilles autonome (`src/omop_etl/achilles.py`)** : 21 analyses standard OHDSI (`0`, `1`, `2`, `3`, `4`, `5`, `101`, `102`, `105`, `200`, `201`, `202`, `400`, `401`, `600`, `601`, `700`, `701`, `1800`, `1801`, `1815`) persistées de façon idempotente dans le schéma `results` (`achilles_analysis`, `achilles_results`, `achilles_results_dist`) et exportées en JSON.
+  4. **Moteur Data Quality Dashboard Kahn (`src/omop_etl/dqd.py`, `src/cli.py`)** : 37 contrôles SQL répartis sur **Conformance (12)**, **Completeness (12)** et **Plausibility (13)** x *Verification/Validation*, transparence totale sur le moteur exécuté (`engineUsed: "duckdb_kahn"` hors ligne), câblage CLI `pipeline omop dqd` (`--output-dir`, `--duckdb-path`, `--config`, `--engine`, `--strict`, `--dry-run`).
+  5. **Boucle d'analyse DQD et correction de 2 défauts réels dans l'ETL OMOP** :
+     - **Défaut 1 (`DQD-PLAU-004` : 258/5 981 événements hors `observation_period`)** : les vaccinations PEV (`TogoImmunization` -> `drug_exposure`) n'étaient pas prises en compte dans les bornes de `observation_period`. Corrigé dans `src/omop_etl/transformer.py` (couverture de toutes les tables cliniques) -> retombé à **0/5 981 (PASS)**.
+     - **Défaut 2 (`DQD-CONF-008` : 11 041/15 720 concepts structurels absents de `vocab.concept`)** : les concepts standard OMOP structurels (`Gender`, `Visit`, `Type Concept`, `UCUM`, `Meas Value`, `Country`, `Place of Service`, `CDM Version`) n'étaient pas injectés dans `vocab.concept` en mode mock hors ligne. Corrigé dans `src/omop_etl/vocab.py` (`STANDARD_STRUCTURAL_CONCEPTS`) -> retombé à **0/15 720 (PASS)**.
+- **Fichiers créés ou modifiés** :
+  - Création de `config/omop_dqd_rules.yaml`, `docker/ohdsi/Dockerfile`, `docker/ohdsi/run_achilles_dqd.R`.
+  - Création de `src/omop_etl/achilles.py`, `src/omop_etl/dqd.py` ; mise à jour de `src/omop_etl/schemas.py`, `src/omop_etl/__init__.py`, `src/omop_etl/transformer.py` (correctif `observation_period`) et `src/omop_etl/vocab.py` (correctif concepts structurels).
+  - Mise à jour de `src/cli.py` (`pipeline omop dqd`).
+  - Publication des rapports dans `docs/reports/omop_dqd/` (`dqd_report.md`, `dqd_results.json`, `achilles_results.json`, `achilles_results_dist.json`).
+  - Création de `tests/test_omop_dqd.py` (8 tests unitaires, négatifs corrompus, CLI et E2E réel).
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Achilles (`data/gold/omop/omop_cdm.duckdb`)** : 21 analyses exécutées, 181 strates `achilles_results`, 9 distributions statistiques `achilles_results_dist`, 1 000 patients (507 Hommes / 493 Femmes), 1 302 séjours (1 093 ambulatoires, 209 hospitalisations).
+  - **DQD Kahn (`uv run pipeline omop dqd --strict`, moteur `duckdb_kahn`)** :
+    * **Conformance** : **12/12 PASS (100,00 %)**
+    * **Completeness** : **7/12 PASS**, **5 FAIL_JUSTIFIED**, **0 FAIL** (100,00 % ajusté)
+    * **Plausibility** : **12/13 PASS**, **1 FAIL_JUSTIFIED**, **0 FAIL** (100,00 % ajusté)
+    * **Global** : **31/37 PASS (83,78 % brut)**, **6 FAIL_JUSTIFIED**, **0 FAIL bloquant** -> **100,00 % ajusté**.
+  - **Liste des 6 échecs justifiés (`FAIL_JUSTIFIED`)** : `DQD-COMP-005` (`observation` vide car tout relève du domaine `Measurement`), `DQD-COMP-009` (`race_concept_id=0`, Loi 2019-014), `DQD-COMP-010` (`ethnicity_concept_id=0`, Loi 2019-014), `DQD-COMP-011` (`provider_id` NULL, hors périmètre sans registre `Practitioner`), `DQD-COMP-012` (`vocab.concept` mock autonome ADR D-09 vs Athena complet), `DQD-PLAU-002` (3,98 % d'événements intra-2025 antérieurs au jour exact `birth_datetime` des nourrissons 2025 dans `data/truth/` immuable, 0 % avant `year_of_birth`).
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
