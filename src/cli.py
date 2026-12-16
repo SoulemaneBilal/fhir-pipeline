@@ -3212,11 +3212,165 @@ def omop_dqd(
             help="Répertoire de sortie des rapports Achilles et DQD.",
         ),
     ] = Path("docs/reports/omop_dqd"),
+    duckdb_path: Annotated[
+        Path,
+        typer.Option(
+            "--duckdb-path",
+            help="Chemin de la base DuckDB OMOP CDM 5.4 à auditer.",
+        ),
+    ] = Path("data/gold/omop/omop_cdm.duckdb"),
+    config_path: Annotated[
+        Path,
+        typer.Option(
+            "--config",
+            help="Chemin du fichier YAML des règles DQD et exceptions justifiées.",
+        ),
+    ] = Path("config/omop_dqd_rules.yaml"),
+    engine: Annotated[
+        str,
+        typer.Option(
+            "--engine",
+            help="Moteur d'exécution (auto, duckdb ou ohdsi_r).",
+        ),
+    ] = "auto",
+    strict: Annotated[
+        bool,
+        typer.Option(
+            "--strict/--no-strict",
+            help="Retourne un code de sortie 1 si au moins un échec bloquant (FAIL) est détecté.",
+        ),
+    ] = False,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Valide la configuration DQD et l'accès à la base sans écrire de rapports.",
+        ),
+    ] = False,
 ) -> None:
-    """Exécute les contrôles qualité OHDSI DQD."""
+    """Exécute la caractérisation Achilles et les contrôles qualité DQD (cadre de Kahn)."""
+    from src.omop_etl.dqd import run_omop_dqd
+
     console.print(
-        f"[bold blue][OMOP][/bold blue] Exécution d'Achilles et du Data Quality Dashboard (DQD). Rapport dans : [cyan]{output_dir}[/cyan]."
+        f"[bold blue][OMOP][/bold blue] Exécution d'Achilles et du Data Quality Dashboard "
+        f"(moteur=[cyan]{engine}[/cyan], base=[cyan]{duckdb_path}[/cyan])..."
     )
+
+    try:
+        report = run_omop_dqd(
+            duckdb_path=duckdb_path,
+            config_path=config_path,
+            output_dir=output_dir,
+            engine=engine,
+            dry_run=dry_run,
+        )
+    except (FileNotFoundError, RuntimeError, ValueError) as exc:
+        console.print(f"[bold red]Erreur DQD OMOP :[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    if report.dry_run:
+        console.print(
+            Panel(
+                f"Mode dry-run valide : configuration `{config_path}` et base `{duckdb_path}` accessibles.",
+                title="[bold cyan]Dry-Run OMOP DQD[/bold cyan]",
+                border_style="cyan",
+            )
+        )
+        return
+
+    if report.achilles is not None:
+        ach = report.achilles
+        atbl = Table(title="Caractérisation Achilles (OMOP CDM 5.4)")
+        atbl.add_column("Indicateur Achilles", style="cyan")
+        atbl.add_column("Valeur", justify="right", style="bold")
+        atbl.add_row("Source CDM", f"{ach.cdm_source_name} ({ach.cdm_version})")
+        atbl.add_row("Patients (analysis_id=1)", str(ach.person_count))
+        atbl.add_row("Analyses exécutées", str(ach.analyses_executed))
+        atbl.add_row("Strates achilles_results", str(ach.total_result_rows))
+        atbl.add_row("Distributions achilles_results_dist", str(ach.total_dist_rows))
+        for g_label, g_cnt in ach.gender_distribution.items():
+            atbl.add_row(f"Genre - {g_label}", str(g_cnt))
+        console.print(atbl)
+
+    ktbl = Table(title="Data Quality Dashboard (Cadre de Kahn)")
+    ktbl.add_column("Catégorie Kahn", style="cyan")
+    ktbl.add_column("Total", justify="right")
+    ktbl.add_column("PASS", justify="right", style="green")
+    ktbl.add_column("FAIL_JUSTIFIED", justify="right", style="yellow")
+    ktbl.add_column("FAIL (Bloquant)", justify="right", style="red")
+    ktbl.add_column("Taux Brut", justify="right")
+    ktbl.add_column("Taux Ajusté", justify="right", style="bold")
+    for s in report.by_category:
+        ktbl.add_row(
+            s.category,
+            str(s.total),
+            str(s.passed),
+            str(s.failed_justified),
+            str(s.failed_blocking),
+            f"{s.raw_pass_rate:.2f}%",
+            f"{s.adjusted_pass_rate:.2f}%",
+        )
+    ktbl.add_row(
+        "[bold]TOTAL[/bold]",
+        f"[bold]{report.total_checks}[/bold]",
+        f"[bold green]{report.passed_checks}[/bold green]",
+        f"[bold yellow]{report.failed_justified_checks}[/bold yellow]",
+        f"[bold red]{report.failed_blocking_checks}[/bold red]",
+        f"[bold]{report.raw_pass_rate:.2f}%[/bold]",
+        f"[bold]{report.adjusted_pass_rate:.2f}%[/bold]",
+    )
+    console.print(ktbl)
+
+    justified = [c for c in report.checks if c.status == "FAIL_JUSTIFIED"]
+    if justified:
+        jtbl = Table(title="Échecs Justifiés Documentés (FAIL_JUSTIFIED)")
+        jtbl.add_column("ID", style="yellow")
+        jtbl.add_column("Contrôle", style="cyan")
+        jtbl.add_column("Violation", justify="right")
+        jtbl.add_column("Référence")
+        for c in justified:
+            jtbl.add_row(
+                c.check_id,
+                c.check_name,
+                f"{c.num_violated_rows}/{c.num_denominator_rows} ({c.pct_violated_rows:.2f}%)",
+                c.reference or "",
+            )
+        console.print(jtbl)
+
+    blocking = [c for c in report.checks if c.status == "FAIL"]
+    if blocking:
+        btbl = Table(title="Échecs Bloquants Non Justifiés (FAIL)")
+        btbl.add_column("ID", style="bold red")
+        btbl.add_column("Contrôle", style="cyan")
+        btbl.add_column("Table")
+        btbl.add_column("Violation", justify="right", style="red")
+        for c in blocking:
+            btbl.add_row(
+                c.check_id,
+                c.check_name,
+                c.cdm_table,
+                f"{c.num_violated_rows}/{c.num_denominator_rows} ({c.pct_violated_rows:.2f}%)",
+            )
+        console.print(btbl)
+
+    is_clean = report.failed_blocking_checks == 0
+    console.print(
+        Panel(
+            f"Moteur exécuté : [bold]{report.engine_used}[/bold]\n"
+            f"Taux de réussite brut : [bold]{report.raw_pass_rate:.2f}%[/bold] "
+            f"({report.passed_checks}/{report.total_checks})\n"
+            f"Taux de réussite ajusté (avec {report.failed_justified_checks} exceptions justifiées) : "
+            f"[bold]{report.adjusted_pass_rate:.2f}%[/bold]\n"
+            f"Échecs bloquants : [{'green' if is_clean else 'red'}]"
+            f"{report.failed_blocking_checks}[/{'green' if is_clean else 'red'}]\n"
+            f"Rapports publiés : [cyan]{report.report_md_path}[/cyan] et [cyan]{report.report_json_path}[/cyan]",
+            title="[bold green]Synthèse Qualité OMOP (Étape 16)[/bold green]",
+            border_style="green" if is_clean else "red",
+        )
+    )
+
+    if strict and not is_clean:
+        raise typer.Exit(code=1)
 
 
 # ==============================================================================
