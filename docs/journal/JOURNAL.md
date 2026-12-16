@@ -893,3 +893,18 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
     * **Global** : **31/37 PASS (83,78 % brut)**, **6 FAIL_JUSTIFIED**, **0 FAIL bloquant** -> **100,00 % ajusté**.
   - **Liste des 6 échecs justifiés (`FAIL_JUSTIFIED`)** : `DQD-COMP-005` (`observation` vide car tout relève du domaine `Measurement`), `DQD-COMP-009` (`race_concept_id=0`, Loi 2019-014), `DQD-COMP-010` (`ethnicity_concept_id=0`, Loi 2019-014), `DQD-COMP-011` (`provider_id` NULL, hors périmètre sans registre `Practitioner`), `DQD-COMP-012` (`vocab.concept` mock autonome ADR D-09 vs Athena complet), `DQD-PLAU-002` (3,98 % d'événements intra-2025 antérieurs au jour exact `birth_datetime` des nourrissons 2025 dans `data/truth/` immuable, 0 % avant `year_of_birth`).
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-16T00:30:00Z : Correctif Sécurité Dependabot (`filelock 4.2.9` -> `4.6.1`)
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Contexte** : Remédiation ciblée des 30 alertes GitHub Dependabot (5 modérées, 25 faibles) détectées lors du push `4ec6577..d59cbd7` sur `main`.
+- **Diagnostic** : Audit OSV (`api.osv.dev`) sur les 64 paquets verrouillés dans `uv.lock` confirmant que 100 % des 30 avis portaient sur une unique dépendance transitive de développement (`filelock == 4.2.9`, tirée par `virtualenv` / `python-discovery` via `pre-commit`).
+- **Action appliquée** : `uv lock --upgrade-package filelock && uv sync --frozen` (mise à jour chirurgicale `filelock 4.2.9` -> `4.6.1` dans `uv.lock`, aucune modification de `pyproject.toml`, zéro nouvelle dépendance).
+- **Vérifications réelles** :
+  - Audit OSV post-correctif : **64 paquets analysés, 0 paquet vulnérable, 0 avis** (passage de 30 à 0).
+  - `uv run pre-commit validate-config .pre-commit-config.yaml` : OK.
+  - `uv run ruff check . && uv run ruff format --check .` : 0 erreur sur 182 fichiers.
+  - `STRICT_E2E=1 uv run pytest tests/test_omop_dqd.py -v` : **8 passed, 0 failed** (5,41 s).
