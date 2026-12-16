@@ -1,0 +1,159 @@
+# Configuration déclarative des exports analytiques IA et pseudonymisation (Étape 17)
+# Conforme à VAL-005 (Zone sensible #3 - DPO / Loi togolaise n° 2019-014)
+
+version: "1.0.0"
+description: >-
+  Règles déclaratives de pseudonymisation HMAC-SHA256 salée, généralisation des
+  quasi-identifiants (âges, dates, géographie, établissements), contrôle anti-fuite
+  d'identifiants directs et séparation variables explicatives / cibles pour l'IA.
+
+cdm_schema: "cdm54"
+vocab_schema: "vocab"
+reference_year: 2025
+
+pseudonymization:
+  algorithm: "hmac-sha256"
+  digest_hex_length: 32
+  salt_env_var: "PSEUDONYMIZATION_SALT"
+  min_salt_bytes: 32
+  dev_fallback_salt: "dev_insecure_salt_replace_in_production_32bytes_min"
+
+# Bornes de généralisation des âges (plafonnement à 65+ pour limiter la ré-identification)
+age_groups:
+  - label: "0-4"
+    min_age: 0
+    max_age: 4
+  - label: "5-14"
+    min_age: 5
+    max_age: 14
+  - label: "15-24"
+    min_age: 15
+    max_age: 24
+  - label: "25-49"
+    min_age: 25
+    max_age: 49
+  - label: "50-64"
+    min_age: 50
+    max_age: 64
+  - label: "65+"
+    min_age: 65
+    max_age: 200
+
+allowed_regions:
+  - "TG-LOM"
+  - "TG-MAR"
+  - "TG-PLA"
+  - "TG-CEN"
+  - "TG-KAR"
+  - "TG-SAV"
+  - "UNKNOWN"
+
+allowed_facility_levels:
+  - "CHU"
+  - "CHR"
+  - "CMS"
+  - "USP"
+  - "UNKNOWN"
+
+# Correspondance CIM-10 source -> groupe pathologique cible multiclasse
+condition_group_prefixes:
+  Malaria:
+    - "B50"
+    - "B51"
+    - "B52"
+    - "B53"
+    - "B54"
+  IRA:
+    - "J0"
+    - "J1"
+    - "J2"
+  Diarrhea:
+    - "A09"
+  HTA:
+    - "I10"
+  Maternal:
+    - "Z34"
+    - "O80"
+    - "O82"
+  Diabetes:
+    - "E10"
+    - "E11"
+    - "E14"
+  TB:
+    - "A15"
+    - "A16"
+    - "A17"
+    - "A18"
+    - "A19"
+  HIV:
+    - "B20"
+    - "B21"
+    - "B22"
+    - "B23"
+    - "B24"
+  Malnutrition:
+    - "E40"
+    - "E41"
+    - "E42"
+    - "E43"
+    - "E44"
+    - "E45"
+    - "E46"
+
+# Colonnes strictement interdites dans TOUT fichier exporté pour l'IA
+forbidden_columns:
+  - "person_id"
+  - "person_source_value"
+  - "patient_id"
+  - "mpi_id"
+  - "source_patient_id"
+  - "visit_occurrence_id"
+  - "visit_source_value"
+  - "care_site_id"
+  - "care_site_name"
+  - "care_site_source_value"
+  - "location_id"
+  - "location_source_value"
+  - "address_1"
+  - "address_2"
+  - "city"
+  - "county"
+  - "zip"
+  - "latitude"
+  - "longitude"
+  - "birth_datetime"
+  - "birth_date"
+  - "year_of_birth"
+  - "month_of_birth"
+  - "day_of_birth"
+  - "first_name"
+  - "given_name"
+  - "last_name"
+  - "family_name"
+  - "phone"
+  - "phone_number"
+  - "email"
+  - "lot_number"
+  - "sig"
+  - "provider_id"
+  - "visit_start_date"
+  - "visit_end_date"
+  - "condition_start_date"
+  - "measurement_date"
+  - "drug_exposure_start_date"
+  - "procedure_date"
+
+# Motifs regex strictement interdits dans toute valeur textuelle exportée
+forbidden_value_patterns:
+  - name: "mpi_identifier"
+    pattern: "TG-MPI-[0-9a-fA-F-]+"
+  - name: "facility_identifier"
+    pattern: "TG-FAC-[A-Z0-9-]+"
+  - name: "district_code"
+    pattern: "TG-(?:LOM|MAR|PLA|CEN|KAR|SAV)-[A-Z0-9]+"
+  - name: "exact_iso_date"
+    pattern: "^\\d{4}-\\d{2}-\\d{2}(?:[T ]\\d{2}:\\d{2}.*)?$"
+  - name: "togo_phone"
+    pattern: "(?:\\+228|00228)\\s*\\d{2}"
+  - name: "email_address"
+    pattern: "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
