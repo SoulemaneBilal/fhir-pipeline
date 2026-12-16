@@ -1,0 +1,137 @@
+# Configuration déclarative de la qualité OMOP CDM 5.4 : Achilles & DQD (Étape 16)
+# Cadre de Kahn : Conformance, Completeness, Plausibility (Verification & Validation)
+
+version: "1.0.0"
+description: >-
+  Règles déclaratives, bornes physiologiques togolaises et registre officiel
+  des exceptions justifiées pour Achilles et le Data Quality Dashboard (DQD)
+  sur l'entrepôt OMOP CDM 5.4.
+
+cdm_schema: "cdm54"
+vocab_schema: "vocab"
+results_schema: "results"
+cdm_version: "v5.4"
+dhis2_parquet_path: "data/gold/omop/gold_dhis2_indicators.parquet"
+
+thresholds:
+  max_concept_zero_pct: 5.0
+  min_vocab_full_concepts: 10000
+  max_age_years: 120
+
+# Bornes physiologiques de plausibilité (Kahn Plausibility - Atemporal)
+plausibility_ranges:
+  - check_id: "DQD-PLAU-005"
+    loinc_code: "8310-5"
+    label: "Température corporelle"
+    unit_source_value: "Cel"
+    min_value: 34.0
+    max_value: 43.0
+  - check_id: "DQD-PLAU-006"
+    loinc_code: "8480-6"
+    label: "Pression artérielle systolique (PAS)"
+    unit_source_value: "mm[Hg]"
+    min_value: 50.0
+    max_value: 250.0
+  - check_id: "DQD-PLAU-007"
+    loinc_code: "8462-4"
+    label: "Pression artérielle diastolique (PAD)"
+    unit_source_value: "mm[Hg]"
+    min_value: 30.0
+    max_value: 160.0
+  - check_id: "DQD-PLAU-008"
+    loinc_code: "9279-1"
+    label: "Fréquence respiratoire"
+    unit_source_value: "{breaths}/min"
+    min_value: 8.0
+    max_value: 80.0
+  - check_id: "DQD-PLAU-009"
+    loinc_code: "1558-6"
+    label: "Glycémie à jeun"
+    unit_source_value: "g/L"
+    min_value: 0.3
+    max_value: 6.0
+  - check_id: "DQD-PLAU-010"
+    loinc_code: "11884-4"
+    label: "Âge gestationnel"
+    unit_source_value: "wk"
+    min_value: 4.0
+    max_value: 44.0
+  - check_id: "DQD-PLAU-011"
+    loinc_code: "56072-2"
+    label: "Périmètre brachial (MUAC)"
+    unit_source_value: "mm"
+    min_value: 60.0
+    max_value: 350.0
+
+# Codes de procédures obstétricales / grossesse soumis à l'invariant INV-02
+female_only_procedure_source_codes:
+  - "O80"
+  - "O82"
+
+female_only_condition_source_codes:
+  - "O80"
+  - "O82"
+  - "Z34.0"
+
+# Registre officiel des exceptions justifiées (convertit FAIL en FAIL_JUSTIFIED
+# tout en conservant une traçabilité intégrale dans le rapport DQD publié).
+justified_exceptions:
+  - check_id: "DQD-COMP-005"
+    reason: >-
+      La table cdm54.observation contient 0 ligne car 100 % des constantes vitales
+      et analyses biologiques du jeu de données togolais relèvent du domaine Athena
+      Measurement (routage validé à l'Étape 15).
+    reference: "technique.md (Étape 15) / config/omop_mapping_rules.yaml"
+    mitigation: >-
+      Les futures observations non mesurables (antécédents sociaux, facteurs
+      environnementaux) seront routées automatiquement vers cdm54.observation via
+      OmopVocabularyLookup.
+  - check_id: "DQD-COMP-009"
+    reason: >-
+      race_concept_id vaut 0 pour 100 % des patients : la collecte de la race est
+      non pertinente et encadrée dans le contexte légal et éthique togolais
+      (Loi n° 2019-014 relative à la protection des données à caractère personnel).
+    reference: "Loi togolaise n° 2019-014 / docs/journal/DECISIONS.md"
+    mitigation: >-
+      Conservation intentionnelle du concept 0 conformément aux recommandations
+      OHDSI pour les pays sans collecte ethnique/raciale.
+  - check_id: "DQD-COMP-010"
+    reason: >-
+      ethnicity_concept_id vaut 0 pour 100 % des patients : la collecte de l'ethnie
+      n'est pas présente dans les dossiers cliniques sources et reste proscrite par
+      principe de minimisation (Loi n° 2019-014).
+    reference: "Loi togolaise n° 2019-014 / docs/journal/DECISIONS.md"
+    mitigation: >-
+      Conservation intentionnelle du concept 0. Les analyses épidémiologiques sont
+      stratifiées par région sanitaire et district (table location / care_site).
+  - check_id: "DQD-COMP-011"
+    reason: >-
+      provider_id est NULL sur les tables cliniques car aucun registre de
+      praticiens (Practitioner) n'est inclus dans les 4 sources synthétiques
+      du périmètre projet.
+    reference: "technique.md (Étapes 2, 11 et 15)"
+    mitigation: >-
+      Le rattachement organisationnel est assuré à 100 % au niveau établissement
+      via care_site_id et location_id (0 orphelin).
+  - check_id: "DQD-COMP-012"
+    reason: >-
+      vocab.concept embarque le vocabulaire synthétique autonome Athena Togo
+      (concepts cliniques prioritaires + concepts structurels OMOP) au lieu du
+      catalogue Athena complet (> 5 millions de concepts) afin de garantir une
+      exécution reproductible sans réseau.
+    reference: "ADR D-09 (docs/journal/DECISIONS.md) / terminology/sample_vocabularies.parquet"
+    mitigation: >-
+      Pour un déploiement en production, charger le catalogue complet via la
+      commande CLI `pipeline terminology fetch-athena`.
+  - check_id: "DQD-PLAU-002"
+    reason: >-
+      Des événements cliniques et vaccinations PEV de 2025 surviennent avant le
+      jour/mois exact de birth_datetime pour une fraction de nourrissons nés en
+      2025 (0 violation sur l'année de naissance year_of_birth). Ce biais provient
+      du tirage indépendant des dates 2025 dans la vérité terrain synthétique
+      immuable data/truth/.
+    reference: "AGENT.md §2 (immutabilité de data/truth/) / Étape 3"
+    mitigation: >-
+      Conformité stricte garantie au niveau de l'année de naissance (DQD-PLAU-001
+      à 0 %) et documentation explicite de ce biais dans la Fiche de Données
+      éthique (Étape 17).
