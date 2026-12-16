@@ -375,26 +375,6 @@ def transform_fhir_to_omop(
     for prow in person_rows:
         prow["care_site_id"] = person_first_care_site.get(prow["person_id"])
 
-    obs_period_rows: list[dict[str, Any]] = []
-    for prow in person_rows:
-        p_id = prow["person_id"]
-        dates = person_visit_dates.get(p_id)
-        if dates:
-            p_start = min(dates)
-            p_end = max(dates)
-        else:
-            p_start = dt.date(2025, 1, 1)
-            p_end = dt.date(2025, 12, 31)
-        obs_period_rows.append(
-            {
-                "observation_period_id": p_id,
-                "person_id": p_id,
-                "observation_period_start_date": p_start,
-                "observation_period_end_date": p_end,
-                "period_type_concept_id": period_type_id,
-            }
-        )
-
     # ------------------------------------------------------------------
     # 4. CONDITION_OCCURRENCE (depuis TogoCondition)
     # ------------------------------------------------------------------
@@ -859,6 +839,50 @@ def transform_fhir_to_omop(
                 "omop_id": pr_id,
                 "fhir_resource_type": "Procedure",
                 "fhir_id": proc_fhir_id,
+            }
+        )
+
+    # ------------------------------------------------------------------
+    # 7 bis. OBSERVATION_PERIOD (couvrant 100 % des événements cliniques,
+    #        y compris les vaccinations PEV - correctif DQD-PLAU-004 Étape 16)
+    # ------------------------------------------------------------------
+    person_all_dates: dict[int, list[dt.date]] = defaultdict(list)
+    for pid, dlist in person_visit_dates.items():
+        person_all_dates[pid].extend(dlist)
+    for crow in condition_rows:
+        person_all_dates[crow["person_id"]].append(crow["condition_start_date"])
+        if crow["condition_end_date"] is not None:
+            person_all_dates[crow["person_id"]].append(crow["condition_end_date"])
+    for mrow in measurement_rows:
+        person_all_dates[mrow["person_id"]].append(mrow["measurement_date"])
+    for orow in observation_rows:
+        person_all_dates[orow["person_id"]].append(orow["observation_date"])
+    for drow in drug_rows:
+        person_all_dates[drow["person_id"]].append(drow["drug_exposure_start_date"])
+        if drow["drug_exposure_end_date"] is not None:
+            person_all_dates[drow["person_id"]].append(drow["drug_exposure_end_date"])
+    for prrow in procedure_rows:
+        person_all_dates[prrow["person_id"]].append(prrow["procedure_date"])
+        if prrow["procedure_end_date"] is not None:
+            person_all_dates[prrow["person_id"]].append(prrow["procedure_end_date"])
+
+    obs_period_rows: list[dict[str, Any]] = []
+    for prow in person_rows:
+        p_id = prow["person_id"]
+        dates = person_all_dates.get(p_id)
+        if dates:
+            p_start = min(dates)
+            p_end = max(dates)
+        else:
+            p_start = dt.date(2025, 1, 1)
+            p_end = dt.date(2025, 12, 31)
+        obs_period_rows.append(
+            {
+                "observation_period_id": p_id,
+                "person_id": p_id,
+                "observation_period_start_date": p_start,
+                "observation_period_end_date": p_end,
+                "period_type_concept_id": period_type_id,
             }
         )
 
