@@ -35,6 +35,7 @@ ROADMAP_GROUPS: Final[list[str]] = [
     "env",
     "infra",
     "report",
+    "security",
 ]
 
 ALL_SUBCOMMANDS: Final[list[list[str]]] = [
@@ -78,6 +79,9 @@ ALL_SUBCOMMANDS: Final[list[list[str]]] = [
     ["env", "check"],
     ["infra", "status"],
     ["report", "before-after"],
+    ["security", "scan-secrets"],
+    ["security", "check-env"],
+    ["security", "verify-access-log"],
 ]
 
 
