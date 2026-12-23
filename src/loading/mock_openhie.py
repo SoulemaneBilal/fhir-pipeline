@@ -12,12 +12,20 @@ démarrage de conteneurs Docker externes (AGENT.md §7), en reproduisant fidèle
 from __future__ import annotations
 
 import base64
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from src.loading.dhis2_export import validate_adx_xml, validate_dhis2_data_value_sets
+from src.security.access_control import enforce_hapi_access_control, record_http_access_audit
+
+if TYPE_CHECKING:
+    from collections.abc import Awaitable, Callable
+
+    from starlette.responses import Response
+
+    from src.security.access_log import TamperEvidentAccessLogger
 
 
 def _verify_auth(
@@ -89,6 +97,10 @@ def _resource_matches_query(resource: dict[str, Any], params: dict[str, str]) ->
 def create_mock_openhie_app(
     allowed_users: dict[str, str] | None = None,
     allowed_tokens: set[str] | None = None,
+    *,
+    protect_direct_hapi: bool = False,
+    hapi_tokens: set[str] | None = None,
+    access_logger: TamperEvidentAccessLogger | None = None,
 ) -> FastAPI:
     """Crée une application FastAPI simulant HAPI FHIR JPA (`/fhir`) derrière OpenHIM (`/openhim/fhir`)."""
     users = (
@@ -97,12 +109,69 @@ def create_mock_openhie_app(
         else {"togo-fhir-pipeline": "openhim-dev-secret"}
     )
     tokens = set(allowed_tokens) if allowed_tokens is not None else {"togo-dev-token"}
+    direct_tokens = set(hapi_tokens) if hapi_tokens is not None else set(tokens)
 
     app = FastAPI(title="Mock OpenHIE (OpenHIM + HAPI FHIR R4)")
     store: dict[str, dict[str, dict[str, Any]]] = {}
     openhim_transactions: list[dict[str, Any]] = []
     app.state.store = store
     app.state.openhim_transactions = openhim_transactions
+    app.state.access_logger = access_logger
+
+    @app.middleware("http")
+    async def _security_and_access_audit_middleware(
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
+    ) -> Response:
+        path = request.url.path
+        is_openhim = path.startswith("/openhim/fhir")
+        is_direct_hapi = path.startswith("/fhir")
+
+        if not (is_openhim or is_direct_hapi):
+            return await call_next(request)
+
+        channel = "openhim" if is_openhim else "direct_hapi"
+        actor = "anonymous"
+
+        if is_direct_hapi and protect_direct_hapi:
+            try:
+                actor = enforce_hapi_access_control(
+                    request,
+                    allowed_tokens=direct_tokens,
+                    allowed_users=users,
+                )
+            except HTTPException as exc:
+                record_http_access_audit(
+                    access_logger,
+                    request,
+                    actor_id="anonymous",
+                    channel=channel,
+                    status_code=exc.status_code,
+                )
+                return JSONResponse(
+                    status_code=exc.status_code,
+                    content={"detail": exc.detail},
+                )
+        elif is_openhim:
+            auth_hdr = (request.headers.get("authorization") or "").strip()
+            if auth_hdr.startswith("Bearer "):
+                actor = f"token:{auth_hdr[7:].strip()[:6]}"
+            elif auth_hdr.startswith("Basic "):
+                try:
+                    dec = base64.b64decode(auth_hdr[6:].strip()).decode("utf-8")
+                    actor = dec.split(":", 1)[0]
+                except Exception:
+                    actor = "malformed_basic"
+
+        response = await call_next(request)
+        record_http_access_audit(
+            access_logger,
+            request,
+            actor_id=actor if response.status_code < 400 else (actor or "anonymous"),
+            channel=channel,
+            status_code=response.status_code,
+        )
+        return response
 
     def _upsert(
         resource_type: str, resource_id: str, payload: dict[str, Any]

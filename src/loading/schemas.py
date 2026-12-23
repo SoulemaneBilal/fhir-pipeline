@@ -54,7 +54,11 @@ class LoadConfig:
 
         username = os.environ.get("OPENHIM_CLIENT_ID") if use_openhim else None
         password = os.environ.get("OPENHIM_CLIENT_PASSWORD") if use_openhim else None
-        token = os.environ.get("OPENHIM_CLIENT_TOKEN") if use_openhim else None
+        token = (
+            os.environ.get("OPENHIM_CLIENT_TOKEN")
+            if use_openhim
+            else os.environ.get("HAPI_FHIR_AUTH_TOKEN")
+        )
 
         return cls(
             mode=mode,

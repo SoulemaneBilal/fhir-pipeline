@@ -13,7 +13,6 @@ import httpx
 
 from src.loading.schemas import (
     LoadConfig,
-    LoadMode,
     LoadRunSummary,
     TransactionAuditEntry,
 )
@@ -62,18 +61,24 @@ def classify_bundle_openhie_phase(bundle_data: dict[str, Any]) -> tuple[int, str
 
 
 def _build_request_headers(config: LoadConfig) -> dict[str, str]:
-    """Construit les en-têtes FHIR JSON + authentification OpenHIM si configurée."""
+    """Construit les en-têtes FHIR JSON + authentification OpenHIM ou HAPI protégé."""
+    import os
+
     headers: dict[str, str] = {
         "Content-Type": "application/fhir+json",
         "Accept": "application/fhir+json",
     }
-    if config.mode == LoadMode.OPENHIM:
-        if config.token:
-            headers["Authorization"] = f"Bearer {config.token}"
-        elif config.username and config.password is not None:
-            raw = f"{config.username}:{config.password}".encode()
-            encoded = base64.b64encode(raw).decode("ascii")
-            headers["Authorization"] = f"Basic {encoded}"
+    if config.token:
+        headers["Authorization"] = f"Bearer {config.token}"
+    elif config.username and config.password is not None:
+        raw = f"{config.username}:{config.password}".encode()
+        encoded = base64.b64encode(raw).decode("ascii")
+        headers["Authorization"] = f"Basic {encoded}"
+    elif os.environ.get("ENVIRONMENT", "").strip().lower() == "production":
+        raise ValueError(
+            "Accès FHIR non authentifié interdit en ENVIRONMENT=production "
+            "(configurer OPENHIM_CLIENT_PASSWORD ou HAPI_FHIR_AUTH_TOKEN)."
+        )
     return headers
 
 
