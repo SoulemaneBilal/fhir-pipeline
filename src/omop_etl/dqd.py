@@ -734,8 +734,8 @@ def execute_dqd_checks_duckdb(
             cdm_field="unit_concept_id",
             num_violated=v_u,
             num_denominator=d_u,
-            threshold_pct=0.0,
-            description="100 % des mesures numériques disposent d'un unit_concept_id standard UCUM (> 0).",
+            threshold_pct=config.thresholds.max_concept_zero_pct,
+            description=f"Taux de unit_concept_id = 0 sur les mesures numériques inférieur ou égal à {config.thresholds.max_concept_zero_pct:.1f}%.",
             sql_query=sql_unit,
             exceptions=exceptions,
         )
