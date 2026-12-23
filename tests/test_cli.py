@@ -34,6 +34,7 @@ ROADMAP_GROUPS: Final[list[str]] = [
     "generation",
     "env",
     "infra",
+    "report",
 ]
 
 ALL_SUBCOMMANDS: Final[list[list[str]]] = [
@@ -76,6 +77,7 @@ ALL_SUBCOMMANDS: Final[list[list[str]]] = [
     ["generation", "dhis2-demo"],
     ["env", "check"],
     ["infra", "status"],
+    ["report", "before-after"],
 ]
 
 
