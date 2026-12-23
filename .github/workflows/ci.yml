@@ -39,6 +39,13 @@ jobs:
       - name: Lint source code (Ruff check)
         run: uv run ruff check .
 
+      - name: Security secret scanning (Python scanner + Gitleaks - Étape 19)
+        run: |
+          uv run pipeline security scan-secrets --strict
+          GITLEAKS_VER="8.24.2"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks dir . --config .gitleaks.toml --no-banner --redact --exit-code 1
+
       - name: Bootstrap Medallion pipeline layers (E2E deterministic seed=42)
         run: |
           uv run pipeline generation run --count 1000 --seed 42
