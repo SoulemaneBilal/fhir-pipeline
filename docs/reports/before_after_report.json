@@ -1,0 +1,311 @@
+{
+  "report_version": "1.0.0",
+  "generated_at": "2026-12-23T12:12:50Z",
+  "workspace_dir": ".",
+  "bootstrapped_from_clean": false,
+  "bootstrap_commands_executed": 0,
+  "quality": {
+    "rows_analyzed_bronze": 7026,
+    "rows_analyzed_silver": 7026,
+    "bronze_overall_score": 99.21,
+    "silver_overall_score": 99.45,
+    "delta_overall_pct": 0.24,
+    "bronze_issues_detected": 5441,
+    "silver_issues_detected": 4772,
+    "issues_resolved": 669,
+    "alterations_injected": 1051,
+    "alterations_detected": 1050,
+    "alterations_recall_pct": 99.9,
+    "total_cells_cleaned": 3363,
+    "dimensions": [
+      {
+        "dimension": "completeness",
+        "label_fr": "Complétude",
+        "bronze_score": 96.67,
+        "silver_score": 96.69,
+        "delta_pct": 0.02
+      },
+      {
+        "dimension": "accuracy",
+        "label_fr": "Exactitude",
+        "bronze_score": 99.59,
+        "silver_score": 100.0,
+        "delta_pct": 0.41
+      },
+      {
+        "dimension": "consistency",
+        "label_fr": "Cohérence",
+        "bronze_score": 99.88,
+        "silver_score": 100.0,
+        "delta_pct": 0.12
+      },
+      {
+        "dimension": "uniqueness",
+        "label_fr": "Unicité",
+        "bronze_score": 99.97,
+        "silver_score": 100.0,
+        "delta_pct": 0.03
+      },
+      {
+        "dimension": "validity",
+        "label_fr": "Validité",
+        "bronze_score": 99.17,
+        "silver_score": 100.0,
+        "delta_pct": 0.83
+      },
+      {
+        "dimension": "timeliness",
+        "label_fr": "Actualité",
+        "bronze_score": 99.98,
+        "silver_score": 100.0,
+        "delta_pct": 0.02
+      }
+    ],
+    "cleaning_by_rule": [
+      {
+        "rule_id": "RULE-DATE-001",
+        "modifications_count": 2841,
+        "affected_tables": [
+          "conditions",
+          "encounters",
+          "immunizations",
+          "patients",
+          "prescriptions"
+        ]
+      },
+      {
+        "rule_id": "RULE-CLIN-001",
+        "modifications_count": 166,
+        "affected_tables": [
+          "conditions",
+          "encounters"
+        ]
+      },
+      {
+        "rule_id": "RULE-MEAS-001",
+        "modifications_count": 106,
+        "affected_tables": [
+          "observations"
+        ]
+      },
+      {
+        "rule_id": "RULE-MEAS-002",
+        "modifications_count": 99,
+        "affected_tables": [
+          "observations"
+        ]
+      },
+      {
+        "rule_id": "RULE-FACI-001",
+        "modifications_count": 59,
+        "affected_tables": [
+          "encounters"
+        ]
+      },
+      {
+        "rule_id": "RULE-DATE-002",
+        "modifications_count": 21,
+        "affected_tables": [
+          "patients"
+        ]
+      },
+      {
+        "rule_id": "RULE-NAME-002",
+        "modifications_count": 20,
+        "affected_tables": [
+          "patients"
+        ]
+      },
+      {
+        "rule_id": "RULE-SENT-001",
+        "modifications_count": 20,
+        "affected_tables": [
+          "patients"
+        ]
+      },
+      {
+        "rule_id": "RULE-NAME-001",
+        "modifications_count": 18,
+        "affected_tables": [
+          "patients"
+        ]
+      },
+      {
+        "rule_id": "RULE-ENCO-001",
+        "modifications_count": 13,
+        "affected_tables": [
+          "patients"
+        ]
+      }
+    ],
+    "fhir_resources_validated": 7830,
+    "fhir_valid_rate_pct": 100.0,
+    "omop_fk_orphans": 0,
+    "omop_dqd_total_checks": 37,
+    "omop_dqd_passed_checks": 31,
+    "omop_dqd_justified_checks": 6,
+    "omop_dqd_blocking_checks": 0,
+    "omop_dqd_raw_pass_rate_pct": 83.78,
+    "omop_dqd_adjusted_pass_rate_pct": 100.0,
+    "ai_pandera_tables_total": 10,
+    "ai_pandera_tables_passed": 10,
+    "ai_direct_identifier_leaks": 0
+  },
+  "recovery": {
+    "clinical_truth_total": 7011,
+    "clinical_recovered_total": 6969,
+    "clinical_quarantined_total": 42,
+    "overall_recovery_rate_pct": 99.4,
+    "overall_accounted_rate_pct": 100.0,
+    "dhis2_truth_count": 5280,
+    "dhis2_recovered_count": 5280,
+    "dhis2_recovery_rate_pct": 100.0,
+    "by_domain": [
+      {
+        "domain": "Patient",
+        "truth_count": 1000,
+        "recovered_count": 1000,
+        "quarantined_upstream": 0,
+        "quarantined_validation": 0,
+        "recovery_rate_pct": 100.0,
+        "accounted_rate_pct": 100.0
+      },
+      {
+        "domain": "Encounter",
+        "truth_count": 1302,
+        "recovered_count": 1302,
+        "quarantined_upstream": 0,
+        "quarantined_validation": 0,
+        "recovery_rate_pct": 100.0,
+        "accounted_rate_pct": 100.0
+      },
+      {
+        "domain": "Condition",
+        "truth_count": 1302,
+        "recovered_count": 1302,
+        "quarantined_upstream": 0,
+        "quarantined_validation": 0,
+        "recovery_rate_pct": 100.0,
+        "accounted_rate_pct": 100.0
+      },
+      {
+        "domain": "Observation",
+        "truth_count": 1800,
+        "recovered_count": 1758,
+        "quarantined_upstream": 42,
+        "quarantined_validation": 0,
+        "recovery_rate_pct": 97.67,
+        "accounted_rate_pct": 100.0
+      },
+      {
+        "domain": "MedicationRequest",
+        "truth_count": 1302,
+        "recovered_count": 1302,
+        "quarantined_upstream": 0,
+        "quarantined_validation": 0,
+        "recovery_rate_pct": 100.0,
+        "accounted_rate_pct": 100.0
+      },
+      {
+        "domain": "Immunization",
+        "truth_count": 305,
+        "recovered_count": 305,
+        "quarantined_upstream": 0,
+        "quarantined_validation": 0,
+        "recovery_rate_pct": 100.0,
+        "accounted_rate_pct": 100.0
+      }
+    ]
+  },
+  "rejections": {
+    "total_rejected": 42,
+    "by_layer": {
+      "raw_ingestion": 0,
+      "silver_cleaning": 0,
+      "canonical_model": 42,
+      "fhir_transform": 0,
+      "fhir_validation": 0
+    },
+    "by_cause": [
+      {
+        "layer": "canonical_model",
+        "entity_type": "observation",
+        "error_code": "VAL_ERR_PYDANTIC",
+        "normalized_cause": "Observation dépourvue de valeur numérique et textuelle (sentinelle nettoyée en NaN)",
+        "count": 42,
+        "share_pct": 100.0
+      }
+    ]
+  },
+  "terminology": {
+    "total_distinct_terms": 55,
+    "total_clinical_occurrences": 4801,
+    "threshold_rapidfuzz_pct": 85.0,
+    "overall_exact_rate_pct": 81.82,
+    "overall_mapping_rate_pct": 90.91,
+    "overall_omop_concept_zero_rate_pct": 0.0,
+    "by_domain": [
+      {
+        "domain": "Condition",
+        "total_terms": 25,
+        "total_occurrences": 1360,
+        "exact_count": 19,
+        "approximate_count": 3,
+        "manual_review_count": 3,
+        "validated_count": 19,
+        "to_review_count": 6,
+        "exact_rate_pct": 76.0,
+        "mapping_rate_pct": 88.0,
+        "omop_total_rows": 1302,
+        "omop_concept_zero_rows": 0,
+        "omop_concept_zero_rate_pct": 0.0
+      },
+      {
+        "domain": "Drug",
+        "total_terms": 17,
+        "total_occurrences": 1625,
+        "exact_count": 15,
+        "approximate_count": 1,
+        "manual_review_count": 1,
+        "validated_count": 15,
+        "to_review_count": 2,
+        "exact_rate_pct": 88.24,
+        "mapping_rate_pct": 94.12,
+        "omop_total_rows": 1607,
+        "omop_concept_zero_rows": 0,
+        "omop_concept_zero_rate_pct": 0.0
+      },
+      {
+        "domain": "Measurement",
+        "total_terms": 13,
+        "total_occurrences": 1816,
+        "exact_count": 11,
+        "approximate_count": 1,
+        "manual_review_count": 1,
+        "validated_count": 11,
+        "to_review_count": 2,
+        "exact_rate_pct": 84.62,
+        "mapping_rate_pct": 92.31,
+        "omop_total_rows": 1758,
+        "omop_concept_zero_rows": 0,
+        "omop_concept_zero_rate_pct": 0.0
+      }
+    ]
+  },
+  "patient_matching": {
+    "silver_input_records": 1015,
+    "mpi_master_patients": 1000,
+    "duplicates_consolidated": 15,
+    "threshold_match": 0.95,
+    "threshold_review": 0.7,
+    "ground_truth_duplicate_pairs": 15,
+    "detected_duplicate_pairs": 15,
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 514590,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "f1_score_pct": 100.0
+  }
+}

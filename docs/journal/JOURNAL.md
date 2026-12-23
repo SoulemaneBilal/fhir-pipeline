@@ -938,3 +938,31 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Tests automatisés (`GITHUB_ACTIONS=true CI=true TERM=xterm FORCE_COLOR=1 STRICT_E2E=1`)** : `tests/test_export_ai.py` **5 passed**, `tests/test_cli.py` **61 passed**, 18 tests CLI `--help` **18 passed**.
   - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement** sur 189 fichiers.
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-23T12:10:00Z : Étape 18 - Rapport Consolidé Avant / Après Automatisé & Clôture des Validations `A_VALIDER.md`
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 18 (Génération automatique du rapport comparant qualité initiale et finale, taux de récupération, rejets par cause, mapping terminologique et performance Splink, régénérable en une commande depuis un dépôt propre)
+- **Objectifs visés** :
+  1. **Gouvernance `docs/journal/A_VALIDER.md`** : enregistrement formel de la validation humaine de Soulemane Bilal sur `VAL-004` (seuils Splink `0.95` / `0.70`), `VAL-005` (pseudonymisation HMAC-SHA256 sur périmètre synthétique), `VAL-010` (maintien prudent des correspondances sous seuil en statut à revoir / concept `0`) et `VAL-011` (profils FHIR nationaux Togo v0.1.0).
+  2. **Moteur d'amorçage automatique sur dépôt propre (`src/reporting/bootstrap.py`)** : détection des artefacts manquants (`missing_pipeline_artifacts`) et exécution autonome hors ligne des 18 étapes déterministes (`--seed 42`) lorsqu'on invoque `pipeline report before-after` sur un clone vierge (`data/` vide) ou avec `--from-clean`.
+  3. **Collecteur dynamique & rendu Markdown/JSON (`src/reporting/schemas.py`, `collector.py`, `renderer.py`, `__init__.py`)** : agrégation 100 % calculée par le code (0 métrique codée en dur) des 5 piliers exigés par `technique.md`, diagramme Mermaid de l'entonnoir Medallion et publication de `docs/reports/before_after_report.{md,json}`.
+  4. **Intégration CLI & CI (`src/cli.py`, `.github/workflows/ci.yml`)** : ajout de `pipeline report before-after` (`--workspace-dir`, `--output-dir`, `--auto-bootstrap/--no-auto-bootstrap`, `--from-clean`, `--patients`, `--seed`, `--dry-run`) et enchaînement dans le workflow GitHub Actions.
+- **Fichiers créés ou modifiés** :
+  - Mise à jour de `docs/journal/A_VALIDER.md`.
+  - Création de `src/reporting/schemas.py`, `bootstrap.py`, `collector.py`, `renderer.py`, `__init__.py`.
+  - Mise à jour de `src/cli.py` et `.github/workflows/ci.yml`.
+  - Publication de `docs/reports/before_after_report.md` et `docs/reports/before_after_report.json`.
+  - Création de `tests/test_before_after_report.py` et mise à jour de `tests/test_cli.py`.
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques consolidées (`N = 1 000` patients)** :
+  - **Qualité 6D Bronze -> Silver** : **99,21 % -> 99,45 % (+0,24 pt)**, 1 050/1 051 altérations détectées (**rappel 99,90 %**), **3 363 cellules réparées** par 10 règles déclaratives, Exactitude/Cohérence/Unicité/Validité/Actualité à **100,00 %** en Silver ; couches Gold à **100,00 %** FHIR R4 (7 830 ressources), **100,00 %** OMOP DQD ajusté (0 échec bloquant, 0 orphelin FK) et **10/10** contrats Pandera IA (`0` fuite d'identifiant direct).
+  - **Taux de récupération vs Vérité Terrain** : **99,40 %** clinique (`6 969 / 7 011`, **100,00 % réconcilié** avec les 42 mises en quarantaine) et **100,00 %** sur les agrégats DHIS2 (`5 280 / 5 280`, `INV-04`).
+  - **Rejets par cause** : **42** rejets au total (100 % en `canonical_model` sur `observation`, code `VAL_ERR_PYDANTIC` : observations TDR dépourvues de valeur numérique et textuelle après nettoyage des sentinelles en `NaN` ; 0 rejet en `raw`, `silver`, `fhir_transform`, `fhir_validation`).
+  - **Mapping terminologique** : **55** termes distincts (4 801 occurrences), **90,91 % mappés** (81,82 % exacts), **0,00 %** de `concept_id = 0` en OMOP CDM 5.4.
+  - **Rapprochement patients MPI Splink** : **1 015 -> 1 000** patients maîtres (`TP=15, FP=0, FN=0, TN=514 590`, **Précision = 100,00 %**, **Rappel = 100,00 %**, **F1 = 100,00 %**).
+  - **Régénération en une commande depuis un espace totalement vierge (`test_one_command_regeneration_from_clean_empty_workspace`)** : **PASS** (18 étapes amorcées automatiquement, code retour 0).
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
