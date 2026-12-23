@@ -4,7 +4,7 @@
 #   docker build -t fhir-ohdsi-dqd docker/ohdsi
 #   docker run --rm --network fhir-pipeline_net \
 #     -e POSTGRES_HOST=postgres -e POSTGRES_USER=pipeline_admin \
-#     -e POSTGRES_PASSWORD=pipeline_secure_password_dev -e OMOP_DB=omop_cdm \
+#     -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" -e OMOP_DB=omop_cdm \
 #     -v $(pwd)/docs/reports/omop_dqd:/output fhir-ohdsi-dqd
 
 suppressPackageStartupMessages({
@@ -18,7 +18,10 @@ pg_host <- Sys.getenv("POSTGRES_HOST", "localhost")
 pg_port <- as.integer(Sys.getenv("POSTGRES_PORT", "5432"))
 pg_db <- Sys.getenv("OMOP_DB", "omop_cdm")
 pg_user <- Sys.getenv("POSTGRES_USER", "pipeline_admin")
-pg_password <- Sys.getenv("POSTGRES_PASSWORD", "pipeline_secure_password_dev")
+pg_password <- Sys.getenv("POSTGRES_PASSWORD", "")
+if (!nzchar(pg_password)) {
+  stop("Variable d'environnement POSTGRES_PASSWORD obligatoire (aucun mot de passe par défaut).")
+}
 cdm_schema <- Sys.getenv("CDM_SCHEMA", "cdm54")
 vocab_schema <- Sys.getenv("VOCAB_SCHEMA", "vocab")
 results_schema <- Sys.getenv("RESULTS_SCHEMA", "results")

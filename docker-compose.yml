@@ -21,12 +21,12 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-pipeline_admin}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pipeline_secure_password_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD dans .env}
       POSTGRES_DB: ${HAPI_FHIR_DB:-hapi_fhir}
       POSTGRES_MULTIPLE_DATABASES: ${HAPI_FHIR_DB:-hapi_fhir},${OMOP_DB:-omop_cdm}
       OMOP_DB: ${OMOP_DB:-omop_cdm}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres/init-multi-db.sh:/docker-entrypoint-initdb.d/01-init-multi-db.sh:ro
@@ -49,7 +49,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${HAPI_FHIR_DB:-hapi_fhir}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-pipeline_admin}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-pipeline_secure_password_dev}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD dans .env}
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
       SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect
       SPRING_JPA_PROPERTIES_HIBERNATE_HBM2DDL_AUTO: update
@@ -57,7 +57,7 @@ services:
       hapi.fhir.server_address: ${HAPI_FHIR_BASE_URL:-http://localhost:8080/fhir}
       JAVA_TOOL_OPTIONS: -Xmx2g
     ports:
-      - "${HAPI_FHIR_PORT:-8080}:8080"
+      - "127.0.0.1:${HAPI_FHIR_PORT:-8080}:8080"
     depends_on:
       postgres:
         condition: service_healthy
@@ -80,7 +80,7 @@ services:
     environment:
       MONGO_INITDB_DATABASE: ${MONGODB_DB:-openhim}
     ports:
-      - "${MONGODB_PORT:-27017}:27017"
+      - "127.0.0.1:${MONGODB_PORT:-27017}:27017"
     volumes:
       - mongodb_data:/data/db
     healthcheck:

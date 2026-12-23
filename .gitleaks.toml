@@ -1,0 +1,23 @@
+# Configuration Gitleaks pour fhir-pipeline (Étape 19 : Sécurité et protection des données)
+title = "fhir-pipeline Secret Scanning Configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "database-url-embedded-password"
+description = "Mot de passe intégré dans une URI PostgreSQL ou MongoDB"
+regex = '''(?i)(?:postgres(?:ql)?|mongodb(?:\+srv)?)://[^:\s/]+:[^@\s/${]{6,}@'''
+tags = ["database", "credentials"]
+
+[allowlist]
+description = "Gabarits documentaires non secrets et fixtures de tests synthétiques"
+paths = [
+  '''^\.env\.example$''',
+  '''^tests/.*\.py$''',
+  '''^docs/journal/JOURNAL\.md$''',
+]
+regexes = [
+  '''CHANGE_ME_DEV_ONLY_[A-Z0-9_]+''',
+  '''dev_insecure_salt_replace_in_production_32bytes_min''',
+]
