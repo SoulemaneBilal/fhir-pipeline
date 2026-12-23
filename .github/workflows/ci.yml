@@ -46,7 +46,9 @@ jobs:
           uv run pipeline degradation apply --rate 0.15 --seed 42
           uv run pipeline raw ingest
           uv run pipeline bronze convert
+          uv run pipeline bronze profile --output docs/reports/profiling_bronze.md --format both
           uv run pipeline silver clean
+          uv run pipeline silver report --output docs/reports/profiling_silver.md --format both
           uv run pipeline matching run
           uv run pipeline canonical transform
           uv run pipeline terminology map
@@ -55,6 +57,9 @@ jobs:
           uv run pipeline omop init --target duckdb
           uv run pipeline omop transform --target duckdb
           uv run pipeline omop dqd --strict
+          uv run pipeline export-ai generate
+          uv run pipeline export-ai datasheet
+          uv run pipeline report before-after --no-auto-bootstrap
 
       - name: Run automated test suite (Pytest)
         env:
