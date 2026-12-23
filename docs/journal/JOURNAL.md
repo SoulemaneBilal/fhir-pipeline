@@ -966,3 +966,31 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Rapprochement patients MPI Splink** : **1 015 -> 1 000** patients maîtres (`TP=15, FP=0, FN=0, TN=514 590`, **Précision = 100,00 %**, **Rappel = 100,00 %**, **F1 = 100,00 %**).
   - **Régénération en une commande depuis un espace totalement vierge (`test_one_command_regeneration_from_clean_empty_workspace`)** : **PASS** (18 étapes amorcées automatiquement, code retour 0).
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-23T12:25:00Z : Étape 19 - Sécurité, Protection d'Accès HAPI, Journal d'Accès Chaîné SHA-256, Analyse de Secrets CI & Note de Conformité Loi 2019-014 / RGPD
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 19 (Aucun secret dans le dépôt, variables d'environnement, accès HAPI protégé, journal d'accès, note de conformité Loi togolaise n° 2019-014 & RGPD, analyse de secrets en CI sans alerte)
+- **Objectifs visés** :
+  1. **Durcissement des variables d'environnement et de l'infrastructure (`.env.example`, `docker-compose.yml`, `docker/ohdsi/run_achilles_dqd.R`, `.gitignore`)** : suppression des mots de passe de repli codés en dur (`${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD dans .env}`), liaison stricte sur `127.0.0.1` des ports hôtes `postgres`, `mongodb` et `hapi-fhir`, exclusion `/logs/*` dans `.gitignore` et gabarits explicites `CHANGE_ME_DEV_ONLY_*` refusés en `ENVIRONMENT=production` (`src/security/env_guard.py`).
+  2. **Accès HAPI FHIR protégé (`src/security/access_control.py`, `src/loading/`)** : contrôle d'accès Bearer (`HAPI_FHIR_AUTH_TOKEN`) et Basic sur `/fhir` (rejet **HTTP 401** sans identifiants, **HTTP 403** si jeton invalide, interdiction d'appel non authentifié en production).
+  3. **Journal d'accès structuré inviolable (`src/security/access_log.py`)** : journalisation NDJSON inspirée IHE ATNA dans `logs/access_audit.jsonl`, masquage automatique des paramètres nominatifs (`identifier`, `name`, etc. -> `[REDACTED]`), absence totale de jeton/mot de passe et chaînage cryptographique SHA-256 vérifiable via `pipeline security verify-access-log`.
+  4. **Double analyse de secrets en CI sans alerte (`src/security/secret_scanner.py`, `.gitleaks.toml`, `.github/workflows/ci.yml`)** : scanner statique Python autonome (`pipeline security scan-secrets --strict`) doublé de **Gitleaks v8.24.2** dans GitHub Actions.
+  5. **Note de conformité réglementaire (`docs/conformite_protection_donnees.md`)** : analyse détaillée face à la **Loi togolaise n° 2019-014** (rôle de l'**IPDCP**, régime d'autorisation préalable, transferts CEDEAO), la **Convention de Malabo** et le **RGPD** (Art. 5, 9, 25, 30, 32, 35, 89), avec avertissement explicite de relecture par un juriste et un DPO avant tout usage sur données réelles.
+- **Fichiers créés ou modifiés** :
+  - Mise à jour de `.gitignore`, `.env.example`, `docker-compose.yml`, `docker/ohdsi/run_achilles_dqd.R` ; création de `logs/.gitkeep` et `.gitleaks.toml`.
+  - Création de `src/security/schemas.py`, `secret_scanner.py`, `env_guard.py`, `access_log.py`, `access_control.py`, `__init__.py`.
+  - Mise à jour de `src/loading/schemas.py`, `fhir_loader.py`, `mock_openhie.py`.
+  - Mise à jour de `src/cli.py` (`pipeline security scan-secrets`, `check-env`, `verify-access-log`) et `.github/workflows/ci.yml`.
+  - Création de `docs/conformite_protection_donnees.md` et génération de `docs/reports/secret_scan_report.json`.
+  - Création de `tests/test_security.py` et mise à jour de `tests/test_cli.py`.
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **`uv run pipeline security scan-secrets --strict`** : **0 alerte** sur l'ensemble des fichiers suivis du dépôt (`passed = True`).
+  - **Gitleaks officiel (`gitleaks dir . --config .gitleaks.toml --exit-code 1`)** : **0 fuite détectée** (`no leaks found`, code retour 0).
+  - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_security.py`, `tests/test_docker_compose.py`, `tests/test_loading_openhie.py` et `tests/test_cli.py` -> **100 % passed**.
+  - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement**.
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
