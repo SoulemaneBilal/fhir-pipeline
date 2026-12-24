@@ -1,0 +1,45 @@
+# Licence des Données Synthétiques et de la Documentation / Synthetic Data and Documentation License
+
+Copyright (c) 2026 Soulemane Bilal & Équipe fhir-pipeline
+
+---
+
+## [FR] Régime de Licence des Données, Configurations et Documentations
+
+Conformément au principe de **licences distinctes entre le code logiciel et les données** (Étape 21 de la feuille de route) :
+
+1. **Code source logiciel (`src/`, `tests/`, `docker/`, `.github/`)** : distribué sous licence **Apache License, Version 2.0** (voir le fichier `LICENSE`).
+2. **Données synthétiques générées (`data/`), échantillons terminologiques synthétiques (`terminology/sample_vocabularies.parquet`, `terminology/conceptmaps/`, `terminology/valuesets/`), catalogues déclaratifs (`config/`) et documentations techniques (`docs/`, `README.md`)** : publiés sous licence **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+   - Texte intégral officiel : https://creativecommons.org/licenses/by/4.0/legalcode.fr
+   - Résumé explicatif : vous êtes libre de partager (copier, distribuer) et d'adapter (remixer, transformer, créer à partir du matériel) pour toute utilisation, y compris commerciale, selon la condition d'**Attribution (BY)** (créditer le projet `fhir-pipeline`, intégrer un lien vers la licence et indiquer si des modifications ont été effectuées).
+3. **Guide d'Implémentation FHIR Togo (`ig/`)** : les spécifications de conformité FHIR Shorthand (FSH) et les artefacts FHIR R4 compilés (`StructureDefinition`, `CodeSystem`, `ValueSet`) sont placés sous **Creative Commons Zero v1.0 Universal (CC0-1.0)** conformément aux recommandations HL7 International (`ig/sushi-config.yaml`).
+4. **Exclusion explicite des vocabulaires externes tiers (ADR D-09)** :
+   - Aucune base terminologique tierce soumise à licence propriétaire ou de redistribution restreinte (notamment SNOMED CT International, LOINC Regenstrief, CIM-10 OMS intégrale ou vocabulaires OHDSI Athena complets) n'est stockée ni redistribuée dans ce dépôt Git.
+   - Tout téléchargement effectué localement par l'utilisateur via `pipeline terminology fetch-athena` vers `data/terminology_cache/` (répertoire exclu de Git) demeure soumis aux conditions de licence propres à OHDSI Athena et aux éditeurs respectifs.
+
+### Déclaration Formelle sur le Caractère 100 % Synthétique des Données
+
+**100 % des enregistrements cliniques, démographiques, géographiques et agrégés produits ou inclus dans ce dépôt sont algorithmiquement synthétiques.**  
+**Aucune donnée réelle à caractère personnel ni aucun dossier médical d'un patient réel (au Togo ou ailleurs) n'a été collecté, traité, inclus ou dérivé dans ce projet.**  
+Toute ressemblance homonymique avec une personne physique existante ou ayant existé serait purement fortuite et résulterait exclusivement d'un tirage pseudo-aléatoire à graine fixe (`seed = 42`) sur des listes publiques de prénoms et patronymes ouest-africains.
+
+---
+
+## [EN] Data, Configuration, and Documentation Licensing Terms
+
+In accordance with the principle of **separate licenses for software code and data** (Roadmap Step 21):
+
+1. **Software Source Code (`src/`, `tests/`, `docker/`, `.github/`)**: licensed under the **Apache License, Version 2.0** (see the `LICENSE` file).
+2. **Generated Synthetic Datasets (`data/`), Minimal Synthetic Terminology Samples (`terminology/sample_vocabularies.parquet`, `terminology/conceptmaps/`, `terminology/valuesets/`), Declarative Rule Catalogs (`config/`), and Technical Documentation (`docs/`, `README.md`)**: licensed under the **Creative Commons Attribution 4.0 International License (CC BY 4.0)**.
+   - Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+   - Summary: you are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially, under the **Attribution (BY)** term (give appropriate credit to `fhir-pipeline`, provide a link to the license, and indicate if changes were made).
+3. **Togo FHIR Implementation Guide (`ig/`)**: FHIR Shorthand (FSH) conformance specifications and compiled FHIR R4 artifacts (`StructureDefinition`, `CodeSystem`, `ValueSet`) are dedicated to the public domain under **Creative Commons Zero v1.0 Universal (CC0-1.0)** in alignment with HL7 International conventions (`ig/sushi-config.yaml`).
+4. **Explicit Exclusion of Third-Party External Vocabularies (ADR D-09)**:
+   - No third-party terminology database subject to proprietary or restricted redistribution licenses (including SNOMED CT International, Regenstrief LOINC, full WHO ICD-10, or full OHDSI Athena vocabularies) is stored or redistributed in this Git repository.
+   - Any vocabulary archive downloaded locally by the user via `pipeline terminology fetch-athena` into `data/terminology_cache/` (git-ignored) remains strictly governed by OHDSI Athena and the respective terminology owners' license agreements.
+
+### Formal Synthetic Data Attestation
+
+**100% of clinical, demographic, facility, and aggregate records produced by or bundled with this repository are algorithmically synthetic.**  
+**No real personal health information (PHI/PII) and no real patient record (from Togo or any other jurisdiction) has ever been collected, processed, included, or derived in this project.**  
+Any coincidental similarity of names with real living or deceased individuals results solely from fixed-seed (`seed = 42`) pseudo-random sampling over common West African given names and surnames.
