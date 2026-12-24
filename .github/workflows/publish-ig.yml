@@ -1,0 +1,78 @@
+name: Publish Togo FHIR IG (GitHub Pages)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "ig/**"
+      - "src/ig/**"
+      - ".github/workflows/publish-ig.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-fhir-ig-togo"
+  cancel-in-progress: false
+
+env:
+  UV_PYTHON: "3.11"
+  NO_COLOR: "1"
+  TERM: "dumb"
+  COLUMNS: "120"
+
+jobs:
+  build-ig:
+    name: Build, Validate & Package Togo FHIR IG (SUSHI)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv and Python 3.11
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "latest"
+          enable-cache: true
+
+      - name: Provision Python 3.11 and sync locked dependencies
+        run: |
+          uv python install 3.11
+          uv sync --frozen --no-dev
+
+      - name: Compile FSH profiles with containerized SUSHI (ADR D-07)
+        run: uv run pipeline ig build --docker
+
+      - name: Validate compiled Togo FHIR R4 profiles
+        run: uv run pipeline ig validate
+
+      - name: Generate static Implementation Guide site (HTML + JSON artifacts)
+        run: |
+          uv run pipeline ig publish --output-dir ig/output
+          test -f ig/output/index.html
+          test -f ig/output/artifacts.html
+          test -f ig/output/.nojekyll
+          test -d ig/output/resources
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Togo FHIR IG static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ig/output
+
+  deploy-ig:
+    name: Deploy Togo FHIR IG to GitHub Pages
+    needs: build-ig
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -227,7 +227,8 @@ _INDEX_TEMPLATE = """<!DOCTYPE html>
   <section class="meta">
     <p><strong>URI Canonique :</strong> <code>{{ canonical }}</code></p>
     <p><strong>Éditeur :</strong> {{ publisher }}</p>
-    <p><strong>Statut :</strong> {{ status }} | <strong>Mode :</strong> Site statique hors-ligne généré depuis <code>fsh-generated/resources/</code></p>
+    <p><strong>Statut :</strong> {{ status }} | <strong>Licence IG :</strong> <code>{{ license }}</code> | <strong>Mode :</strong> Site statique généré depuis <code>fsh-generated/resources/</code></p>
+    <p><strong>Avis éthique :</strong> 100 % des exemples et jeux de données associés à ce Guide d'Implémentation sont algorithmiquement synthétiques (aucune donnée réelle de patient).</p>
   </section>
   <section>
     <h2>Synthèse des artefacts compilés</h2>
@@ -276,6 +277,7 @@ _ARTIFACTS_TEMPLATE = """<!DOCTYPE html>
         <th>Identifiant</th>
         <th>Titre / Nom</th>
         <th>URL Canonique</th>
+        <th>Définition JSON</th>
       </tr>
     </thead>
     <tbody>
@@ -285,6 +287,7 @@ _ARTIFACTS_TEMPLATE = """<!DOCTYPE html>
         <td><code>{{ item.id }}</code></td>
         <td>{{ item.title }}</td>
         <td><code>{{ item.url }}</code></td>
+        <td><a href="{{ item.json_href }}"><code>{{ item.filename }}</code></a></td>
       </tr>
       {% endfor %}
     </tbody>
@@ -342,12 +345,16 @@ def generate_offline_ig_site(
     valuesets_count = 0
 
     resources_dir = ig_path / "fsh-generated" / "resources"
+    published_resources_dir = target_output / "resources"
+    published_resources_dir.mkdir(parents=True, exist_ok=True)
     if resources_dir.exists():
         for json_file in sorted(resources_dir.glob("*.json")):
             try:
-                data = json.loads(json_file.read_text(encoding="utf-8"))
+                raw_json = json_file.read_text(encoding="utf-8")
+                data = json.loads(raw_json)
             except (OSError, json.JSONDecodeError):
                 continue
+            (published_resources_dir / json_file.name).write_text(raw_json, encoding="utf-8")
             res_type = str(data.get("resourceType", "Unknown"))
             if res_type == "StructureDefinition":
                 if data.get("type") == "Extension":
@@ -364,8 +371,32 @@ def generate_offline_ig_site(
                     "id": str(data.get("id", json_file.stem)),
                     "title": str(data.get("title") or data.get("name") or json_file.stem),
                     "url": str(data.get("url", "")),
+                    "filename": json_file.name,
+                    "json_href": f"resources/{json_file.name}",
                 }
             )
+
+    pkg_json = ig_path / "fsh-generated" / "package.json"
+    if pkg_json.exists():
+        (target_output / "package.json").write_text(
+            pkg_json.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+    else:
+        npm_manifest = {
+            "name": str(config.get("id", "togo.fhir.ig")),
+            "version": str(config.get("version", "1.0.0")),
+            "canonical": str(config.get("canonical", "http://interop-sante.gouv.tg/fhir")),
+            "fhirVersions": [str(config.get("fhirVersion", "4.0.1"))],
+            "type": "fhir.ig",
+            "title": str(config.get("title", "Guide d'Implémentation FHIR Togo")),
+            "license": str(config.get("license", "CC0-1.0")),
+            "author": publisher_name,
+        }
+        (target_output / "package.json").write_text(
+            json.dumps(npm_manifest, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    (target_output / ".nojekyll").write_text("", encoding="utf-8")
 
     env = Environment(autoescape=select_autoescape(["html"]))
     index_html = env.from_string(_INDEX_TEMPLATE).render(
@@ -376,6 +407,7 @@ def generate_offline_ig_site(
         canonical=str(config.get("canonical", "http://interop-sante.gouv.tg/fhir")),
         publisher=publisher_name,
         status=str(config.get("status", "active")),
+        license=str(config.get("license", "CC0-1.0")),
         total_artifacts=len(artifacts),
         profiles_count=profiles_count,
         extensions_count=extensions_count,
