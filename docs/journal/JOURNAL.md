@@ -994,3 +994,30 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Tests automatisés (`STRICT_E2E=1`)** : `tests/test_security.py`, `tests/test_docker_compose.py`, `tests/test_loading_openhie.py` et `tests/test_cli.py` -> **100 % passed**.
   - **Lint et formatage (`uv run ruff check . && uv run ruff format --check .`)** : **0 erreur, 0 avertissement**.
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-24T02:15:00Z : Étape 20 - Tests Unitaires par Règle, Propriétés Algébriques, E2E 100 Patients, Couverture Mesurée & CI GitHub Actions 3 Jobs
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 20 (Tests unitaires par règle, tests de propriétés idempotence/déterminisme, test de bout en bout sur 100 patients synthétiques, couverture de code mesurée et workflow CI complet lint + build IG + validation + pipeline E2E)
+- **Objectifs visés** :
+  1. **Tests unitaires par règle & tests de propriétés algébriques (`tests/test_rules_and_properties.py`)** : validation paramétrée unitaire des 10 règles déclaratives du catalogue Silver (`RULE-DATE-001` à `RULE-SENT-001`), de l'invariant biologique `INV-02` sur les profils FHIR Togo et des fonctions de généralisation IA (`VAL-005`), complétée par les tests de propriétés formelles de **déterminisme par graine** (`seed in {7, 42, 2026}`, UUID v5, HMAC-SHA256), d'**idempotence** (`T(T(x)) == T(x)` unitaire et double passage `CleaningEngine.clean_directory()` produisant `0` modification au second passage) et de **conservation** (`acceptés + quarantaine == entrée Silver` sur chaque entité canonique).
+  2. **Test de bout en bout sur 100 patients synthétiques (`tests/test_e2e_100_patients.py`)** : traversée intégrale de toutes les couches Medallion (`Truth -> Degraded -> Raw/Bronze -> Silver -> Splink MPI -> Canonical -> Terminology -> FHIR R4 -> Validation FHIR -> Export DHIS2 JSON/ADX -> OMOP CDM 5.4 -> DQD Kahn -> Exports IA Pandera -> Rapport Avant/Après -> Scan de secrets`) dans un espace temporaire vierge sur `N = 100` patients (`seed = 42`).
+  3. **Couverture de code mesurée et seuil bloquant (`pyproject.toml`, `docs/reports/test_coverage_report.md`)** : configuration `[tool.coverage.run]` (`source = ["src"]`, `branch = true`) et `[tool.coverage.report]` (`fail_under = 80.0`), mesure réelle sur les 129 modules de `src/` et publication du rapport détaillé par sous-package.
+  4. **Workflow CI GitHub Actions complet à 3 jobs parallèles (`.github/workflows/ci.yml`)** :
+     - `lint-and-security` : Ruff check + format, `docker compose config`, double scan de secrets (`pipeline security scan-secrets --strict` + Gitleaks v8.24.2) et test du garde-fou `check-env --env production`.
+     - `ig-build-and-validate` : build conteneurisé SUSHI (`pipeline ig build --docker`), validation des 9 profils FHIR Togo (`pipeline ig validate`) et publication statique (`pipeline ig publish`) avec archivage de l'artefact IG.
+     - `e2e-and-coverage` : exécution explicite de bout en bout du pipeline sur **100 patients synthétiques** (`pipeline report before-after --from-clean --patients 100 --seed 42` + export DHIS2 + tests E2E 100 patients), amorçage Medallion complet et exécution de toute la suite Pytest avec `--cov=src --cov-report=xml:coverage.xml`.
+- **Fichiers créés ou modifiés** :
+  - Mise à jour de `pyproject.toml`, `.gitignore` et `.github/workflows/ci.yml`.
+  - Création de `tests/test_rules_and_properties.py` (43 tests) et `tests/test_e2e_100_patients.py` (1 test E2E intégral multi-couches sur 100 patients).
+  - Création de `docs/reports/test_coverage_report.md`.
+  - Mise à jour append-only de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation et métriques mesurées** :
+  - **Build & validation IG conteneurisé** : `uv run pipeline ig build --docker && uv run pipeline ig validate && uv run pipeline ig publish` -> **37 artefacts JSON générés, 0 erreur, 0 avertissement, 9/9 profils CONFORMES**.
+  - **Nouveaux tests Étape 20 (`STRICT_E2E=1`)** : `tests/test_rules_and_properties.py` (**43/43 passed**) + `tests/test_e2e_100_patients.py` (**1/1 passed**).
+  - **Suite globale complète & couverture mesurée (`STRICT_E2E=1 uv run pytest --cov=src`)** : **1 493 passed, 1 skipped, 0 failed** sur 1 494 tests ; **89,69 %** de couverture d'instructions (`12 475 / 13 909` lignes), **73,25 %** de couverture de branches (`3 425 / 4 676`), soit **85,55 %** de couverture globale combinée (`branch = true`, seuil `fail_under = 80.0` respecté avec +5,55 points de marge).
+  - **Lint, formatage et scan de secrets** : `uv run ruff check . && uv run ruff format --check .` (**0 erreur**) et `uv run pipeline security scan-secrets --strict` (**0 alerte**).
+- **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
