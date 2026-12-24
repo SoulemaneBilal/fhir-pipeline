@@ -15,8 +15,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  quality-and-tests:
-    name: Code Quality, Test Suite & Infrastructure Validation
+  # ----------------------------------------------------------------------------
+  # Job 1 : Qualité du code, analyse de secrets (Python + Gitleaks) & Docker
+  # ----------------------------------------------------------------------------
+  lint-and-security:
+    name: Lint, Secret Scanning & Compose Config
     runs-on: ubuntu-latest
 
     steps:
@@ -46,7 +49,102 @@ jobs:
           curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" | tar -xz -C /tmp gitleaks
           /tmp/gitleaks dir . --config .gitleaks.toml --no-banner --redact --exit-code 1
 
-      - name: Bootstrap Medallion pipeline layers (E2E deterministic seed=42)
+      - name: Validate Docker Compose specification syntax
+        run: |
+          if [ -f .env.example ] && [ ! -f .env ]; then
+            cp .env.example .env
+          fi
+          docker compose config > /dev/null
+
+  # ----------------------------------------------------------------------------
+  # Job 2 : Compilation SUSHI conteneurisée, validation & publication de l'IG
+  # ----------------------------------------------------------------------------
+  ig-build-and-validate:
+    name: FHIR Togo IG Build (SUSHI Docker) & Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.11
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install dependencies from frozen lockfile
+        run: uv sync --frozen
+
+      - name: Build dedicated SUSHI Docker image (ADR D-07)
+        run: docker build -t fhir-sushi:latest docker/sushi
+
+      - name: Compile FSH profiles with SUSHI & validate IG artifacts
+        run: |
+          mkdir -p ~/.fhir
+          uv run pipeline ig build --docker
+          uv run pipeline ig validate
+          uv run pipeline ig publish
+
+      - name: Upload compiled FHIR Togo IG artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fhir-togo-ig-site
+          path: |
+            ig/fsh-generated/resources/
+            ig/output/
+
+  # ----------------------------------------------------------------------------
+  # Job 3 : Validation E2E sur 100 patients synthétiques & Suite complète + Couverture
+  # ----------------------------------------------------------------------------
+  e2e-and-coverage:
+    name: E2E 100 Patients, Full Test Suite & Code Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.11
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          python-version: "3.11"
+          enable-cache: true
+
+      - name: Install dependencies from frozen lockfile
+        run: uv sync --frozen
+
+      - name: Run E2E pipeline on 100 synthetic patients (Critère Étape 20)
+        env:
+          TERM: dumb
+          NO_COLOR: "1"
+          COLUMNS: "120"
+        run: |
+          uv run pipeline report before-after --workspace-dir /tmp/ci_e2e_100 --patients 100 --seed 42 --from-clean
+          uv run python -c "
+          import json, pandas as pd
+          from pathlib import Path
+          ws = Path('/tmp/ci_e2e_100')
+          rep = json.loads((ws / 'docs/reports/before_after_report.json').read_text(encoding='utf-8'))
+          assert len(pd.read_parquet(ws / 'data/truth/patients.parquet')) == 100
+          assert rep['patient_matching']['mpi_master_patients'] == 100
+          assert len(pd.read_parquet(ws / 'data/gold/ai/patient_features.parquet')) == 100
+          assert rep['quality']['fhir_valid_rate_pct'] == 100.0
+          assert rep['quality']['omop_dqd_blocking_checks'] == 0
+          assert rep['quality']['ai_pandera_tables_passed'] == 10
+          assert rep['quality']['ai_direct_identifier_leaks'] == 0
+          assert rep['recovery']['overall_accounted_rate_pct'] == 100.0
+          print('E2E 100 synthetic patients verified: 100% PASS')
+          "
+          rm -rf /tmp/ci_e2e_100
+
+      - name: Bootstrap reference Medallion layers (N=1000, seed=42)
+        env:
+          TERM: dumb
+          NO_COLOR: "1"
+          COLUMNS: "120"
         run: |
           uv run pipeline generation run --count 1000 --seed 42
           uv run pipeline generation dhis2-demo --offline --seed 42
@@ -68,16 +166,19 @@ jobs:
           uv run pipeline export-ai datasheet
           uv run pipeline report before-after --no-auto-bootstrap
 
-      - name: Run automated test suite (Pytest)
+      - name: Run full test suite with measured code coverage (Pytest + Cov)
         env:
+          STRICT_E2E: "1"
           TERM: dumb
           NO_COLOR: "1"
           COLUMNS: "120"
-        run: uv run pytest
+        run: uv run pytest --cov=src --cov-report=term-missing --cov-report=xml:coverage.xml
 
-      - name: Validate Docker Compose specification syntax
-        run: |
-          if [ -f .env.example ] && [ ! -f .env ]; then
-            cp .env.example .env
-          fi
-          docker compose config
+      - name: Upload coverage report and Before/After summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-coverage-and-reports
+          path: |
+            coverage.xml
+            docs/reports/before_after_report.md
+            docs/reports/before_after_report.json

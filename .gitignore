@@ -68,6 +68,7 @@ MANIFEST
 htmlcov/
 nosetests.xml
 coverage.xml
+coverage.json
 *.cover
 *.py,cover
 
