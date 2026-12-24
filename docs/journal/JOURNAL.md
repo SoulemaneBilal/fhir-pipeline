@@ -1021,3 +1021,27 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
   - **Suite globale complète & couverture mesurée (`STRICT_E2E=1 uv run pytest --cov=src`)** : **1 493 passed, 1 skipped, 0 failed** sur 1 494 tests ; **89,69 %** de couverture d'instructions (`12 475 / 13 909` lignes), **73,25 %** de couverture de branches (`3 425 / 4 676`), soit **85,55 %** de couverture globale combinée (`branch = true`, seuil `fail_under = 80.0` respecté avec +5,55 points de marge).
   - **Lint, formatage et scan de secrets** : `uv run ruff check . && uv run ruff format --check .` (**0 erreur**) et `uv run pipeline security scan-secrets --strict` (**0 alerte**).
 - **Statut de l'étape** : Implémentée, validée et prête pour relecture et commits atomiques.
+
+
+---
+
+## 2026-12-24T02:35:00Z : Étape 21 - Documentation Finale Bilingue (FR/EN), Règles de Mapping, Publication GitHub Pages de l'IG FHIR Togo & Licences Distinctes (Clôture de la Roadmap 0-21)
+
+- **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
+- **Étape de la Roadmap** : Étape 21 (README bilingue français d'abord avec schéma d'architecture, résultats chiffrés et guide de démarrage en une commande ; documentation des règles de mapping ; IG publiée via GitHub Pages ; licences distinctes pour le code et les données ; note sur le caractère 100 % synthétique des données)
+- **Objectifs visés** :
+  1. **Licences distinctes Code / Données & attestation données synthétiques (`LICENSE`, `LICENSE-DATA`)** : formalisation de la licence **Apache License 2.0** pour le code logiciel (cohérente avec `pyproject.toml`), de la licence **CC BY 4.0** pour les données synthétiques générées, configurations déclaratives et documentations (avec rappel **CC0-1.0** pour les profils FHIR `ig/` et exclusion explicite des vocabulaires externes Athena/SNOMED selon `ADR D-09`), assortie d'une déclaration bilingue FR/EN certifiant que 100 % des données sont algorithmiquement synthétiques.
+  2. **Publication du Guide d'Implémentation FHIR Togo via GitHub Pages (`src/ig/publisher.py`, `.github/workflows/publish-ig.yml`)** : enrichissement rétrocompatible du générateur statique (`ig/output/.nojekyll`, copie déterministe des 37 définitions JSON dans `ig/output/resources/`, `package.json`, liens directs JSON dans `artifacts.html` et mention éthique sur `index.html`) et création du workflow officiel GitHub Pages (`actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, `actions/deploy-pages@v4`).
+  3. **Documentation technique bilingue complète (`docs/fr/`, `docs/en/`)** : rédaction de `docs/fr/regles_mapping.md` & `docs/en/mapping_rules.md` (spécification exhaustive des 10 règles Silver, MPI Splink, modèle canonique Pydantic v2, alignement terminologique 3 niveaux, mapping vers les 9 profils FHIR R4 Togo + `MeasureReport`, ETL OMOP CDM 5.4 avec étanchéité `INV-04`, et pseudonymisation/généralisation IA `VAL-005`) ainsi que `docs/fr/guide_reproduction.md` & `docs/en/reproduction_guide.md`.
+  4. **Refonte bilingue intégrale de `README.md` (Français d'abord, Anglais ensuite)** : schéma d'architecture Mermaid complet, résultats chiffrés audités (`N = 1 000` patients, `seed = 42` + 1 494 tests à 85,55 % de couverture combinée / 89,69 % lignes), démarrage hors ligne en une commande (`uv sync --frozen && uv run pipeline report before-after --from-clean`), guide Docker OpenHIE/OMOP et catalogue vérifié des commandes CLI réelles.
+  5. **Vérification mécanique de reproductibilité (`tests/test_documentation_etape21.py`)** : tests automatisés vérifiant les licences, la structure bilingue et les métriques du `README.md`, la résolution effective dans Typer (`--help` code 0) de 100 % des commandes CLI citées dans la documentation, la complétude des tables de mapping et la publication GitHub Pages de l'IG.
+- **Fichiers créés ou modifiés** :
+  - Création de `LICENSE` et `LICENSE-DATA`.
+  - Mise à jour de `src/ig/publisher.py` et création de `.github/workflows/publish-ig.yml`.
+  - Création de `docs/fr/regles_mapping.md`, `docs/en/mapping_rules.md`, `docs/fr/guide_reproduction.md`, `docs/en/reproduction_guide.md` et suppression de `docs/fr/.gitkeep` et `docs/en/.gitkeep`.
+  - Refonte complète de `README.md`.
+  - Création de `tests/test_documentation_etape21.py` et mise à jour finale de `docs/journal/JOURNAL.md`.
+- **Résultats réels de validation** :
+  - `tests/test_documentation_etape21.py` (**5/5 passed** : 100 % des commandes CLI documentées validées contre l'arbre Typer réel, 37 artefacts JSON exportés pour GitHub Pages).
+  - `uv run ruff check . && uv run ruff format --check .` (**0 erreur**) et `uv run pipeline security scan-secrets --strict` (**0 alerte**).
+- **Statut global de la feuille de route (Étapes 0 à 21)** : **INTÉGRALEMENT TERMINÉE ET VALIDÉE**.
