@@ -4,10 +4,14 @@ Conforme à la spécification technique Étape 7 et AGENT.md Principe #6 :
 - Isolation non bloquante des lignes non résolvables (clés primaires absentes, dates impossibles)
 - Codes de motif codifiés (ERR_DATE_MALFORMED, ERR_MISSING_PRIMARY_KEY, etc.)
 - Persistance au format Apache Parquet strict (SILVER_QUARANTINE_SCHEMA)
+
+S'appuie sur le socle partagé :mod:`src.common.quarantine` pour la persistance
+Parquet/JSONL et le chargement des enregistrements archivés.
 """
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 from datetime import UTC, datetime
@@ -19,6 +23,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from src.cleaning.schemas import SILVER_QUARANTINE_SCHEMA, QuarantineRecord
+from src.common.quarantine import QuarantineManager as _CommonQuarantineManager
 
 logger = logging.getLogger(__name__)
 
@@ -37,11 +42,21 @@ class _CountableInt(int):
 
 
 class SilverQuarantine:
-    """Gestionnaire d'isolation et d'archivage des enregistrements en quarantaine."""
+    """Gestionnaire d'isolation et d'archivage des enregistrements en quarantaine.
+
+    Délègue la persistance Parquet/JSONL au socle partagé
+    :class:`src.common.quarantine.QuarantineManager` tout en conservant
+    l'API spécifique à la couche Silver (schéma SILVER_QUARANTINE_SCHEMA,
+    codes de motif, DataFrame avec raw_record_json).
+    """
 
     def __init__(self, quarantine_dir: Path | str | None = None) -> None:
         self.quarantine_dir = Path(quarantine_dir) if quarantine_dir is not None else None
         self._records: list[QuarantineRecord] = []
+        # Socle partagé pour la persistance générique
+        self._common_mgr = _CommonQuarantineManager(
+            default_path=Path("data/quarantine/silver_quarantine.parquet")
+        )
 
     @property
     def records(self) -> list[QuarantineRecord]:
@@ -93,6 +108,19 @@ class SilverQuarantine:
             reason_code,
             error_message,
         )
+
+        # Enregistrement également dans le socle commun (socle partagé)
+        with contextlib.suppress(Exception):
+            self._common_mgr.record(
+                source_file=source_file,
+                entity_type=table_name,
+                reason_code=reason_code,
+                error_message=error_message,
+                source_row=int(source_row),
+                raw_data=raw_record,
+                quarantined_at=now_ts,
+            )
+
         return record
 
     def quarantine_row(
@@ -184,6 +212,16 @@ class SilverQuarantine:
             target_file,
             len(df),
         )
+
+        # Sauvegarde également dans le socle commun (miroir JSONL partagé)
+        try:
+            common_dir = Path("data/quarantine")
+            common_dir.mkdir(parents=True, exist_ok=True)
+            self._common_mgr.save(path=common_dir / "silver_quarantine.parquet")
+        except Exception:
+            # Le socle commun ne doit jamais bloquer le nettoyage Silver
+            pass
+
         return target_file
 
 

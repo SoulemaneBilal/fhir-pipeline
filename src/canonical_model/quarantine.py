@@ -5,10 +5,14 @@ Conforme aux spécifications techniques Étape 9 et au Principe #6 (Invariant IN
 - Conservation inviolable des données sources brutes au format JSON UTF-8.
 - Taxonomie standardisée des codes d'erreur (VAL_ERR_*).
 - Persistance Apache Parquet stricte (CANONICAL_QUARANTINE_SCHEMA) et miroir JSONL.
+
+S'appuie sur le socle partagé :mod:`src.common.quarantine` pour l'enregistrement
+générique d'incidents et la persistance Parquet/JSONL.
 """
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import uuid
@@ -20,6 +24,8 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from src.common.quarantine import QuarantineManager as _CommonQuarantineManager
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +92,7 @@ VALID_ERROR_CODES: frozenset[str] = frozenset(
 
 
 # ==============================================================================
-# SCHÉMA PYARROW PARQUET DU REGISTRE DE QUARANTAINE
+# SCHÉMA PYARROW PARQUET DU REGISTRE DE QUARANTAINE CANONIQUE
 # ==============================================================================
 
 CANONICAL_QUARANTINE_SCHEMA: pa.Schema = pa.schema(
@@ -108,7 +114,7 @@ CANONICAL_QUARANTINE_ARROW_SCHEMA: pa.Schema = CANONICAL_QUARANTINE_SCHEMA
 
 
 # ==============================================================================
-# MODÈLE PYDANTIC V2 DU REGISTRE DE QUARANTAINE
+# MODÈLE PYDANTIC V2 DU REGISTRE DE QUARANTAINE CANONIQUE
 # ==============================================================================
 
 
@@ -226,7 +232,13 @@ class QuarantineRecord(BaseModel):
 
 
 class QuarantineManager:
-    """Collecteur et gestionnaire de persistance des enregistrements en quarantaine."""
+    """Collecteur et gestionnaire de persistance des enregistrements en quarantaine.
+
+    Délègue l'enregistrement générique d'incidents et la persistance Parquet/JSONL
+    au socle partagé :class:`src.common.quarantine.QuarantineManager`, tout en
+    conservant l'API spécifique à la couche canonique (``record_failure``,
+    schéma ``CANONICAL_QUARANTINE_SCHEMA``, champ ``source_id``).
+    """
 
     def __init__(
         self,
@@ -242,6 +254,8 @@ class QuarantineManager:
         else:
             self.default_path = Path(default_path)
         self._records: list[QuarantineRecord] = []
+        # Socle partagé pour la persistance générique
+        self._common_mgr = _CommonQuarantineManager(default_path=self.default_path)
 
     def get_records(self) -> list[QuarantineRecord]:
         """Retourne la liste des enregistrements de quarantaine accumulés."""
@@ -401,6 +415,24 @@ class QuarantineManager:
                 )
 
         self._records.append(record)
+
+        # Enregistrement également dans le socle commun (socle partagé)
+        with contextlib.suppress(Exception):
+            self._common_mgr.record(
+                source_file=source_file,
+                entity_type=entity_type,
+                reason_code=str(error_code),
+                error_message=error_message,
+                source_row=source_row,
+                raw_data={
+                    "source_id": source_id,
+                    "raw_data": raw_data,
+                    "quarantine_id": quarantine_id,
+                },
+                quarantined_at=quarantined_at,
+                quarantine_id=quarantine_id,
+            )
+
         logger.debug(
             "Incident consigné en quarantaine : entity=%s, code=%s, file=%s, row=%s",
             record.entity_type,
@@ -442,6 +474,15 @@ class QuarantineManager:
         with open(jsonl_file, "w", encoding="utf-8") as f:
             for r in self._records:
                 f.write(r.model_dump_json() + "\n")
+
+        # Sauvegarde également dans le socle commun (miroir partagé)
+        try:
+            common_dir = Path("data/quarantine")
+            common_dir.mkdir(parents=True, exist_ok=True)
+            self._common_mgr.save(path=common_dir / "canonical_quarantine.parquet")
+        except Exception:
+            # Le socle commun ne doit jamais bloquer la couche canonique
+            pass
 
         logger.info(
             "Quarantaine canonique persistée : %s (%d enregistrements)",

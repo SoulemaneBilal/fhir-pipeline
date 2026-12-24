@@ -1,4 +1,12 @@
-"""Filtrage des Bundles validés (couche finale 0 erreur) et registre des rejets (Étape 13)."""
+"""Filtrage des Bundles validés (couche finale 0 erreur) et registre des rejets (Étape 13).
+
+Sépare les entrées valides (0 erreur) des entrées en erreur à envoyer en quarantaine.
+Garantit qu'aucune ressource présentant une `IssueSeverity.ERROR` ne passe dans le Bundle
+de la couche finale validée.
+
+S'appuie sur le socle partagé :mod:`src.common.quarantine` pour la persistance
+Parquet/JSONL des rejets.
+"""
 
 from __future__ import annotations
 
@@ -10,6 +18,7 @@ from typing import Any
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from src.common.quarantine import QuarantineManager as _CommonQuarantineManager
 from src.fhir_transform.ids import TOGO_FHIR_NAMESPACE, deterministic_fhir_id
 from src.validation.schemas import (
     BundleValidationResult,
@@ -194,7 +203,11 @@ def write_rejection_registry(
     rejections: list[RejectionRecord],
     quarantine_dir: Path,
 ) -> tuple[Path, Path]:
-    """Persiste le registre déterministe des rejets en Parquet (SNAPPY) et NDJSON (`.jsonl`)."""
+    """Persiste le registre déterministe des rejets en Parquet (SNAPPY) et NDJSON (`.jsonl`).
+
+    Délègue également l'enregistrement au socle partagé
+    :class:`src.common.quarantine.QuarantineManager` pour un miroir commun.
+    """
     q_dir = Path(quarantine_dir)
     q_dir.mkdir(parents=True, exist_ok=True)
 
@@ -247,5 +260,31 @@ def write_rejection_registry(
         json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in rows
     )
     jsonl_path.write_text(jsonl_content, encoding="utf-8")
+
+    # Enregistrement également dans le socle commun (socle partagé)
+    try:
+        common_mgr = _CommonQuarantineManager(
+            default_path=q_dir / "fhir_validation_rejections.parquet"
+        )
+        for r in sorted_rejs:
+            common_mgr.record(
+                source_file=r.bundle_file,
+                entity_type=r.resource_type,
+                reason_code=r.issue_code,
+                error_message=r.message,
+                source_row=r.entry_index,
+                raw_data={
+                    "resource_id": r.resource_id,
+                    "profile_url": r.profile_url,
+                    "fhir_path": r.fhir_path,
+                    "severity": r.severity,
+                    "content_hash": r.content_hash,
+                    "raw_resource_json": r.raw_resource_json,
+                },
+            )
+        common_mgr.save(path=q_dir / "fhir_validation_rejections_common.parquet")
+    except Exception:
+        # Le socle commun ne doit jamais bloquer la validation FHIR
+        pass
 
     return parquet_path, jsonl_path

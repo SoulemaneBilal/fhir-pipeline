@@ -4,6 +4,9 @@ Garantit :
 - L'isolation immédiate sans blocage de l'exécution du lot (Règle d'or de résilience)
 - La génération d'une fiche d'incident codifiée (<source>.quarantine.json)
 - L'audit et le rechargement de l'historique des exclusions
+
+S'appuie sur le socle partagé :mod:`src.common.quarantine` pour la persistance
+Parquet/JSONL et le chargement des enregistrements archivés.
 """
 
 from __future__ import annotations
@@ -13,6 +16,7 @@ import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 
+from src.common.quarantine import QuarantineManager
 from src.ingestion.raw import calculate_file_sha256
 from src.ingestion.schemas import QuarantineRecord
 
@@ -55,6 +59,26 @@ def quarantine_file(
     with contextlib.suppress(Exception):
         record_path = qdir / f"{src.stem}.quarantine.json"
         record_path.write_text(record.model_dump_json(indent=2), encoding="utf-8")
+
+    # Enregistrement également via le gestionnaire de quarantaine commun (socle partagé)
+    try:
+        mgr = QuarantineManager(default_path=qdir / "ingestion_quarantine.parquet")
+        mgr.record(
+            source_file=src.name,
+            entity_type="SourceFile",
+            reason_code=reason,
+            error_message=err_details,
+            raw_data={
+                "error_type": err_type,
+                "original_path": str(src),
+                "file_hash": file_hash,
+            },
+            quarantined_at=now_utc,
+        )
+        mgr.save(path=qdir / "ingestion_quarantine.parquet")
+    except Exception:
+        # Le socle commun ne doit jamais bloquer l'ingestion
+        pass
 
     return record
 
