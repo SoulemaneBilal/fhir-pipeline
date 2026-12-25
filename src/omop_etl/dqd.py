@@ -1,5 +1,11 @@
 """Moteur Data Quality Dashboard (cadre de Kahn) pour OMOP CDM 5.4 (Étape 16).
 
+🔒 **SOURCE DE VÉRITÉ** : Le conteneur R OHDSI officiel
+(`docker/ohdsi/run_achilles_dqd.R`, moteur `ohdsi_r`) constitue la source de vérité de
+référence pour l'audit qualité OMOP CDM 5.4 (voir
+`docs/architecture_source_of_truth.md`). Le moteur Python `duckdb_kahn` est un **fast check** destiné à la CI et à l'exécution hors-ligne ; il doit rester cohérent avec le
+moteur R OHDSI.
+
 Implémente 37 contrôles SQL répartis dans les 3 catégories du cadre de Kahn
 (Conformance, Completeness, Plausibility) x 2 contextes (Verification, Validation),
 applique le registre déclaratif des exceptions justifiées (`config/omop_dqd_rules.yaml`),

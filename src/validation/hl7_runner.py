@@ -1,5 +1,11 @@
 """Pilote du validateur officiel HL7 FHIR Java en sous-processus et moteur local IG Togo.
 
+🔒 **SOURCE DE VÉRITÉ** : Le validateur officiel HL7 Java (`validator_cli.jar`, mode `hl7_java`)
+constitue la source de vérité de référence pour la conformité FHIR R4 (voir
+`docs/architecture_source_of_truth.md`). Le mode `togo_ig_local` (implémentation Python
+via `fhir.resources.R4B`) est un **fast check** destiné à la CI et à l'exécution
+hors-ligne ; il doit rester cohérent avec le JAR officiel.
+
 Supporte deux modes transparents :
 1. `hl7_java` : appelle `java -jar bin/validator_cli.jar` avec `-version 4.0.1`, `-ig` (profils Togo)
    et `-tx n/a` (hors-ligne), puis parse l'`OperationOutcome` JSON officiel.

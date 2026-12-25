@@ -1,5 +1,11 @@
 """Moteur de caractérisation descriptive Achilles pour OMOP CDM 5.4 (Étape 16).
 
+🔒 **SOURCE DE VÉRITÉ** : Le conteneur R OHDSI officiel
+(`docker/ohdsi/run_achilles_dqd.R`) constitue la source de vérité de référence pour la
+caractérisation Achilles OMOP CDM 5.4 (voir `docs/architecture_source_of_truth.md`).
+Cette implémentation Python en SQL DuckDB est un **fast check** destiné à la CI et à
+l'exécution hors-ligne ; elle doit rester cohérente avec le moteur R OHDSI.
+
 Implémente les 21 analyses OHDSI Achilles fondamentales en SQL directement sur
 DuckDB, persiste les tables normalisées `results.achilles_analysis`,
 `results.achilles_results` et `results.achilles_results_dist` de manière
