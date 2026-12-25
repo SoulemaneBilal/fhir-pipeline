@@ -169,5 +169,11 @@ ehthumbs.db
 *.swp
 *.swo
 *~
-AGENT.md
-correction.md
+
+# ------------------------------------------------------------------------------
+# 9. Fichiers de travail interne (développement) - déplacés vers docs/archive/
+#    et retirés du suivi Git pour garder la racine propre
+# ------------------------------------------------------------------------------
+docs/archive/correction.md
+docs/archive/definition_projet.md
+docs/archive/AGENT.md
