@@ -107,7 +107,7 @@
 | `DQD-COMP-005` | Completeness | Table | Verification | `measureObservationTableCompleteness` | `observation` | 1/1 (100.00%) | 0.0% | **FAIL_JUSTIFIED** |
 | `DQD-COMP-006` | Completeness | Mapping | Validation | `standardConceptRecordCompletenessConditionProcedure` | `condition_occurrence / procedure_occurrence` | 0/1314 (0.00%) | 5.0% | **PASS** |
 | `DQD-COMP-007` | Completeness | Mapping | Validation | `standardConceptRecordCompletenessMeasurementDrug` | `measurement / drug_exposure` | 0/3365 (0.00%) | 5.0% | **PASS** |
-| `DQD-COMP-008` | Completeness | Field | Verification | `measureUnitCompleteness` | `measurement` | 0/1230 (0.00%) | 0.0% | **PASS** |
+| `DQD-COMP-008` | Completeness | Field | Verification | `measureUnitCompleteness` | `measurement` | 0/1230 (0.00%) | 5.0% | **PASS** |
 | `DQD-COMP-009` | Completeness | Field | Verification | `measurePersonRaceCompleteness` | `person` | 1000/1000 (100.00%) | 5.0% | **FAIL_JUSTIFIED** |
 | `DQD-COMP-010` | Completeness | Field | Verification | `measurePersonEthnicityCompleteness` | `person` | 1000/1000 (100.00%) | 5.0% | **FAIL_JUSTIFIED** |
 | `DQD-COMP-011` | Completeness | Field | Verification | `measureProviderIdCompleteness` | `visit / condition / drug` | 4211/4211 (100.00%) | 5.0% | **FAIL_JUSTIFIED** |

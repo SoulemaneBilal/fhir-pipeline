@@ -1,7 +1,7 @@
 # Rapport de Diagnostic et Profilage Qualité Silver
 
-> **Identifiant du rapport** : `rep-20261107-115654`  
-> **Date de génération** : `2026-11-07T11:56:54.979935+00:00`  
+> **Identifiant du rapport** : `rep-20261225-131028`  
+> **Date de génération** : `2026-12-25T13:10:28.813987+00:00`  
 > **Statut du pipeline** : Couche Silver Parquet (`data/silver/`)  
 > **Score global de santé qualité** : **99.2%** 🟢 **EXCELLENT**
 

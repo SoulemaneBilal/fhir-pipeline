@@ -1,7 +1,7 @@
 # Rapport de Diagnostic Initial et Profilage Qualité Bronze (Rapport Avant)
 
-> **Identifiant du rapport** : `rep-20261107-115645`  
-> **Date de génération** : `2026-11-07T11:56:45.919600+00:00`  
+> **Identifiant du rapport** : `rep-20261225-131017`  
+> **Date de génération** : `2026-12-25T13:10:17.465714+00:00`  
 > **Statut du pipeline** : Couche Bronze Parquet (`data/bronze/` ou `data/degraded/`)  
 > **Score global de santé qualité** : **99.3%** 🟢 **EXCELLENT**
 

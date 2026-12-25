@@ -155,7 +155,7 @@ def map_organizations(
                     ]
                 }
             ],
-            "name": f"Direction Régionale de la Santé — {reg_name}",
+            "name": f"Direction Régionale de la Santé {reg_name}",
             "partOf": {"reference": mshp_ref},
             "address": [{"state": reg_code, "country": "TG"}],
         }
@@ -203,7 +203,7 @@ def map_organizations(
                     ]
                 }
             ],
-            "name": f"District Sanitaire — {dist_name}",
+            "name": f"District Sanitaire {dist_name}",
             "partOf": {"reference": parent_ref},
             "address": [{"district": dist_code, "state": reg_code, "country": "TG"}],
             "extension": [

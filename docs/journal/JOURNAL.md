@@ -725,7 +725,7 @@ Le bilan technique exhaustif des Étapes 0 à 10 démontre une maturité logicie
 
 ---
 
-## 2026-12-15T23:05:00Z — Étape 12 : Mapping vers FHIR R4, UUID v5, Observations Composées, MeasureReport et Bundles Transactionnels
+## 2026-12-15T23:05:00Z Étape 12 : Mapping vers FHIR R4, UUID v5, Observations Composées, MeasureReport et Bundles Transactionnels
 
 - **Auteurs / Rôles** : Agent d'Ingénierie (`Antigravity`)
 - **Étape de la Roadmap** : Étape 12 (Mapping déclaratif du modèle canonique vers HL7 FHIR R4 4.0.1)

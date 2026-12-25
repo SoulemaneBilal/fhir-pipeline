@@ -1,6 +1,6 @@
 # Rapport Consolidé Avant / Après : Pipeline d'Interopérabilité Santé Togo (Étape 18)
 
-> **Date de génération** : `2026-12-23T12:12:50Z`  
+> **Date de génération** : `2026-12-25T13:11:56Z`  
 > **Amorçage depuis dépôt propre** : `NON (couches Medallion existantes auditées)`  
 > **Commande unique de régénération** : `uv run pipeline report before-after --from-clean`
 

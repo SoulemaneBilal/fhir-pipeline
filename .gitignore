@@ -52,7 +52,6 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-
 # ------------------------------------------------------------------------------
 # 4. Outils de test, linters et couverture de code
 # ------------------------------------------------------------------------------
@@ -171,3 +170,4 @@ ehthumbs.db
 *.swo
 *~
 AGENT.md
+correction.md

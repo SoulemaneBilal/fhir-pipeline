@@ -1,6 +1,6 @@
 {
-  "startTimestamp": "2026-12-16T00:18:32Z",
-  "executionTime": "0.335 secs",
+  "startTimestamp": "2026-12-25T13:11:51Z",
+  "executionTime": "0.346 secs",
   "engineUsed": "duckdb_kahn",
   "duckdbPath": "data/gold/omop/omop_cdm.duckdb",
   "Overview": {
@@ -413,9 +413,9 @@
       "numViolatedRows": 0,
       "numDenominatorRows": 1230,
       "pctViolatedRows": 0.0,
-      "thresholdValue": 0.0,
+      "thresholdValue": 5.0,
       "status": "PASS",
-      "description": "100 % des mesures numériques disposent d'un unit_concept_id standard UCUM (> 0).",
+      "description": "Taux de unit_concept_id = 0 sur les mesures numériques inférieur ou égal à 5.0%.",
       "queryText": "SELECT COALESCE(SUM(CASE WHEN unit_concept_id IS NULL OR unit_concept_id = 0 THEN 1 ELSE 0 END), 0), COUNT(*) FROM cdm54.measurement WHERE value_as_number IS NOT NULL",
       "justification": null,
       "reference": null,

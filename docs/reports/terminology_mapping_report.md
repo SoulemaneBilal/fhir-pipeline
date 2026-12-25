@@ -2,18 +2,16 @@
 
 - **Date de génération** : `2026-11-08T00:00:00Z`
 - **Seuil de similarité RapidFuzz appliqué** : `85.0%`
-- **Termes cliniques distincts analysés** : `55`
-- **Occurrences totales dans le Lakehouse** : `4,801`
-- **Taux global de mapping (Exact + Approché)** : **`90.91%`**
-- **Taux global d'alignement Exact (Niveau 1 validé)** : **`81.82%`**
+- **Termes cliniques distincts analysés** : `25`
+- **Occurrences totales dans le Lakehouse** : `1,360`
+- **Taux global de mapping (Exact + Approché)** : **`88.00%`**
+- **Taux global d'alignement Exact (Niveau 1 validé)** : **`76.00%`**
 
 ## 1. Synthèse des Taux de Mapping par Domaine OMOP
 
 | Domaine OMOP | Termes | Occurrences | Niveau 1 (Exact) | Niveau 2 (RapidFuzz) | Niveau 3 (Revue) | Taux Mappé (%) | Validés | À revoir |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Condition** | 25 | 1,360 | 19 (76.0%) | 3 | 3 | **88.0%** | 19 | 6 |
-| **Drug** | 17 | 1,625 | 15 (88.2%) | 1 | 1 | **94.1%** | 15 | 2 |
-| **Measurement** | 13 | 1,816 | 11 (84.6%) | 1 | 1 | **92.3%** | 11 | 2 |
 
 ## 2. Échantillon Audité de Correspondances Terminologiques (20 Enregistrements)
 
@@ -47,5 +45,3 @@
 | Condition | Syndrome mystérieux idiopathique X99 | `MANUAL_REVIEW` | 45.0% | `None` | `62315008` (Diarrhée) | Score RapidFuzz (45.0%) inférieur au seuil (85.0%) aucune promotion automatique autorisée |
 | Condition | Douleur atypique non classée | `MANUAL_REVIEW` | 46.4% | `None` | `O80` (Accouchement unique spontané) | Score RapidFuzz (46.4%) inférieur au seuil (85.0%) aucune promotion automatique autorisée |
 | Condition | Affection cosmique indéterminée ZZZ | `MANUAL_REVIEW` | 61.6% | `None` | `86406008` (Infection à VIH) | Score RapidFuzz (61.6%) inférieur au seuil (85.0%) aucune promotion automatique autorisée |
-| Drug | Élixir alchimique expérimental 404 | `MANUAL_REVIEW` | 48.9% | `None` | `C09AA02` (Énalapril) | Score RapidFuzz (48.9%) inférieur au seuil (85.0%) aucune promotion automatique autorisée |
-| Measurement | Dosage quantique subatomique inconnu | `MANUAL_REVIEW` | 47.8% | `None` | `25836-8` (Charge virale plasmatique VIH-1) | Score RapidFuzz (47.8%) inférieur au seuil (85.0%) aucune promotion automatique autorisée |
