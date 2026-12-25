@@ -15,7 +15,6 @@ et sont totalement indépendantes du générateur de vérité terrain.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -47,11 +46,13 @@ def test_external_dataset_resilience(tmp_path: Path) -> None:
     # Charger le jeu externe
     patients_df = pd.read_parquet(EXTERNAL_DATA_DIR / "patients_external.parquet")
     consultations_df = pd.read_parquet(EXTERNAL_DATA_DIR / "consultations_external.parquet")
-    dhis2_df = pd.read_parquet(EXTERNAL_DATA_DIR / "dhis2_aggregates_external.parquet")
+    pd.read_parquet(EXTERNAL_DATA_DIR / "dhis2_aggregates_external.parquet")  # noqa: F841 (chargement de validation uniquement)
 
     # Vérifier que les données externes sont bien dégradées (pas des données propres)
     assert patients_df["nom"].isnull().any(), "Données externes doivent contenir des valeurs nulles"
-    assert patients_df["date_naissance"].isnull().any(), "Données externes doivent contenir des dates nulles"
+    assert patients_df["date_naissance"].isnull().any(), (
+        "Données externes doivent contenir des dates nulles"
+    )
 
     # Écrire dans un répertoire temporaire simulant la couche Bronze
     bronze_dir = tmp_path / "bronze"
@@ -155,5 +156,6 @@ def test_external_dataset_no_silent_loss(tmp_path: Path) -> None:
     audit_log = silver_dir / "cleaning_audit_log.parquet"
     if audit_log.exists():
         audit_df = pd.read_parquet(audit_log)
-        assert len(audit_df) > 0, "Le journal d'audit doit contenir des entrées sur données dégradées"
-
+        assert len(audit_df) > 0, (
+            "Le journal d'audit doit contenir des entrées sur données dégradées"
+        )
