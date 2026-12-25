@@ -32,12 +32,12 @@ IG_RESOURCES_AVAILABLE = IG_RESOURCES_DIR.exists() and any(
 )
 OMOP_DDL_AVAILABLE = OMOP_DDL_PATH.exists()
 OMOP_VOCAB_AVAILABLE = OMOP_VOCAB_DIR.exists() or OMOP_VOCAB_SAMPLE.exists()
-FHIR_VALIDATED_AVAILABLE = FHIR_VALIDATED_DIR.exists() and any(
-    FHIR_VALIDATED_DIR.glob("*.json")
-)
+FHIR_VALIDATED_AVAILABLE = FHIR_VALIDATED_DIR.exists() and any(FHIR_VALIDATED_DIR.glob("*.json"))
 
 
-def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config, items: list[pytest.Item]) -> None:
+def pytest_collection_modifyitems(
+    session: pytest.Session, config: pytest.Config, items: list[pytest.Item]
+) -> None:
     """Marque comme 'skip' les tests qui requièrent des ressources absentes.
 
     Cela évite les échecs de collecte quand les fichiers générés par SUSHI,
@@ -51,18 +51,25 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
 
     for item in items:
         # Tests IG/FSH : nécessitent des StructureDefinitions compilées
-        if "test_ig_profiles" in item.nodeid or "test_ig_adversarial" in item.nodeid or "test_ig_builder" in item.nodeid or "test_ig_validator" in item.nodeid:
-            if not IG_RESOURCES_AVAILABLE:
-                item.add_marker(skip_ig)
+        if (
+            "test_ig_profiles" in item.nodeid
+            or "test_ig_adversarial" in item.nodeid
+            or "test_ig_builder" in item.nodeid
+            or "test_ig_validator" in item.nodeid
+        ) and not IG_RESOURCES_AVAILABLE:
+            item.add_marker(skip_ig)
 
         # Tests OMOP DDL : nécessitent le fichier SQL
-        if "test_omop_etl" in item.nodeid:
-            if not OMOP_DDL_AVAILABLE:
-                item.add_marker(skip_omop_ddl)
-            if not OMOP_VOCAB_AVAILABLE:
-                item.add_marker(skip_omop_vocab)
+        if "test_omop_etl" in item.nodeid and not OMOP_DDL_AVAILABLE:
+            item.add_marker(skip_omop_ddl)
+        if "test_omop_etl" in item.nodeid and not OMOP_VOCAB_AVAILABLE:
+            item.add_marker(skip_omop_vocab)
 
         # Tests FHIR validés : nécessitent les Bundles validés
-        if "test_cli_fhir" in item.nodeid or "test_cli_validation" in item.nodeid or "test_fhir_transform" in item.nodeid or "test_loading_openhie" in item.nodeid:
-            if not FHIR_VALIDATED_AVAILABLE:
-                item.add_marker(skip_fhir_validated)
+        if (
+            "test_cli_fhir" in item.nodeid
+            or "test_cli_validation" in item.nodeid
+            or "test_fhir_transform" in item.nodeid
+            or "test_loading_openhie" in item.nodeid
+        ) and not FHIR_VALIDATED_AVAILABLE:
+            item.add_marker(skip_fhir_validated)
