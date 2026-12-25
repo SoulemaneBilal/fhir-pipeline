@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from src.canonical_model.models import CanonicalEncounter
+from src.canonical_model.encounter import CanonicalEncounter
 from src.canonical_model.transformers.base import BaseTransformer
 
 if TYPE_CHECKING:

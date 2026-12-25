@@ -4,11 +4,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from src.canonical_model.models import (
-    CanonicalCondition,
-    CanonicalMedication,
-    CanonicalObservation,
-)
+from src.canonical_model.condition import CanonicalCondition
+from src.canonical_model.medication import CanonicalMedication
+from src.canonical_model.observation import CanonicalObservation
 from src.canonical_model.transformers.base import BaseTransformer
 
 if TYPE_CHECKING:

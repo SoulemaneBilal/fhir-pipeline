@@ -4,36 +4,55 @@ Définit les entités pivot (Patient, Facility, Encounter, Condition, etc.)
 isolant la logique métier des schémas d'entrée (Silver) et de sortie (FHIR, OMOP).
 Fournit une double exportation bilingue (Anglais canonique / Français métier)
 et le moteur de quarantaine résilient (QuarantineManager, QuarantineRecord).
+
+Les entités sont désormais définies dans des fichiers dédiés par domaine clinique
+dans le package ``src.canonical_model``.
 """
 
-from src.canonical_model.base import CanonicalBaseModel
-from src.canonical_model.models import (
+from src.canonical_model.aggregate import (
     CanonicalAggregateIndicator,
-    CanonicalCondition,
-    CanonicalEncounter,
-    CanonicalFacility,
-    CanonicalImmunization,
-    CanonicalMedication,
-    CanonicalObservation,
-    CanonicalPatient,
-    CanonicalPregnancy,
-    Consultation,
-    Diagnostic,
-    Examen,
-    Grossesse,
     IndicateurAgrege,
     IndicateurAgrégé,
+)
+from src.canonical_model.base import CanonicalBaseModel
+from src.canonical_model.condition import (
+    CanonicalCondition,
+    Diagnostic,
+)
+from src.canonical_model.encounter import (
+    CanonicalEncounter,
+    Consultation,
+)
+from src.canonical_model.facility import (
+    CanonicalFacility,
+    Structure,
+)
+from src.canonical_model.immunization import (
+    CanonicalImmunization,
+    Vaccination,
+)
+from src.canonical_model.medication import (
+    CanonicalMedication,
     Medicament,
     Médicament,
+)
+from src.canonical_model.observation import (
+    CanonicalObservation,
+    Examen,
     Observation,
+)
+from src.canonical_model.patient import (
+    CanonicalPatient,
     Patient,
-    Structure,
-    Vaccination,
 )
 from src.canonical_model.pipeline import (
     CanonicalPipeline,
     PipelineResult,
     run_canonical_pipeline,
+)
+from src.canonical_model.pregnancy import (
+    CanonicalPregnancy,
+    Grossesse,
 )
 from src.canonical_model.quarantine import (
     CANONICAL_QUARANTINE_ARROW_SCHEMA,

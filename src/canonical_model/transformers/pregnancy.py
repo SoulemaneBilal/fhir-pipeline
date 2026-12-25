@@ -6,7 +6,7 @@ import logging
 import uuid
 from typing import TYPE_CHECKING, Any
 
-from src.canonical_model.models import CanonicalPregnancy
+from src.canonical_model.pregnancy import CanonicalPregnancy
 from src.canonical_model.transformers.base import BaseTransformer
 
 if TYPE_CHECKING:

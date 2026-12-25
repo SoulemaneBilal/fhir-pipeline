@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
-from src.canonical_model.models import CanonicalImmunization
+from src.canonical_model.immunization import CanonicalImmunization
 from src.canonical_model.transformers.base import BaseTransformer
 from src.cleaning.rules.sentinels import is_sentinel
 

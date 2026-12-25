@@ -13,18 +13,16 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from src.canonical_model.models import (
-    CanonicalAggregateIndicator,
-    CanonicalCondition,
-    CanonicalEncounter,
-    CanonicalFacility,
-    CanonicalImmunization,
-    CanonicalMedication,
-    CanonicalObservation,
-    CanonicalPatient,
-    CanonicalPregnancy,
-)
+from src.canonical_model.aggregate import CanonicalAggregateIndicator
+from src.canonical_model.condition import CanonicalCondition
+from src.canonical_model.encounter import CanonicalEncounter
+from src.canonical_model.facility import CanonicalFacility
+from src.canonical_model.immunization import CanonicalImmunization
+from src.canonical_model.medication import CanonicalMedication
+from src.canonical_model.observation import CanonicalObservation
+from src.canonical_model.patient import CanonicalPatient
 from src.canonical_model.pipeline import run_canonical_pipeline
+from src.canonical_model.pregnancy import CanonicalPregnancy
 
 canonical_app = typer.Typer(
     name="canonical",

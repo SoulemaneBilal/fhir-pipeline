@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
-from src.canonical_model.models import CanonicalAggregateIndicator
+from src.canonical_model.aggregate import CanonicalAggregateIndicator
 from src.canonical_model.transformers.base import BaseTransformer
 
 if TYPE_CHECKING:
