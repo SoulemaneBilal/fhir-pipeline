@@ -94,8 +94,22 @@ def generate_external_degraded_dataset(output_dir: str = "tests/external_data") 
     consultations = pd.DataFrame(
         {
             "consult_id": ["C-001", "C-002", "C-003", "C-004", "C-005", "C-006"],
-            "patient_ref": ["P-2025-0001", "P-2025-0002", "P-2025-0003", "P-2025-0001", "P-2025-0005", None],
-            "date_consult": ["2025-01-10", "2025-01-11", None, "2025-01-10", "2025-02-15", "2025-02-20"],
+            "patient_ref": [
+                "P-2025-0001",
+                "P-2025-0002",
+                "P-2025-0003",
+                "P-2025-0001",
+                "P-2025-0005",
+                None,
+            ],
+            "date_consult": [
+                "2025-01-10",
+                "2025-01-11",
+                None,
+                "2025-01-10",
+                "2025-02-15",
+                "2025-02-20",
+            ],
             "diagnostic_libelle": [
                 "palu simple",
                 "Paludisme non compliqué",
@@ -114,7 +128,14 @@ def generate_external_degraded_dataset(output_dir: str = "tests/external_data") 
     dhis2_aggregates = pd.DataFrame(
         {
             "periode": ["202501", "202501", "202501", "202502", "202502", "202502"],
-            "district": ["TG-MAR-001", "TG-PLA-002", "TG-SAV-003", "TG-MAR-001", "TG-PLA-002", "TG-KAR-004"],
+            "district": [
+                "TG-MAR-001",
+                "TG-PLA-002",
+                "TG-SAV-003",
+                "TG-MAR-001",
+                "TG-PLA-002",
+                "TG-KAR-004",
+            ],
             "indicateur": [
                 "Nombre de cas de paludisme",
                 "Nombre de cas de paludisme",

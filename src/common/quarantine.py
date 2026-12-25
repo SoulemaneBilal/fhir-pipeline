@@ -272,14 +272,14 @@ class QuarantineManager:
                 quarantined_at=quarantined_at,
             )
         except Exception as exc:
-            logger.warning(
-                "QuarantineRecord validation failed, using fallback: %s", exc
-            )
+            logger.warning("QuarantineRecord validation failed, using fallback: %s", exc)
             record = QuarantineRecord(
                 quarantine_id=quarantine_id or str(uuid.uuid4()),
                 source_file=str(source_file) if source_file else "unknown",
                 source_row=source_row
-                if isinstance(source_row, int) and not isinstance(source_row, bool) and source_row >= 0
+                if isinstance(source_row, int)
+                and not isinstance(source_row, bool)
+                and source_row >= 0
                 else None,
                 entity_type=str(entity_type) if entity_type else "UnknownEntity",
                 reason_code=str(reason_code) if reason_code else QuarantineErrorCode.ERR_UNKNOWN,

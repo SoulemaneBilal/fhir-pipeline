@@ -105,6 +105,9 @@ asyncio_mode = "auto"
 filterwarnings = [
     "ignore::DeprecationWarning",
 ]
+markers = [
+    "external: tests utilisant des données externes indépendantes (anti-biais de circularité)",
+]
 
 [tool.coverage.run]
 source = ["src"]
