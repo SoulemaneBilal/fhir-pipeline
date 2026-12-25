@@ -55,8 +55,14 @@ def generate_patient_dataset(n_patients: int, seed: int = 42) -> pd.DataFrame:
 
 def benchmark_matching(n_patients: int, tmp_path: Path) -> dict:
     """Benchmark du moteur de matching Splink."""
-    from src.matching import run_linkage, generate_deterministic_mpi_ids, build_linkage_table
-    from src.matching import classify_pairs, DEFAULT_THRESHOLD_MATCH, DEFAULT_THRESHOLD_REVIEW
+    from src.matching import (
+        DEFAULT_THRESHOLD_MATCH,
+        DEFAULT_THRESHOLD_REVIEW,
+        build_linkage_table,
+        classify_pairs,
+        generate_deterministic_mpi_ids,
+        run_linkage,
+    )
 
     df = generate_patient_dataset(n_patients)
 
@@ -81,7 +87,7 @@ def benchmark_matching(n_patients: int, tmp_path: Path) -> dict:
     classify_time = time.perf_counter() - start
 
     start = time.perf_counter()
-    linkage_df = build_linkage_table(
+    build_linkage_table(
         df,
         clusters_df,
         cluster_mpi_map,
@@ -145,9 +151,7 @@ def main() -> None:
     # Sauvegarder les résultats
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
+    output_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nRésultats sauvegardés dans {output_path}")
 
     # Vérifier qu'il n'y a pas de dérive quadratique sévère
