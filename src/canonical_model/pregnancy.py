@@ -9,7 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Any, Literal, Self
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, ValidationInfo, field_validator, model_validator
 
 from src.canonical_model.base import CanonicalBaseModel
 
@@ -60,9 +60,13 @@ class CanonicalPregnancy(CanonicalBaseModel):
         return v
 
     @model_validator(mode="after")
-    def _validate_biological_inviolability(self) -> Self:
+    def _validate_biological_inviolability(self, info: ValidationInfo) -> Self:
         """Règle INV-02 : Interdiction biologique absolue des grossesses masculines."""
         gender = self.patient_gender
+        if info and info.context:
+            ctx_gender = info.context.get("gender") or info.context.get("patient_gender")
+            if ctx_gender:
+                gender = ctx_gender
         if gender:
             normalized = str(gender).strip().lower()
             if normalized in ("male", "m", "homme", "masculin"):
