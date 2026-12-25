@@ -25,6 +25,10 @@ from src.ig.validator import (
     ValidationErrorDetail,
     ValidationReport,
 )
+from src.ig.valueset_parity import (
+    ValueSetParityError,
+    check_all_value_sets,
+)
 
 __all__ = [
     "BuildResult",
@@ -33,7 +37,9 @@ __all__ = [
     "ResourceValidator",
     "ValidationErrorDetail",
     "ValidationReport",
+    "ValueSetParityError",
     "build_ig",
+    "check_all_value_sets",
     "generate_offline_ig_site",
     "is_ig_publisher_available",
     "is_sushi_runtime_available",

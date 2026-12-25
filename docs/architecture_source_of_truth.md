@@ -73,3 +73,30 @@ Ce test est exécuté en CI. Toute divergence non justifiée fait échouer le bu
 ## 7. Licence et données
 
 Tous les jeux de test utilisés pour la cohérence sont synthétiques (`seed = 42`) ou issus de référentiels publics agrégés. Aucune donnée réelle de patient n'est impliquée.
+
+---
+
+## 8. Parité des ValueSets FHIR (Togo IG)
+
+Le Guide d'Implémentation FHIR Togo définit deux familles de ressources `ValueSet` :
+
+| Dossier | Rôle | Type de définition | Généré par |
+|---------|------|-------------------|------------|
+| `ig/fsh-generated/resources/ValueSet-*.json` | Définitions *source* de l'IG | `compose` avec référence au CodeSystem (sans codes explicites) | SUSHI (FSH → JSON) |
+| `terminology/valuesets/vs-togo-*.json` | *Expansions* terminologiques | `compose` avec liste complète des `concept[].code` et `.display` | `src/terminology/fhir_exports.py` |
+
+**Règle de parité** : Les 7 ValueSets communs doivent exister dans les deux dossiers avec les mêmes métadonnées essentielles (`name`, `title`, `url`, `status`). Les différences structurelles suivantes sont attendues et **ne constituent pas une divergence bloquante** :
+
+- `id` : UUID généré dans `terminology/valuesets/` vs nom lisible dans `ig/fsh-generated/`
+- `version` : `"1.0.0"` explicite dans `terminology/valuesets/` vs absent dans `ig/fsh-generated/`
+- Système CodeSystem : URL complète `.../CodeSystem/...` dans `terminology/valuesets/` vs URL abrégée `.../cs/...` dans `ig/fsh-generated/`
+- `description` : légères différences de formulation entre les deux sources
+
+**Commande de vérification** : `pipeline ig check-valuesets-parity`
+
+Ce test compare :
+1. La présence des 7 ValueSets dans les deux dossiers
+2. L'égalité des métadonnées core (`name`, `title`, `description`, `url`, `status`, `version`)
+3. La cohérence du système CodeSystem et la présence de codes dans les expansions
+
+Toute divergence non structurelle (ex. `name` ou `title` différents) doit être corrigée pour maintenir la parité.

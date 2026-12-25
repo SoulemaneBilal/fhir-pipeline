@@ -303,3 +303,81 @@ def ig_publish(
     )
     if not result.success:
         raise typer.Exit(code=1)
+
+
+@ig_app.command(
+    name="check-valuesets-parity",
+    help="Vérifier la parité des ValueSets entre ig/fsh-generated/ (définitions SUSHI) et terminology/valuesets/ (expansions complètes).",
+)
+def ig_check_valuesets_parity(
+    strict: Annotated[
+        bool,
+        typer.Option(
+            "--strict/--no-strict",
+            help="Retourne un code de sortie 1 en cas de divergence de parité.",
+        ),
+    ] = True,
+) -> None:
+    """Vérifie que les ValueSets sont cohérents entre les définitions SUSHI et les expansions terminologiques."""
+    from rich.panel import Panel
+    from rich.table import Table
+
+    from src.ig.valueset_parity import check_all_value_sets
+
+    console.print(
+        "[bold blue][IG][/bold blue] Vérification de parité des ValueSets "
+        "(ig/fsh-generated/ ↔ terminology/valuesets/)..."
+    )
+
+    result = check_all_value_sets()
+
+    table = Table(title="Parité des ValueSets FHIR (Togo IG)")
+    table.add_column("Vérification", style="cyan")
+    table.add_column("Statut", justify="center", style="bold")
+    table.add_column("Détail", style="white")
+
+    presence_ok = len(result["presence_errors"]) == 0
+    metadata_ok = len(result["metadata_errors"]) == 0
+    codes_ok = len(result["codes_errors"]) == 0
+
+    table.add_row(
+        "Présence (7 ValueSets)",
+        "[green]OK[/green]" if presence_ok else "[red]ÉCHEC[/red]",
+        f"{result['total_value_sets']} ValueSets attendus dans les deux dossiers"
+        if presence_ok
+        else "; ".join(result["presence_errors"]),
+    )
+    table.add_row(
+        "Métadonnées (name, title, url, status, version)",
+        "[green]OK[/green]" if metadata_ok else "[red]ÉCHEC[/red]",
+        "Identiques dans les deux dossiers"
+        if metadata_ok
+        else "; ".join(result["metadata_errors"][:5]),
+    )
+    table.add_row(
+        "Codes & système CodeSystem",
+        "[green]OK[/green]" if codes_ok else "[red]ÉCHEC[/red]",
+        "Codes et systèmes cohérents" if codes_ok else "; ".join(result["codes_errors"][:5]),
+    )
+    console.print(table)
+
+    if result["compliant"]:
+        console.print(
+            Panel(
+                f"[bold green]✓ Parité des ValueSets confirmée.[/bold green]\n"
+                f"{result['total_value_sets']} ValueSets vérifiés sans divergence.",
+                title="[bold green]Parité ValueSets : CONFORME[/bold green]",
+                border_style="green",
+            )
+        )
+    else:
+        console.print(
+            Panel(
+                f"[bold red]✗ Divergences de parité détectées ({result['total_errors']} erreur(s)).[/bold red]\n"
+                + "\n".join(f"• {e}" for e in result["errors"]),
+                title="[bold red]Parité ValueSets : NON CONFORME[/bold red]",
+                border_style="red",
+            )
+        )
+        if strict:
+            raise typer.Exit(code=1)
