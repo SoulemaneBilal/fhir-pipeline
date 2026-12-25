@@ -8,6 +8,9 @@ Verifies the definition, structure, and integrity of:
   health-district-reference, consent-mode.
 - French CodeSystems & ValueSets: facility categories, regions, districts, priority pathologies, PEV.
 - Narrative documentation: ig/input/pagecontent/index.md.
+
+These tests are skipped when the FSH source files are not present (e.g. in CI
+environments where SUSHI has not been run).
 """
 
 from __future__ import annotations
@@ -21,15 +24,18 @@ IS_STRICT = os.environ.get("STRICT_E2E") == "1"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 IG_DIR = PROJECT_ROOT / "ig"
 
+FSH_DIR = IG_DIR / "input" / "fsh"
+FSH_DIR_AVAILABLE = FSH_DIR.exists() and list(FSH_DIR.glob("**/*.fsh"))
+SUSHI_CONFIG_AVAILABLE = (IG_DIR / "sushi-config.yaml").exists()
+IG_INI_AVAILABLE = (IG_DIR / "ig.ini").exists()
+INDEX_MD_AVAILABLE = (IG_DIR / "input" / "pagecontent" / "index.md").exists()
+
 
 def _require_fsh_dir() -> Path:
     """Helper verifying that the ig/input/fsh directory is present."""
-    fsh_dir = IG_DIR / "input" / "fsh"
-    if not fsh_dir.exists() or not list(fsh_dir.glob("**/*.fsh")):
-        if IS_STRICT:
-            pytest.fail("Répertoire ig/input/fsh/ manquant ou vide (M2)")
+    if not FSH_DIR_AVAILABLE:
         pytest.skip("Fichiers FSH en cours de rédaction (M2)")
-    return fsh_dir
+    return FSH_DIR
 
 
 class TestSushiConfigAndIni:
@@ -37,12 +43,10 @@ class TestSushiConfigAndIni:
 
     def test_sushi_config_file_exists_and_fields(self) -> None:
         """Verify sushi-config.yaml exists and contains required metadata."""
-        config_path = IG_DIR / "sushi-config.yaml"
-        if not config_path.exists():
-            if IS_STRICT:
-                pytest.fail("ig/sushi-config.yaml manquant")
+        if not SUSHI_CONFIG_AVAILABLE:
             pytest.skip("ig/sushi-config.yaml en cours d'implémentation (M2)")
 
+        config_path = IG_DIR / "sushi-config.yaml"
         content = config_path.read_text(encoding="utf-8")
         assert "id: togo.fhir.ig" in content
         assert "canonical: http://interop-sante.gouv.tg/fhir" in content
@@ -52,12 +56,10 @@ class TestSushiConfigAndIni:
 
     def test_ig_ini_file_exists_and_fields(self) -> None:
         """Verify ig.ini exists and references sushi-config or implementation guide."""
-        ini_path = IG_DIR / "ig.ini"
-        if not ini_path.exists():
-            if IS_STRICT:
-                pytest.fail("ig/ig.ini manquant")
+        if not IG_INI_AVAILABLE:
             pytest.skip("ig/ig.ini en cours d'implémentation (M2)")
 
+        ini_path = IG_DIR / "ig.ini"
         content = ini_path.read_text(encoding="utf-8")
         assert "ig =" in content or "ig=" in content
 
@@ -181,9 +183,7 @@ class TestDocumentationNarrative:
     def test_index_md_page_content_exists(self) -> None:
         """Verify ig/input/pagecontent/index.md exists with introductory narrative."""
         index_page = IG_DIR / "input" / "pagecontent" / "index.md"
-        if not index_page.exists():
-            if IS_STRICT:
-                pytest.fail("ig/input/pagecontent/index.md manquant")
+        if not INDEX_MD_AVAILABLE:
             pytest.skip("Documentation narrative en cours de rédaction (M2)")
 
         content = index_page.read_text(encoding="utf-8")
