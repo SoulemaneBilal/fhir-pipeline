@@ -1,0 +1,1056 @@
+- concept_id: 4158563
+  concept_name: Plasmodium falciparum malaria
+  french_name: Paludisme à Plasmodium falciparum
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: B50.9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 435308
+- concept_id: 4158560
+  concept_name: Plasmodium falciparum malaria with cerebral complications
+  french_name: Paludisme grave avec complications cérébrales
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: B50.0
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 435308
+- concept_id: 4158572
+  concept_name: Unspecified malaria
+  french_name: Paludisme sans précision
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: B54
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 435308
+- concept_id: 435308
+  concept_name: Malaria
+  french_name: Paludisme (Concept standard)
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '61462000'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 435308
+- concept_id: 4148906
+  concept_name: Plasmodium falciparum infection
+  french_name: Infection à Plasmodium falciparum
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '240742007'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 4148906
+- concept_id: 3020891
+  concept_name: Body temperature
+  french_name: Température corporelle
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 8310-5
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 3020891
+- concept_id: 40757603
+  concept_name: Plasmodium falciparum antigen [Presence] in Blood by Rapid immunoassay
+  french_name: Test de Diagnostic Rapide (TDR) Paludisme
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 58900-2
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 40757603
+- concept_id: 3000963
+  concept_name: Hemoglobin [Mass/volume] in Blood
+  french_name: Taux d'hémoglobine
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 718-7
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 3000963
+- concept_id: 21604686
+  concept_name: artemether and lumefantrine
+  french_name: Artéméther et luméfantrine (ACT)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: P01BF01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 21604686
+- concept_id: 21604683
+  concept_name: artesunate
+  french_name: Artésunate injectable (paludisme grave)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: P01BE03
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 21604683
+- concept_id: 21604675
+  concept_name: sulfadoxine and pyrimethamine
+  french_name: Sulfadoxine-pyriméthamine (TPI grossesse)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: P01BD51
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malaria
+  standard_concept_id: 21604675
+- concept_id: 4124847
+  concept_name: Pneumonia, unspecified
+  french_name: Pneumopathie aiguë sans précision
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: J18.9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 255848
+- concept_id: 4127088
+  concept_name: Acute bronchitis, unspecified
+  french_name: Bronchite aiguë sans précision
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: J20.9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 260139
+- concept_id: 4127087
+  concept_name: Acute upper respiratory infection, unspecified
+  french_name: Infection aiguë des voies respiratoires supérieures
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: J06.9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 4168213
+- concept_id: 255848
+  concept_name: Pneumonia
+  french_name: Pneumonie
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '233604007'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 255848
+- concept_id: 4168213
+  concept_name: Acute respiratory infection
+  french_name: Infection respiratoire aiguë (IRA)
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '195708003'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 4168213
+- concept_id: 3024171
+  concept_name: Respiratory rate
+  french_name: Fréquence respiratoire
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 9279-1
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 3024171
+- concept_id: 40762499
+  concept_name: Oxygen saturation in Arterial blood by Pulse oximetry
+  french_name: Saturation pulsée en oxygène (SpO2)
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 59408-5
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 40762499
+- concept_id: 21600021
+  concept_name: amoxicillin
+  french_name: Amoxicilline
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J01CA04
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 21600021
+- concept_id: 21601744
+  concept_name: salbutamol
+  french_name: Salbutamol aérosol
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: R03AC02
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: ARI
+  standard_concept_id: 21601744
+- concept_id: 45548694
+  concept_name: Other and unspecified gastroenteritis and colitis of infectious origin
+  french_name: Gastro-entérite d'origine infectieuse
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: A09.0
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 196523
+- concept_id: 433753
+  concept_name: Volume depletion
+  french_name: Déshydratation aiguë
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: E86
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 433753
+- concept_id: 196523
+  concept_name: Diarrhea
+  french_name: Diarrhée
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '62315008'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 196523
+- concept_id: 434153
+  concept_name: Dehydration
+  french_name: Déshydratation
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '236070008'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 434153
+- concept_id: 3025315
+  concept_name: Body weight
+  french_name: Poids corporel
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 29463-7
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 3025315
+- concept_id: 21601386
+  concept_name: oral rehydration salt formulations
+  french_name: Sels de réhydratation orale (SRO)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 4th
+  standard_concept: C
+  concept_code: A07CA
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 21601386
+- concept_id: 21601445
+  concept_name: zinc sulfate
+  french_name: Sulfate de zinc pédiatrique
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: A12CB01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diarrhea
+  standard_concept_id: 21601445
+- concept_id: 43530727
+  concept_name: Unspecified human immunodeficiency virus [HIV] disease
+  french_name: Infection par le virus de l'immunodéficience humaine (VIH)
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: B24
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 439727
+- concept_id: 43530725
+  concept_name: Human immunodeficiency virus [HIV] disease resulting in infectious
+    and parasitic diseases
+  french_name: Maladie par le VIH avec maladies infectieuses et parasitaires
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: B20
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 439727
+- concept_id: 439727
+  concept_name: Human immunodeficiency virus infection
+  french_name: Infection à VIH
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '86406008'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 439727
+- concept_id: 3034509
+  concept_name: HIV 1 and 2 antibodies and HIV1 p24 Ag [Presence] in Serum by Rapid
+    immunoassay
+  french_name: Test rapide dépistage VIH 1 et 2
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 75622-1
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 3034509
+- concept_id: 3023103
+  concept_name: CD4 cells [#/volume] in Blood
+  french_name: Numération des lymphocytes CD4
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 24467-3
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 3023103
+- concept_id: 3016723
+  concept_name: HIV 1 RNA [#/volume] (viral load) in Plasma by NAA
+  french_name: Charge virale plasmatique VIH-1
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 25836-8
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 3016723
+- concept_id: 21600461
+  concept_name: lamivudine, tenofovir disoproxil and dolutegravir
+  french_name: TLD (Ténofovir + Lamivudine + Dolutégravir)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J05AR13
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 21600461
+- concept_id: 21600451
+  concept_name: dolutegravir
+  french_name: Dolutégravir (DTG)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J05AJ03
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HIV
+  standard_concept_id: 21600451
+- concept_id: 4134114
+  concept_name: Tuberculosis of lung, confirmed by sputum microscopy with or without
+    culture
+  french_name: Tuberculose pulmonaire confirmée par microscopie
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: A15.0
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: TB
+  standard_concept_id: 253954
+- concept_id: 4134115
+  concept_name: Tuberculosis of lung, without mention of bacteriological confirmation
+  french_name: Tuberculose pulmonaire sans confirmation bactériologique
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: A16.2
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: TB
+  standard_concept_id: 253954
+- concept_id: 253954
+  concept_name: Pulmonary tuberculosis
+  french_name: Tuberculose pulmonaire
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '154283005'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: TB
+  standard_concept_id: 253954
+- concept_id: 3020287
+  concept_name: Mycobacterium tuberculosis complex DNA [Presence] in Sputum by NAA
+  french_name: GeneXpert MTB/RIF crachats
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 89371-9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: TB
+  standard_concept_id: 3020287
+- concept_id: 21600375
+  concept_name: rifampicin, pyrazinamide, ethambutol and isoniazid
+  french_name: 4FDC (RHZE) Antituberculeux combiné
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J04AK02
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: TB
+  standard_concept_id: 21600375
+- concept_id: 21600379
+  concept_name: rifampicin and isoniazid
+  french_name: RH (Rifampicine + Isoniazide)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J04AM06
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: TB
+  standard_concept_id: 21600379
+- concept_id: 45576870
+  concept_name: Essential (primary) hypertension
+  french_name: Hypertension artérielle essentielle
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: I10
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 320128
+- concept_id: 320128
+  concept_name: Essential hypertension
+  french_name: Hypertension artérielle
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '59621000'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 320128
+- concept_id: 3004249
+  concept_name: Systolic blood pressure
+  french_name: Pression artérielle systolique (PAS)
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 8480-6
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 3004249
+- concept_id: 3012888
+  concept_name: Diastolic blood pressure
+  french_name: Pression artérielle diastolique (PAD)
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 8462-4
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 3012888
+- concept_id: 3027598
+  concept_name: Heart rate
+  french_name: Fréquence cardiaque
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 8867-4
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 3027598
+- concept_id: 21601782
+  concept_name: amlodipine
+  french_name: Amlodipine
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: C08CA01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 21601782
+- concept_id: 21601804
+  concept_name: enalapril
+  french_name: Énalapril
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: C09AA02
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 21601804
+- concept_id: 21601822
+  concept_name: losartan
+  french_name: Losartan
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: C09CA01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: HTA
+  standard_concept_id: 21601822
+- concept_id: 45543169
+  concept_name: Type 2 diabetes mellitus without complications
+  french_name: Diabète de type 2 sans complication
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: E11.9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 201826
+- concept_id: 45543168
+  concept_name: Type 1 diabetes mellitus without complications
+  french_name: Diabète de type 1 sans complication
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: E10.9
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 201254
+- concept_id: 201826
+  concept_name: Type 2 diabetes mellitus
+  french_name: Diabète de type 2
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '44054006'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 201826
+- concept_id: 201254
+  concept_name: Type 1 diabetes mellitus
+  french_name: Diabète de type 1
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '46635009'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 201254
+- concept_id: 3004501
+  concept_name: Glucose [Mass/volume] in Blood
+  french_name: Glycémie à jeun
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 2345-7
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 3004501
+- concept_id: 3004502
+  concept_name: Fasting glucose [Mass/volume] in Serum or Plasma
+  french_name: Glycémie à jeun sérum/plasma
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 1558-6
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 3004502
+- concept_id: 3004410
+  concept_name: Hemoglobin A1c/Hemoglobin.total in Blood
+  french_name: Hémoglobine glyquée (HbA1c)
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Lab Test
+  standard_concept: S
+  concept_code: 4548-4
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 3004410
+- concept_id: 21600712
+  concept_name: metformin
+  french_name: Metformine
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: A10BA02
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 21600712
+- concept_id: 21600744
+  concept_name: glibenclamide
+  french_name: Glibenclamide
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: A10BB01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Diabetes
+  standard_concept_id: 21600744
+- concept_id: 4181467
+  concept_name: Supervision of normal first pregnancy
+  french_name: Surveillance de première grossesse normale (CPN)
+  domain_id: Observation
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: Z34.0
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 4216356
+- concept_id: 45572212
+  concept_name: Single spontaneous delivery
+  french_name: Accouchement unique spontané
+  domain_id: Procedure
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: O80
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 4066440
+- concept_id: 45572214
+  concept_name: Single delivery by caesarean section
+  french_name: Accouchement unique par césarienne
+  domain_id: Procedure
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: O82
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 4066440
+- concept_id: 4216356
+  concept_name: Antenatal care
+  french_name: Soins prénatals (CPN)
+  domain_id: Procedure
+  vocabulary_id: SNOMED
+  concept_class_id: Procedure
+  standard_concept: S
+  concept_code: '169446002'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 4216356
+- concept_id: 4066440
+  concept_name: Normal delivery
+  french_name: Accouchement normal
+  domain_id: Procedure
+  vocabulary_id: SNOMED
+  concept_class_id: Procedure
+  standard_concept: S
+  concept_code: '236973005'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 4066440
+- concept_id: 3006322
+  concept_name: Gestational age
+  french_name: Âge gestationnel
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 11884-4
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 3006322
+- concept_id: 3006323
+  concept_name: Pregnancy status
+  french_name: Statut de grossesse
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 82810-3
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 3006323
+- concept_id: 21601664
+  concept_name: oxytocin
+  french_name: Ocytocine (prévention hémorragie délivrance)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: H01BB02
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 21601664
+- concept_id: 21601420
+  concept_name: ferrous sulfate
+  french_name: Sulfate ferreux + acide folique
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: B03AA07
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: SMI
+  standard_concept_id: 21601420
+- concept_id: 45543187
+  concept_name: Unspecified severe protein-energy malnutrition
+  french_name: Malnutrition protéino-énergétique sévère (MAS)
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: E43
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 4323447
+- concept_id: 45543188
+  concept_name: Moderate protein-energy malnutrition
+  french_name: Malnutrition protéino-énergétique modérée (MAM)
+  domain_id: Condition
+  vocabulary_id: ICD10
+  concept_class_id: ICD10 code
+  standard_concept: null
+  concept_code: E44.0
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 4323448
+- concept_id: 4323447
+  concept_name: Severe protein-calorie malnutrition
+  french_name: Malnutrition aiguë sévère
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '238108007'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 4323447
+- concept_id: 4323448
+  concept_name: Moderate protein-calorie malnutrition
+  french_name: Malnutrition aiguë modérée
+  domain_id: Condition
+  vocabulary_id: SNOMED
+  concept_class_id: Clinical Finding
+  standard_concept: S
+  concept_code: '238107002'
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 4323448
+- concept_id: 3036277
+  concept_name: Body height
+  french_name: Taille corporelle
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 8302-2
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 3036277
+- concept_id: 40760447
+  concept_name: Mid-upper arm circumference
+  french_name: Périmètre brachial (PB)
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 56072-2
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 40760447
+- concept_id: 40760448
+  concept_name: Mid upper arm circumference Percentile
+  french_name: Percentile du périmètre brachial (MUAC)
+  domain_id: Measurement
+  vocabulary_id: LOINC
+  concept_class_id: Clinical Observation
+  standard_concept: S
+  concept_code: 89270-3
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 40760448
+- concept_id: 21601618
+  concept_name: retinol (vit A)
+  french_name: Vitamine A (rétinol)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: A11CA01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 21601618
+- concept_id: 21604555
+  concept_name: other nutrients
+  french_name: Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: V06DX
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: Malnutrition
+  standard_concept_id: 21604555
+- concept_id: 21600862
+  concept_name: tuberculosis, live attenuated (BCG)
+  french_name: Vaccin BCG (Tuberculose)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J07AN01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: PEV
+  standard_concept_id: 21600862
+- concept_id: 21600885
+  concept_name: poliomyelitis, oral, bivalent, live attenuated
+  french_name: Vaccin Poliomyélite Oral (VPO)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J07BF02
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: PEV
+  standard_concept_id: 21600885
+- concept_id: 21600898
+  concept_name: diphtheria-hemophilus influenzae B-pertussis-tetanus-hepatitis B
+  french_name: Vaccin Pentavalent (DTC-HepB-Hib)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J07CA09
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: PEV
+  standard_concept_id: 21600898
+- concept_id: 21600874
+  concept_name: measles, combinations with rubella, live attenuated
+  french_name: Vaccin Rougeole-Rubéole (RR)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J07BD53
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: PEV
+  standard_concept_id: 21600874
+- concept_id: 21600890
+  concept_name: yellow fever, live attenuated
+  french_name: Vaccin Fièvre Jaune (VAA)
+  domain_id: Drug
+  vocabulary_id: ATC
+  concept_class_id: ATC 5th
+  standard_concept: C
+  concept_code: J07BL01
+  valid_start_date: '1970-01-01'
+  valid_end_date: '2099-12-31'
+  invalid_reason: null
+  pathology_group: PEV
+  standard_concept_id: 21600890

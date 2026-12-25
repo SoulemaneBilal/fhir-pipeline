@@ -1,0 +1,363 @@
+Malaria:
+  code: Malaria
+  name_fr: Paludisme
+  name_en: Malaria
+  category: Maladie infectieuse parasitaire endémique
+  description: Première cause de morbidité et de mortalité infanto-juvénile au Togo.
+    Diagnostics CIM-10 B50-B54, TDR antigène HRP2 (LOINC 58900-2) et ACT (ATC P01BF01).
+  icd10:
+  - code: B50.9
+    name: Plasmodium falciparum malaria, unspecified
+    french_name: Paludisme à Plasmodium falciparum sans complication
+  - code: B50.0
+    name: Plasmodium falciparum malaria with cerebral complications
+    french_name: Paludisme grave avec complications cérébrales
+  - code: B54
+    name: Unspecified malaria
+    french_name: Paludisme sans précision
+  snomed:
+  - code: '61462000'
+    name: Malaria
+    french_name: Paludisme (Concept standard)
+  - code: '240742007'
+    name: Plasmodium falciparum infection
+    french_name: Infection à Plasmodium falciparum
+  loinc:
+  - code: 8310-5
+    name: Body temperature
+    french_name: Température corporelle
+  - code: 58900-2
+    name: Plasmodium falciparum antigen [Presence] in Blood by Rapid immunoassay
+    french_name: Test de Diagnostic Rapide (TDR) Paludisme
+  - code: 718-7
+    name: Hemoglobin [Mass/volume] in Blood
+    french_name: Taux d'hémoglobine
+  atc:
+  - code: P01BF01
+    name: artemether and lumefantrine
+    french_name: Artéméther et luméfantrine (ACT)
+  - code: P01BE03
+    name: artesunate
+    french_name: Artésunate injectable (paludisme grave)
+  - code: P01BD51
+    name: sulfadoxine and pyrimethamine
+    french_name: Sulfadoxine-pyriméthamine (TPI grossesse)
+ARI:
+  code: ARI
+  name_fr: Infections Respiratoires Aiguës (IRA)
+  name_en: Acute Respiratory Infections
+  category: Infection respiratoire aiguë haute et basse
+  description: Cause majeure de consultation pédiatrique au Togo. Pneumonies et bronchites
+    aiguës (CIM-10 J18.9, J20.9), surveillance SpO2 (LOINC 59408-5), antibiothérapie
+    Amoxicilline (ATC J01CA04).
+  icd10:
+  - code: J18.9
+    name: Pneumonia, unspecified
+    french_name: Pneumopathie aiguë sans précision
+  - code: J20.9
+    name: Acute bronchitis, unspecified
+    french_name: Bronchite aiguë sans précision
+  - code: J06.9
+    name: Acute upper respiratory infection, unspecified
+    french_name: Infection aiguë des voies respiratoires supérieures
+  snomed:
+  - code: '233604007'
+    name: Pneumonia
+    french_name: Pneumonie
+  - code: '195708003'
+    name: Acute respiratory infection
+    french_name: Infection respiratoire aiguë (IRA)
+  loinc:
+  - code: 9279-1
+    name: Respiratory rate
+    french_name: Fréquence respiratoire
+  - code: 59408-5
+    name: Oxygen saturation in Arterial blood by Pulse oximetry
+    french_name: Saturation pulsée en oxygène (SpO2)
+  atc:
+  - code: J01CA04
+    name: amoxicillin
+    french_name: Amoxicilline
+  - code: R03AC02
+    name: salbutamol
+    french_name: Salbutamol aérosol
+Diarrhea:
+  code: Diarrhea
+  name_fr: Maladies diarrhéiques
+  name_en: Diarrheal diseases
+  category: Pathologie gastro-intestinale et déshydratation
+  description: Gastro-entérites infectieuses et déshydratation aiguë chez l'enfant
+    de moins de 5 ans. CIM-10 A09.0 et E86, suivi pondéral (LOINC 29463-7), protocole
+    SRO + Zinc (ATC A07CA & A12CB01).
+  icd10:
+  - code: A09.0
+    name: Other and unspecified gastroenteritis and colitis of infectious origin
+    french_name: Gastro-entérite d'origine infectieuse
+  - code: E86
+    name: Volume depletion
+    french_name: Déshydratation aiguë
+  snomed:
+  - code: '62315008'
+    name: Diarrhea
+    french_name: Diarrhée
+  - code: '236070008'
+    name: Dehydration
+    french_name: Déshydratation
+  loinc:
+  - code: 29463-7
+    name: Body weight
+    french_name: Poids corporel
+  atc:
+  - code: A07CA
+    name: oral rehydration salt formulations
+    french_name: Sels de réhydratation orale (SRO)
+  - code: A12CB01
+    name: zinc sulfate
+    french_name: Sulfate de zinc pédiatrique
+HIV:
+  code: HIV
+  name_fr: Infection par le VIH / SIDA
+  name_en: Human Immunodeficiency Virus Infection
+  category: Infection virale chronique
+  description: Prise en charge active et stratégie 95-95-95 au Togo. Diagnostic CIM-10
+    B20/B24, dépistage rapide (LOINC 75622-1), suivi CD4 et charge virale, trithérapie
+    de première ligne TLD (ATC J05AR13).
+  icd10:
+  - code: B24
+    name: Unspecified human immunodeficiency virus [HIV] disease
+    french_name: Infection par le virus de l'immunodéficience humaine (VIH)
+  - code: B20
+    name: Human immunodeficiency virus [HIV] disease resulting in infectious and parasitic
+      diseases
+    french_name: Maladie par le VIH avec maladies infectieuses et parasitaires
+  snomed:
+  - code: '86406008'
+    name: Human immunodeficiency virus infection
+    french_name: Infection à VIH
+  loinc:
+  - code: 75622-1
+    name: HIV 1 and 2 antibodies and HIV1 p24 Ag [Presence] in Serum by Rapid immunoassay
+    french_name: Test rapide dépistage VIH 1 et 2
+  - code: 24467-3
+    name: CD4 cells [#/volume] in Blood
+    french_name: Numération des lymphocytes CD4
+  - code: 25836-8
+    name: HIV 1 RNA [#/volume] (viral load) in Plasma by NAA
+    french_name: Charge virale plasmatique VIH-1
+  atc:
+  - code: J05AR13
+    name: lamivudine, tenofovir disoproxil and dolutegravir
+    french_name: TLD (Ténofovir + Lamivudine + Dolutégravir)
+  - code: J05AJ03
+    name: dolutegravir
+    french_name: Dolutégravir (DTG)
+TB:
+  code: TB
+  name_fr: Tuberculose
+  name_en: Tuberculosis
+  category: Infection bactérienne mycobactérienne
+  description: Priorité nationale du Programme National de Lutte contre la Tuberculose
+    (PNLT). CIM-10 A15.0, diagnostic moléculaire GeneXpert (LOINC 89371-9), association
+    fixe 4FDC RHZE (ATC J04AK02).
+  icd10:
+  - code: A15.0
+    name: Tuberculosis of lung, confirmed by sputum microscopy with or without culture
+    french_name: Tuberculose pulmonaire confirmée par microscopie
+  - code: A16.2
+    name: Tuberculosis of lung, without mention of bacteriological or histological
+      confirmation
+    french_name: Tuberculose pulmonaire sans confirmation bactériologique
+  snomed:
+  - code: '154283005'
+    name: Pulmonary tuberculosis
+    french_name: Tuberculose pulmonaire
+  loinc:
+  - code: 89371-9
+    name: Mycobacterium tuberculosis complex DNA [Presence] in Sputum by NAA
+    french_name: GeneXpert MTB/RIF crachats
+  atc:
+  - code: J04AK02
+    name: rifampicin, pyrazinamide, ethambutol and isoniazid
+    french_name: 4FDC (RHZE) Antituberculeux combiné
+  - code: J04AM06
+    name: rifampicin and isoniazid
+    french_name: RH (Rifampicine + Isoniazide)
+HTA:
+  code: HTA
+  name_fr: Hypertension Artérielle (HTA)
+  name_en: Hypertension
+  category: Maladie cardiovasculaire non transmissible (MNT)
+  description: Pathologie cardiovasculaire prévalente chez l'adulte togolais. Diagnostic
+    CIM-10 I10, mesures PAS/PAD (LOINC 8480-6 / 8462-4), antihypertenseurs Amlodipine
+    (ATC C08CA01) et Énalapril (ATC C09AA02).
+  icd10:
+  - code: I10
+    name: Essential (primary) hypertension
+    french_name: Hypertension artérielle essentielle
+  snomed:
+  - code: '59621000'
+    name: Essential hypertension
+    french_name: Hypertension artérielle
+  loinc:
+  - code: 8480-6
+    name: Systolic blood pressure
+    french_name: Pression artérielle systolique (PAS)
+  - code: 8462-4
+    name: Diastolic blood pressure
+    french_name: Pression artérielle diastolique (PAD)
+  - code: 8867-4
+    name: Heart rate
+    french_name: Fréquence cardiaque
+  atc:
+  - code: C08CA01
+    name: amlodipine
+    french_name: Amlodipine
+  - code: C09AA02
+    name: enalapril
+    french_name: Énalapril
+  - code: C09CA01
+    name: losartan
+    french_name: Losartan
+Diabetes:
+  code: Diabetes
+  name_fr: Diabète
+  name_en: Diabetes Mellitus
+  category: Maladie métabolique non transmissible (MNT)
+  description: Pathologie métabolique chronique en progression au Togo. CIM-10 E11.9
+    (type 2) et E10.9 (type 1), glycémie capillaire et veineuse (LOINC 2345-7 et 1558-6),
+    HbA1c, antidiabétiques oraux Metformine (ATC A10BA02).
+  icd10:
+  - code: E11.9
+    name: Type 2 diabetes mellitus without complications
+    french_name: Diabète de type 2 sans complication
+  - code: E10.9
+    name: Type 1 diabetes mellitus without complications
+    french_name: Diabète de type 1 sans complication
+  snomed:
+  - code: '44054006'
+    name: Type 2 diabetes mellitus
+    french_name: Diabète de type 2
+  - code: '46635009'
+    name: Type 1 diabetes mellitus
+    french_name: Diabète de type 1
+  loinc:
+  - code: 2345-7
+    name: Glucose [Mass/volume] in Blood
+    french_name: Glycémie à jeun
+  - code: 1558-6
+    name: Fasting glucose [Mass/volume] in Serum or Plasma
+    french_name: Glycémie à jeun sérum/plasma
+  - code: 4548-4
+    name: Hemoglobin A1c/Hemoglobin.total in Blood
+    french_name: Hémoglobine glyquée (HbA1c)
+  atc:
+  - code: A10BA02
+    name: metformin
+    french_name: Metformine
+  - code: A10BB01
+    name: glibenclamide
+    french_name: Glibenclamide
+SMI:
+  code: SMI
+  name_fr: Santé Maternelle et Infantile (SMI)
+  name_en: Maternal and Child Health
+  category: Obstétrique, périnatalité et suivi néonatal
+  description: Surveillance prénatale (CPN), accouchements eutociques et césariennes
+    (CIM-10 Z34.0, O80, O82), âge gestationnel (LOINC 11884-4), prévention hémorragies
+    de la délivrance par Ocytocine (ATC H01BB02).
+  icd10:
+  - code: Z34.0
+    name: Supervision of normal first pregnancy
+    french_name: Surveillance de première grossesse normale (CPN)
+  - code: O80
+    name: Single spontaneous delivery
+    french_name: Accouchement unique spontané
+  - code: O82
+    name: Single delivery by caesarean section
+    french_name: Accouchement unique par césarienne
+  snomed:
+  - code: '169446002'
+    name: Antenatal care
+    french_name: Soins prénatals (CPN)
+  - code: '236973005'
+    name: Normal delivery
+    french_name: Accouchement normal eutocique
+  loinc:
+  - code: 11884-4
+    name: Gestational age
+    french_name: Âge gestationnel
+  - code: 82810-3
+    name: Pregnancy status
+    french_name: Statut de grossesse
+  atc:
+  - code: H01BB02
+    name: oxytocin
+    french_name: Ocytocine (prévention hémorragie délivrance)
+  - code: B03AA07
+    name: ferrous sulfate
+    french_name: Sulfate ferreux + acide folique (supplémentation)
+Malnutrition:
+  code: Malnutrition
+  name_fr: Malnutrition
+  name_en: Malnutrition
+  category: Trouble nutritionnel pédiatrique
+  description: Dépistage et traitement de la malnutrition aiguë sévère (MAS) et modérée
+    (MAM) chez l'enfant. CIM-10 E43 et E44.0, périmètre brachial MUAC (LOINC 56072-2
+    / 89270-3), ATPE / Plumpy'Nut et Vitamine A.
+  icd10:
+  - code: E43
+    name: Unspecified severe protein-energy malnutrition
+    french_name: Malnutrition protéino-énergétique sévère (MAS)
+  - code: E44.0
+    name: Moderate protein-energy malnutrition
+    french_name: Malnutrition protéino-énergétique modérée (MAM)
+  snomed:
+  - code: '238108007'
+    name: Severe protein-calorie malnutrition
+    french_name: Malnutrition aiguë sévère
+  - code: '238107002'
+    name: Moderate protein-calorie malnutrition
+    french_name: Malnutrition aiguë modérée
+  loinc:
+  - code: 8302-2
+    name: Body height
+    french_name: Taille corporelle
+  - code: 56072-2
+    name: Mid-upper arm circumference
+    french_name: Périmètre brachial (PB / MUAC)
+  - code: 89270-3
+    name: Mid upper arm circumference Percentile
+    french_name: Percentile du périmètre brachial (MUAC)
+  atc:
+  - code: A11CA01
+    name: retinol (vit A)
+    french_name: Vitamine A (rétinol)
+  - code: V06DX
+    name: other nutrients
+    french_name: Aliment Thérapeutique Prêt à l'Emploi (ATPE / Plumpy'Nut)
+PEV:
+  code: PEV
+  name_fr: Programme Élargi de Vaccination (PEV)
+  name_en: Expanded Programme on Immunization
+  category: Vaccination essentielle pédiatrique
+  description: 'Calendrier vaccinal national du Togo : BCG, Polio oral (VPO), Pentavalent
+    (DTC-HepB-Hib), Rougeole-Rubéole (RR) et Fièvre Jaune (VAA).'
+  icd10: []
+  snomed: []
+  loinc: []
+  atc:
+  - code: J07AN01
+    name: tuberculosis, live attenuated (BCG)
+    french_name: Vaccin BCG (Tuberculose)
+  - code: J07BF02
+    name: poliomyelitis, oral, bivalent, live attenuated
+    french_name: Vaccin Poliomyélite Oral (VPO)
+  - code: J07CA09
+    name: diphtheria-hemophilus influenzae B-pertussis-tetanus-hepatitis B
+    french_name: Vaccin Pentavalent (DTC-HepB-Hib)
+  - code: J07BD53
+    name: measles, combinations with rubella, live attenuated
+    french_name: Vaccin Rougeole-Rubéole (RR)
+  - code: J07BL01
+    name: yellow fever, live attenuated
+    french_name: Vaccin Fièvre Jaune (VAA)
