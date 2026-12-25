@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -44,6 +44,11 @@ class OmopMappingConfig(BaseModel):
     qualitative_value_concepts: dict[str, int] = Field(default_factory=dict)
     pev_to_atc_mapping: dict[str, str] = Field(default_factory=dict)
     immunization_procedure_trace: bool = False
+    # --- Valeurs par défaut externalisées (configurable via YAML) ---
+    default_dates: dict[str, str] = Field(default_factory=dict)
+    default_quantities: dict[str, Any] = Field(default_factory=dict)
+    default_concepts: dict[str, int] = Field(default_factory=dict)
+    truncation_lengths: dict[str, int] = Field(default_factory=dict)
 
 
 @dataclass(frozen=True)

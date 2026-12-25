@@ -63,3 +63,58 @@ pev_to_atc_mapping:
   "VAA": "J07BL01"
 
 immunization_procedure_trace: false
+
+# Valeurs par défaut de dates utilisées comme fallback quand les données FHIR
+# sont absentes ou malformées. Toutes au format ISO 8601 (YYYY-MM-DD).
+default_dates:
+  fallback_birth_date: "1990-01-01"
+  fallback_encounter_date: "2025-01-01"
+  fallback_obs_period_start: "2025-01-01"
+  fallback_obs_period_end: "2025-12-31"
+
+# Quantités par défaut appliquées aux lignes DRUG_EXPOSURE / PROCEDURE_OCCURRENCE
+# quand le montant n'est pas explicite dans la ressource FHIR source.
+default_quantities:
+  drug_quantity: 1.0
+  drug_days_supply: 1
+  procedure_quantity: 1
+
+# Concepts OMOP par défaut affectés quand aucun mapping standard n'est trouvé
+# (concept_id = 0 signifie "non mappé / inconnu" dans OMOP CDM).
+default_concepts:
+  race_concept_id: 0
+  ethnicity_concept_id: 0
+  condition_status_concept_id: 0
+  gender_source_concept_id: 0
+  race_source_concept_id: 0
+  ethnicity_source_concept_id: 0
+  measurement_unit_source_concept_id: 0
+  procedure_source_concept_id: 0
+  modifier_concept_id: 0
+  operator_concept_id_numeric: 4172703
+  operator_concept_id_null: 0
+
+# Longueurs maximales de troncature (en caractères) appliquées aux champs
+# textuels des tables OMOP pour respecter les contraintes de taille des colonnes.
+truncation_lengths:
+  address_1: 50
+  address_2: 50
+  city: 50
+  state: 20
+  zip: 50
+  county: 50
+  location_source_value: 50
+  care_site_name: 255
+  care_site_source_value: 50
+  place_of_service_source_value: 50
+  person_source_value: 64
+  gender_source_value: 50
+  visit_source_value: 64
+  condition_source_value: 100
+  observation_source_value: 100
+  unit_source_value: 50
+  value_source_value: 100
+  drug_source_value: 100
+  sig: 255
+  lot_number: 50
+  procedure_source_value: 100

@@ -131,6 +131,35 @@ def transform_fhir_to_omop(
     imm_drug_type_id = config.type_concepts.get("immunization_drug_type", 32827)
     period_type_id = config.type_concepts.get("ehr_record", 32817)
 
+    # --- Valeurs par défaut externalisées (configurable via YAML) ---
+    fallback_birth_date = config.default_dates.get("fallback_birth_date", "1990-01-01")
+    fallback_encounter_date = config.default_dates.get("fallback_encounter_date", "2025-01-01")
+    fallback_obs_period_start = config.default_dates.get("fallback_obs_period_start", "2025-01-01")
+    fallback_obs_period_end = config.default_dates.get("fallback_obs_period_end", "2025-12-31")
+    default_drug_quantity = float(config.default_quantities.get("drug_quantity", 1.0))
+    default_drug_days_supply = int(config.default_quantities.get("drug_days_supply", 1))
+    default_procedure_quantity = int(config.default_quantities.get("procedure_quantity", 1))
+    default_race_concept_id = config.default_concepts.get("race_concept_id", 0)
+    default_ethnicity_concept_id = config.default_concepts.get("ethnicity_concept_id", 0)
+    default_condition_status_concept_id = config.default_concepts.get(
+        "condition_status_concept_id", 0
+    )
+    default_gender_source_concept_id = config.default_concepts.get("gender_source_concept_id", 0)
+    default_race_source_concept_id = config.default_concepts.get("race_source_concept_id", 0)
+    default_ethnicity_source_concept_id = config.default_concepts.get(
+        "ethnicity_source_concept_id", 0
+    )
+    default_procedure_source_concept_id = config.default_concepts.get(
+        "procedure_source_concept_id", 0
+    )
+    default_modifier_concept_id = config.default_concepts.get("modifier_concept_id", 0)
+    default_operator_concept_id_numeric = config.default_concepts.get(
+        "operator_concept_id_numeric", 4172703
+    )
+    default_operator_concept_id_null = config.default_concepts.get("operator_concept_id_null", 0)
+    default_start_date = dt.date.fromisoformat(fallback_obs_period_start)
+    default_end_date = dt.date.fromisoformat(fallback_obs_period_end)
+
     crosswalk: list[dict[str, Any]] = []
 
     # ------------------------------------------------------------------
@@ -245,7 +274,7 @@ def transform_fhir_to_omop(
 
         gender_str = str(pat_res.get("gender") or "unknown").lower()
         gender_cid = config.gender_concepts.get(gender_str, 0)
-        bdate = _parse_iso_date(pat_res.get("birthDate"), fallback="1990-01-01")
+        bdate = _parse_iso_date(pat_res.get("birthDate"), fallback=fallback_birth_date)
 
         mpi_source = pat_fhir_id
         for ident in pat_res.get("identifier", []):
@@ -272,18 +301,18 @@ def transform_fhir_to_omop(
                 "month_of_birth": bdate.month,
                 "day_of_birth": bdate.day,
                 "birth_datetime": dt.datetime(bdate.year, bdate.month, bdate.day, 0, 0, 0),
-                "race_concept_id": 0,
-                "ethnicity_concept_id": 0,
+                "race_concept_id": default_race_concept_id,
+                "ethnicity_concept_id": default_ethnicity_concept_id,
                 "location_id": pat_loc_id,
                 "provider_id": None,
                 "care_site_id": None,
                 "person_source_value": _truncate(mpi_source, 64),
                 "gender_source_value": _truncate(gender_str, 50),
-                "gender_source_concept_id": 0,
+                "gender_source_concept_id": default_gender_source_concept_id,
                 "race_source_value": None,
-                "race_source_concept_id": 0,
+                "race_source_concept_id": default_race_source_concept_id,
                 "ethnicity_source_value": None,
-                "ethnicity_source_concept_id": 0,
+                "ethnicity_source_concept_id": default_ethnicity_source_concept_id,
             }
         )
         crosswalk.append(
@@ -315,7 +344,7 @@ def transform_fhir_to_omop(
         visit_id_by_fhir[enc_fhir_id] = v_id
 
         period = enc_res.get("period") if isinstance(enc_res.get("period"), dict) else {}
-        start_d = _parse_iso_date(period.get("start"), fallback="2025-01-01")
+        start_d = _parse_iso_date(period.get("start"), fallback=fallback_encounter_date)
         end_d = _parse_iso_date(period.get("end"), fallback=start_d.isoformat())
         if end_d < start_d:
             end_d = start_d
@@ -396,9 +425,7 @@ def transform_fhir_to_omop(
         )
         source_val = res_concept.source_code or str(cond_res.get("code", {}).get("text") or "")
 
-        fallback_d = (
-            visit_date_by_id.get(v_id, dt.date(2025, 1, 1)) if v_id else dt.date(2025, 1, 1)
-        )
+        fallback_d = visit_date_by_id.get(v_id, default_start_date) if v_id else default_start_date
         start_d = _parse_iso_date(
             cond_res.get("onsetDateTime") or cond_res.get("recordedDate"),
             fallback=fallback_d.isoformat(),
@@ -416,7 +443,7 @@ def transform_fhir_to_omop(
                 "condition_end_date": None,
                 "condition_end_datetime": None,
                 "condition_type_concept_id": ehr_type_id,
-                "condition_status_concept_id": 0,
+                "condition_status_concept_id": default_condition_status_concept_id,
                 "stop_reason": None,
                 "provider_id": None,
                 "visit_occurrence_id": v_id,
@@ -524,7 +551,9 @@ def transform_fhir_to_omop(
                     "measurement_datetime": eff_dt,
                     "measurement_time": eff_dt.strftime("%H:%M:%S"),
                     "measurement_type_concept_id": ehr_type_id,
-                    "operator_concept_id": 4172703 if val_num is not None else 0,
+                    "operator_concept_id": default_operator_concept_id_numeric
+                    if val_num is not None
+                    else default_operator_concept_id_null,
                     "value_as_number": val_num,
                     "value_as_concept_id": val_cid,
                     "unit_concept_id": unit_cid,
@@ -557,9 +586,7 @@ def transform_fhir_to_omop(
         if p_id is None:
             continue
         v_id = visit_id_by_fhir.get(_extract_id(obs_res.get("encounter")))
-        fallback_d = (
-            visit_date_by_id.get(v_id, dt.date(2025, 1, 1)) if v_id else dt.date(2025, 1, 1)
-        )
+        fallback_d = visit_date_by_id.get(v_id, default_start_date) if v_id else default_start_date
         eff_d = _parse_iso_date(obs_res.get("effectiveDateTime"), fallback=fallback_d.isoformat())
         eff_dt = _parse_iso_datetime(obs_res.get("effectiveDateTime"), eff_d)
 
@@ -637,9 +664,7 @@ def transform_fhir_to_omop(
         )
         source_val = res_concept.source_code or str(med_cc.get("text") or "")
 
-        fallback_d = (
-            visit_date_by_id.get(v_id, dt.date(2025, 1, 1)) if v_id else dt.date(2025, 1, 1)
-        )
+        fallback_d = visit_date_by_id.get(v_id, default_start_date) if v_id else default_start_date
         start_d = _parse_iso_date(med_res.get("authoredOn"), fallback=fallback_d.isoformat())
         start_dt = _parse_iso_datetime(med_res.get("authoredOn"), start_d)
 
@@ -664,8 +689,8 @@ def transform_fhir_to_omop(
                 "drug_type_concept_id": ehr_type_id,
                 "stop_reason": None,
                 "refills": None,
-                "quantity": 1.0,
-                "days_supply": None,
+                "quantity": default_drug_quantity,
+                "days_supply": default_drug_days_supply,
                 "sig": sig,
                 "route_concept_id": 0,
                 "lot_number": None,
@@ -712,9 +737,7 @@ def transform_fhir_to_omop(
             )
         source_val = pev_code or res_concept.source_code or str(vac_cc.get("text") or "")
 
-        fallback_d = (
-            visit_date_by_id.get(v_id, dt.date(2025, 1, 1)) if v_id else dt.date(2025, 1, 1)
-        )
+        fallback_d = visit_date_by_id.get(v_id, default_start_date) if v_id else default_start_date
         occ_d = _parse_iso_date(imm_res.get("occurrenceDateTime"), fallback=fallback_d.isoformat())
         occ_dt = _parse_iso_datetime(imm_res.get("occurrenceDateTime"), occ_d)
 
@@ -732,8 +755,8 @@ def transform_fhir_to_omop(
                 "drug_type_concept_id": imm_drug_type_id,
                 "stop_reason": None,
                 "refills": None,
-                "quantity": 1.0,
-                "days_supply": 1,
+                "quantity": default_drug_quantity,
+                "days_supply": default_drug_days_supply,
                 "sig": _truncate(f"Vaccination PEV: {source_val}", 255),
                 "route_concept_id": 0,
                 "lot_number": _truncate(imm_res.get("lotNumber"), 50),
@@ -767,13 +790,13 @@ def transform_fhir_to_omop(
                     "procedure_end_date": occ_d,
                     "procedure_end_datetime": occ_dt,
                     "procedure_type_concept_id": imm_drug_type_id,
-                    "modifier_concept_id": 0,
-                    "quantity": 1,
+                    "modifier_concept_id": default_modifier_concept_id,
+                    "quantity": default_procedure_quantity,
                     "provider_id": None,
                     "visit_occurrence_id": v_id,
                     "visit_detail_id": None,
                     "procedure_source_value": _truncate(f"PEV_ADMIN:{source_val}", 100),
-                    "procedure_source_concept_id": 0,
+                    "procedure_source_concept_id": default_procedure_source_concept_id,
                     "modifier_source_value": None,
                 }
             )
@@ -806,9 +829,7 @@ def transform_fhir_to_omop(
         )
         source_val = res_concept.source_code or str(proc_res.get("code", {}).get("text") or "")
 
-        fallback_d = (
-            visit_date_by_id.get(v_id, dt.date(2025, 1, 1)) if v_id else dt.date(2025, 1, 1)
-        )
+        fallback_d = visit_date_by_id.get(v_id, default_start_date) if v_id else default_start_date
         perf_d = _parse_iso_date(proc_res.get("performedDateTime"), fallback=fallback_d.isoformat())
         perf_dt = _parse_iso_datetime(proc_res.get("performedDateTime"), perf_d)
 
@@ -823,8 +844,8 @@ def transform_fhir_to_omop(
                 "procedure_end_date": perf_d,
                 "procedure_end_datetime": perf_dt,
                 "procedure_type_concept_id": ehr_type_id,
-                "modifier_concept_id": 0,
-                "quantity": 1,
+                "modifier_concept_id": default_modifier_concept_id,
+                "quantity": default_procedure_quantity,
                 "provider_id": None,
                 "visit_occurrence_id": v_id,
                 "visit_detail_id": None,
@@ -874,8 +895,8 @@ def transform_fhir_to_omop(
             p_start = min(dates)
             p_end = max(dates)
         else:
-            p_start = dt.date(2025, 1, 1)
-            p_end = dt.date(2025, 12, 31)
+            p_start = default_start_date
+            p_end = default_end_date
         obs_period_rows.append(
             {
                 "observation_period_id": p_id,
